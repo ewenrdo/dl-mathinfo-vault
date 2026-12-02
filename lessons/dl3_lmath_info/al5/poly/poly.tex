@@ -1,0 +1,1634 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+
+\usepackage{../../../../components/mathtex}
+
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{ccicons}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{DL3 Math-Info AL5}
+\fancyhead[C]{Graphes et complexité d'algorithmes}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
+\fancyfoot[R]{\thepage}
+
+% ---------------------------------------------------------------------------
+% Compléments de préambule (algorithmes en français, styles TikZ, preuves)
+% ---------------------------------------------------------------------------
+\floatname{algorithm}{Algorithme}
+\algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
+\algrenewcommand\algorithmicensure{\textbf{Sorties :}}
+\algrenewcommand\algorithmicfor{\textbf{pour}}
+\algrenewcommand\algorithmicforall{\textbf{pour tous les}}
+\algrenewcommand\algorithmicdo{\textbf{faire}}
+\algrenewcommand\algorithmicwhile{\textbf{tant que}}
+\algrenewcommand\algorithmicif{\textbf{si}}
+\algrenewcommand\algorithmicthen{\textbf{alors}}
+\algrenewcommand\algorithmicelse{\textbf{sinon}}
+\algrenewcommand\algorithmicreturn{\textbf{retourner}}
+\algrenewcommand\algorithmicprocedure{\textbf{Procédure}}
+\algrenewcommand\algorithmiccomment[1]{\hfill$\triangleright$ \textit{#1}}
+\algtext*{EndFor}\algtext*{EndWhile}\algtext*{EndIf}\algtext*{EndProcedure}
+\algrenewtext{Procedure}[2]{\algorithmicprocedure\ \textproc{#1}$(#2)$ :}
+
+\tikzset{
+    vtx/.style={circle, draw, fill=black, inner sep=0pt, minimum size=3pt},
+    bigv/.style={circle, draw, minimum size=0.62cm, inner sep=1pt, font=\small},
+    darc/.style={-{Stealth[length=2.2mm]}}
+}
+
+\newcommand{\preuve}[1]{\par\noindent\textbf{Preuve :} #1\hfill$\square$\par\vspace{0.8em}}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+
+\begin{document}
+
+\docTitle{Algorithmique 5 : Graphes et complexité d'algorithmes}
+
+\section{Généralités sur les graphes}
+
+\subsection{Définitions et vocabulaire}
+
+Le cours présente les \textbf{algorithmes des graphes}. Un graphe est un objet qui modélise des \textit{relations symétriques par paires} entre des objets. Dans cette première partie, on fixe le vocabulaire (graphes, chaînes, cycles, connexité, sous-graphes, variantes) qui sera utilisé dans tout le reste du cours.
+
+\subsection{Graphes}
+
+\definition{
+    Un \textbf{graphe} est un couple $G = (V, E)$ où :
+    \begin{itemize}
+        \item $V$ est un ensemble fini : l'ensemble des \textbf{sommets} de $G$. On le note aussi $V(G)$,
+        \item $E$ est un ensemble fini de paires d'éléments distincts de $V$, c'est-à-dire un sous-ensemble $E \subseteq \binom{V}{2}$ : l'ensemble des \textbf{arêtes} de $G$. On le note aussi $E(G)$.
+    \end{itemize}
+}
+
+\remark{De manière intuitive, un graphe est une collection de points (les sommets) reliés par des lignes (les arêtes).}
+
+\remark{Pour les noms de variables, on pose les conventions suivantes :
+    \begin{itemize}
+        \item $V$ \textit{(vertices)} : l'ensemble des sommets du graphe,
+        \item $E$ \textit{(edges)}: l'ensemble des arêtes du graphe,
+        \item $n = |V|$ : le nombre de sommets du graphe,
+        \item $m = |E|$ : le nombre d'arêtes du graphe.
+    \end{itemize}
+}
+
+\example{Un réseau social peut être représenté par un graphe où les sommets représentent les utilisateurs et les arêtes représentent les relations d'amitié entre eux. De même, dans un \textbf{réseau de collaboration}, les sommets sont des personnes et deux personnes sont reliées si elles ont déjà travaillé ensemble.}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}
+        \node[draw, circle] (v1) at (0, 0) {$v_1$};
+        \node[draw, circle] (v2) at (2, 0) {$v_2$};
+        \node[draw, circle] (v3) at (1, 1.5) {$v_3$};
+        \node[draw, circle] (v4) at (3, 1.5) {$v_4$};
+        \node[draw, circle] (v5) at (4, 0) {$v_5$};
+        \draw (v1) -- (v2);
+        \draw (v2) -- (v3);
+        \draw (v3) -- (v1);
+        \draw (v2) -- (v4);
+        \draw (v4) -- (v5);
+    \end{tikzpicture}
+    \caption{Exemple d'un graphe simple avec cinq sommets et cinq arêtes.}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[x=0.0085cm, y=-0.0085cm, bigv/.append style={minimum size=0.55cm, font=\footnotesize}]
+        \node[bigv] (A) at (778,275) {A};
+        \node[bigv] (B) at (872,229) {B};
+        \node[bigv] (C) at (1040,240) {C};
+        \node[bigv] (D) at (1137,270) {D};
+        \node[bigv] (E) at (1280,353) {E};
+        \node[bigv] (F) at (777,406) {F};
+        \node[bigv] (G) at (898,392) {G};
+        \node[bigv] (H) at (1135,366) {H};
+        \node[bigv] (I) at (1076,438) {I};
+        \node[bigv] (J) at (1190,481) {J};
+        \node[bigv] (K) at (803,519) {K};
+        \node[bigv] (L) at (884,582) {L};
+        \node[bigv] (M) at (1025,543) {M};
+        \foreach \a/\b in {A/B, A/G, A/F, B/C, B/G, C/D, C/G, C/H, C/I, D/H, D/E, E/H, E/J, F/G, F/K, G/I, G/K, G/L, G/M, H/I, H/J, I/J, I/M, J/M, K/L, L/M}
+            \draw (\a) -- (\b);
+    \end{tikzpicture}
+    \caption{Réseau de collaboration : $13$ sommets (personnes) et $26$ arêtes (paires ayant déjà travaillé ensemble).}
+\end{figure}
+
+\subsection{Chaînes et chemins}
+\subsubsection{Généralités}
+
+\definition{
+    Une \textbf{chaîne} dans un graphe $G = (V, E)$ est une suite de sommets de la forme $(v_0, e_1, v_1, e_2, v_2, \ldots, e_n, v_n)$ où :
+    \begin{itemize}
+        \item $v_i \in V$,
+        \item $e_i \in E$,
+        \item $e_{i+1} = v_i v_{i+1}$ pour $i = 0, 1, \ldots, n-1$.
+    \end{itemize}
+}
+
+\vocabulary{L'entier $n$ est la \textbf{longueur} de la chaîne. Les sommets $v_0$ et $v_n$ en sont les \textbf{extrémités}. En général, une chaîne peut être définie simplement par la suite $(v_0, \ldots, v_n)$ de ses sommets.}
+
+\vocabulary{Une \textbf{chaîne élémentaire} ou \textbf{chemin} est une chaîne ne passant pas deux fois par un même sommet. Un chemin avec $n$ sommets (donc de longueur $n-1$) est noté $P_n$.}
+
+\vocabulary{Une \textbf{chaîne simple} est une chaîne où les arêtes sont deux à deux distinctes \textit{(i.e. qu'on ne repasse pas plusieurs fois par la même arête)}.}
+
+
+\example{
+    \begin{figure}[htbp]
+    \centering
+    \tikzset{
+        vertex/.style={circle, draw, fill=black, inner sep=0pt, minimum size=3pt}
+    }
+
+    % Premier graphe : chemin P5
+    \begin{subfigure}[t]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.75]
+            \node[vertex, label=above:{$v_0$}] (v0) at (0,0) {};
+            \node[vertex, label=above:{$v_1$}] (v1) at (1.4,0) {};
+            \node[vertex, label=above:{$v_2$}] (v2) at (2.8,0) {};
+            \node[vertex, label=above:{$v_3$}] (v3) at (4.2,0) {};
+            \node[vertex, label=above:{$v_4$}] (v4) at (5.6,0) {};
+
+            \draw (v0) -- node[below] {$e_1$} (v1);
+            \draw (v1) -- node[below] {$e_2$} (v2);
+            \draw (v2) -- node[below] {$e_3$} (v3);
+            \draw (v3) -- node[below] {$e_4$} (v4);
+        \end{tikzpicture}
+        \caption*{chemin $P_5$}
+    \end{subfigure}
+    \hspace{0cm}
+    \begin{subfigure}[t]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.75]
+            \node[vertex, label=above:{$v_0$}] (v0) at (0,0) {};
+            \node[vertex, label=above:{$v_1$}, label=below:{$v_4$}] (v1v4) at (1.4,0) {};
+            \node[vertex, label=above:{$v_2$}] (v2) at (2.8,0) {};
+            \node[vertex, label=above:{$v_3$}] (v3) at (4.5,0) {};
+
+            \draw (v0) -- node[below] {$e_1$} (v1v4);
+            \draw (v1v4) -- node[below] {$e_2$} (v2);
+            \draw (v2) -- node[below] {$e_3$} (v3);
+            \draw[red] (v1v4) to[bend right=45] node[below] {$e_4$} (v3);
+        \end{tikzpicture}
+        \caption*{chaîne (non élémentaire)}
+    \end{subfigure}
+\end{figure}
+}
+
+\vocabulary{Une \textbf{chaîne fermée} est une chaîne dont le premier et le dernier sommet sont identiques.}
+
+\definition{On appelle \textbf{cycle} une chaîne simple et fermée de longueur $k \geq 1$, c'est-à-dire une chaîne de la forme $(v_0, e_1, v_1, \ldots, e_k, v_0)$ avec $k \geq 1$ et les $e_i$ deux à deux distinctes. L'entier $k$ est la \textbf{longueur} du cycle ; le cycle est \textbf{pair} ou \textbf{impair} selon la parité de $k$. Un cycle \textit{élémentaire} de longueur $k$ (donc avec $k$ sommets) est noté $C_k$.}
+\example{Exemples de cycles $C_4$, $C_5$, $C_6$ et $C_7$ :
+\begin{figure}[htbp]
+    \centering
+    \tikzset{
+        vertex/.style={circle, draw, fill=black, inner sep=0pt, minimum size=3pt}
+    }
+
+    % C4 - Carré (rayon réduis à 1.0)
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \node[vertex, label=above:{$v_0$}] (v0) at (90:1) {};
+            \node[vertex, label=left:{$v_1$}] (v1) at (180:1) {};
+            \node[vertex, label=below:{$v_2$}] (v2) at (270:1) {};
+            \node[vertex, label=right:{$v_3$}] (v3) at (0:1) {};
+
+            \draw (v0) -- (v1) -- (v2) -- (v3) -- (v0);
+        \end{tikzpicture}
+        \caption*{Cycle $C_4$}
+    \end{subfigure}
+    \hspace{0.2cm}
+    % C5 - Pentagone (rayon réduis à 1.0)
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \node[vertex, label=above:{$v_0$}] (v0) at (90:1) {};
+            \node[vertex, label=left:{$v_1$}] (v1) at (162:1) {};
+            \node[vertex, label=below left:{$v_2$}] (v2) at (234:1) {};
+            \node[vertex, label=below right:{$v_3$}] (v3) at (306:1) {};
+            \node[vertex, label=right:{$v_4$}] (v4) at (18:1) {};
+
+            \draw (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v0);
+        \end{tikzpicture}
+        \caption*{Cycle $C_5$}
+    \end{subfigure}
+
+    \vspace{0.6cm}
+
+    % C6 - Hexagone
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \node[vertex, label=above:{$v_0$}] (v0) at (90:1) {};
+            \node[vertex, label=above left:{$v_1$}] (v1) at (150:1) {};
+            \node[vertex, label=below left:{$v_2$}] (v2) at (210:1) {};
+            \node[vertex, label=below:{$v_3$}] (v3) at (270:1) {};
+            \node[vertex, label=below right:{$v_4$}] (v4) at (330:1) {};
+            \node[vertex, label=above right:{$v_5$}] (v5) at (30:1) {};
+
+            \draw (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- (v0);
+        \end{tikzpicture}
+        \caption*{Cycle $C_6$}
+    \end{subfigure}
+    \hspace{0.2cm}
+    % C7 - Heptagone
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \node[vertex, label=above:{$v_0$}] (v0) at (90:1) {};
+            \node[vertex, label=left:{$v_1$}] (v1) at (141.43:1) {};
+            \node[vertex, label=below left:{$v_2$}] (v2) at (192.86:1) {};
+            \node[vertex, label=below:{$v_3$}] (v3) at (244.29:1) {};
+            \node[vertex, label=below right:{$v_4$}] (v4) at (295.71:1) {};
+            \node[vertex, label=right:{$v_5$}] (v5) at (347.14:1) {};
+            \node[vertex, label=above right:{$v_6$}] (v6) at (38.57:1) {};
+
+            \draw (v0) -- (v1) -- (v2) -- (v3) -- (v4) -- (v5) -- (v6) -- (v0);
+        \end{tikzpicture}
+        \caption*{Cycle $C_7$}
+    \end{subfigure}
+\end{figure}
+}
+
+\vocabulary{Un graphe sans cycle est dit \textbf{acyclique} ou appelé une \textbf{forêt}.}
+
+\subsubsection{Sous-chaînes}
+\definition{Une \textbf{sous-chaîne} d'une chaîne $(v_0, e_1, v_1, e_2, v_2, \ldots, e_n, v_n)$ est une chaîne de la forme $(v_i, e_{i+1}, v_{i+1}, \ldots, e_j, v_j)$ pour $0 \leq i < j \leq n$ (c'est une sous-suite, entre deux sommets, de la suite définissant la chaîne considérée).}
+
+\example{
+    \begin{figure}[htbp]
+    \centering
+    \tikzset{
+        vertex/.style={circle, draw, fill=black, inner sep=0pt, minimum size=3pt},
+        subpath/.style={line width=1.5pt, red}
+    }
+
+    % Graphe principal avec la sous-chaîne mise en valeur
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \node[vertex, label=below:{$v_0$}] (v0) at (0,0) {};
+            \node[vertex, label=below:{$v_1$}] (v1) at (1.5,0) {};
+            \node[vertex, label=below:{$v_2$}] (v2) at (3.0,0) {};
+            \node[vertex, label=below:{$v_3$}] (v3) at (4.5,0) {};
+            \node[vertex, label=below:{$v_4$}] (v4) at (6.0,0) {};
+
+            \draw (v0) -- node[above] {$e_1$} (v1);
+            \draw[subpath] (v1) -- node[above] {$e_2$} (v2);
+            \draw[subpath] (v2) -- node[above] {$e_3$} (v3);
+            \draw (v3) -- node[above] {$e_4$} (v4);
+        \end{tikzpicture}
+        \caption*{Chaîne initiale $(v_0, e_1, v_1, e_2, v_2, e_3, v_3, e_4, v_4)$}
+    \end{subfigure}
+    \hspace{0.5cm}
+    % Sous-chaîne extraite
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \node[vertex, label=below:{$v_1$}] (v1) at (1.5,0) {};
+            \node[vertex, label=below:{$v_2$}] (v2) at (3.0,0) {};
+            \node[vertex, label=below:{$v_3$}] (v3) at (4.5,0) {};
+
+            \draw[subpath] (v1) -- node[above] {$e_2$} (v2);
+            \draw[subpath] (v2) -- node[above] {$e_3$} (v3);
+        \end{tikzpicture}
+        \caption*{Sous-chaîne pour $i=1$ et $j=3$ : $(v_1, e_2, v_2, e_3, v_3)$}
+    \end{subfigure}
+    \end{figure}
+}
+
+
+\subsection{Connexité et composantes connexes}
+\definition{
+    Un graphe est dit \textbf{connexe} si pour tout couple de sommets $(u, v)$, il existe une chaîne reliant $u$ à $v$.
+}
+
+\vocabulary{On dit qu'un sommet $v$ est \textbf{accessible} depuis $u$ s'il existe une chaîne de $u$ à $v$.}
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \node[vtx, label=above:{$u$}] (a) at (0,1.2) {};
+            \node[vtx] (b) at (1.4,1.6) {};
+            \node[vtx] (c) at (2.4,0.8) {};
+            \node[vtx] (d) at (0.8,0) {};
+            \node[vtx, label=below:{$v$}] (e) at (2.2,-0.2) {};
+            \draw (a)--(b)--(c)--(e)--(d)--(a); \draw (b)--(d);
+        \end{tikzpicture}
+        \caption*{graphe connexe}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.4\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            \node[vtx, label=above:{$u$}] (a) at (0,1.2) {};
+            \node[vtx] (b) at (1.0,1.6) {};
+            \node[vtx] (d) at (0.6,0) {};
+            \node[vtx, label=below:{$v$}] (e) at (2.6,0.2) {};
+            \node[vtx] (f) at (2.4,1.4) {};
+            \node[vtx] (g) at (3.2,0.9) {};
+            \draw (a)--(b)--(d)--(a); \draw (e)--(f)--(g)--(e);
+        \end{tikzpicture}
+        \caption*{graphe non connexe}
+    \end{subfigure}
+\end{figure}
+
+\example{
+    \begin{center}
+        \includegraphics[width=0.25\textwidth]{../images/maze_empty.png}
+        \captionof{figure}{Labyrinthe}
+    \end{center}
+    \textbf{Problème :} Peut-on sortir du labyrinthe ?\\
+    \textbf{Solution :} On peut modéliser le labyrinthe par un graphe où chaque sommet représente une case du labyrinthe (pour un labyrinthe de $5 \times 6$ cases, on obtient $5 \times 6 = 30$ sommets) et chaque arête représente un passage entre deux cases partageant un côté qui n'est pas bloqué par un mur. Il existe une solution si et seulement si le sommet correspondant à la sortie est \textbf{accessible} depuis le sommet correspondant à la case de départ, c'est-à-dire s'il existe un chemin entre la case de départ et la case de sortie.
+}
+
+\definition{
+    Une \textbf{composante connexe} d'un graphe est un sous-graphe connexe maximal (par inclusion).
+}
+
+\example{\textbf{Le parcours du cavalier.} On place un cavalier sur la case $a$ d'un échiquier de taille $3 \times 3$ dont les cases sont nommées
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+    \draw[thick] (0,0) rectangle (3,3);
+    \draw (1,0)--(1,3); \draw (2,0)--(2,3); \draw (0,1)--(3,1); \draw (0,2)--(3,2);
+    \foreach \l/\x/\y in {a/0.5/2.5, b/1.5/2.5, c/2.5/2.5, d/0.5/1.5, e/1.5/1.5, f/2.5/1.5, g/0.5/0.5, h/1.5/0.5, i/2.5/0.5}
+        \node at (\x,\y) {$\l$};
+\end{tikzpicture}
+\end{center}
+\textbf{Problème :} le cavalier peut-il visiter les neuf cases en n'effectuant que des déplacements légaux ?\\
+\textbf{Modélisation :} les sommets sont les neuf cases, et deux cases sont reliées par une arête si un cavalier peut passer de l'une à l'autre par un déplacement légal. Il existe une solution si et seulement si toutes les cases sont accessibles depuis la case $a$, c'est-à-dire si le graphe est connexe.
+\begin{center}
+\begin{tikzpicture}[scale=1.5]
+    \node[bigv] (a) at (90:1) {$a$};
+    \node[bigv] (f) at (45:1) {$f$};
+    \node[bigv] (g) at (0:1) {$g$};
+    \node[bigv] (b) at (-45:1) {$b$};
+    \node[bigv] (i) at (-90:1) {$i$};
+    \node[bigv] (d) at (-135:1) {$d$};
+    \node[bigv] (c) at (180:1) {$c$};
+    \node[bigv] (h) at (135:1) {$h$};
+    \node[bigv] (e) at (0,0) {$e$};
+    \draw (a)--(f)--(g)--(b)--(i)--(d)--(c)--(h)--(a);
+\end{tikzpicture}
+\end{center}
+\textbf{Réponse :} ce n'est pas possible, car le graphe correspondant a deux composantes connexes : $\{a,b,c,d,f,g,h,i\}$ et $\{e\}$.
+}
+
+\remark{On peut aussi définir les composantes connexes à l'aide des relations d'équivalence. Soit $G = (V, E)$ un graphe et définissons $u \sim v$ si et seulement s'il existe une chaîne entre $u$ et $v$. On peut montrer que $\sim$ est une relation d'équivalence, et les classes d'équivalence induisent les composantes connexes de $G$.}
+
+\preuve{La relation est \emph{réflexive} (la chaîne $(u)$ de longueur $0$), \emph{symétrique} (on parcourt une chaîne en sens inverse) et \emph{transitive} (on concatène une chaîne de $u$ à $v$ et une chaîne de $v$ à $w$). Les classes d'équivalence forment donc une partition de $V$, et chaque classe, avec les arêtes qu'elle contient, est un sous-graphe connexe maximal.}
+
+\method{Réflexes pour étudier un problème de graphe}{
+    \begin{enumerate}
+        \item Trouver le graphe associé au problème.
+        \item Identifier les sommets et les arêtes.
+        \item \textit{dans la plupart des cas :} Vérifier si le graphe est connexe.
+    \end{enumerate}
+}
+
+\subsection{Graphes pondérés et graphes orientés}
+
+\definition{
+    Soit $G = (V, E)$ un graphe. On considère l'application :
+    $$\omega : E \longrightarrow \mathbb{R}$$
+    qui associe à chaque arête un nombre réel $\omega(e)$ appelé \textbf{poids} de $e$. On appelle $\omega$ \textbf{la fonction de pondération} du graphe.
+}
+\vocabulary{Un graphe pondéré est un graphe muni d'une fonction de pondération.}
+
+\definition{
+    Un \textbf{graphe orienté} est un couple $(V, A)$ où $V$ est l'ensemble des sommets et $A \subset \{(u,v) \in V^2 \mid u \neq v\}$ est l'ensemble des arcs. Chaque arc est une paire ordonnée de sommets, indiquant une direction.
+}
+\remark{Sauf mention contraire, tous les graphes considérés dans ce cours sont simples (ni orientés, ni pondérés et sans boucles ni arêtes multiples).}
+
+\subsubsection{Un exemple de graphe pondéré : relier quatre sites}
+
+\example{Une entreprise souhaite relier quatre sites $A, B, C, D$ par des câbles de fibre optique. Le coût d'un câble est proportionnel à sa longueur, et les communications peuvent transiter par des sites intermédiaires. Les distances (en km) sont :
+\begin{center}
+\begin{tabular}{c|cccc}
+ & $A$ & $B$ & $C$ & $D$ \\ \hline
+$A$ & 0 & 3 & 1 & 6 \\
+$B$ & 3 & 0 & 2 & 4 \\
+$C$ & 1 & 2 & 0 & 5 \\
+$D$ & 6 & 4 & 5 & 0
+\end{tabular}
+\end{center}
+\textbf{Problème :} quelles liaisons installer pour relier tous les sites en minimisant la longueur totale de câble ?\\
+\textbf{Modélisation :}
+\begin{itemize}
+    \item sommets : les quatre sites ;
+    \item arêtes : toutes les paires de sites ;
+    \item poids : les distances du tableau ;
+    \item objectif : un \textbf{sous-graphe couvrant connexe} dont la somme des poids $\sum_{e \in F} \omega(e)$ est minimum.
+\end{itemize}
+\begin{center}
+\begin{tikzpicture}[scale=1.4]
+    \node[bigv] (A) at (0,2) {$A$};
+    \node[bigv] (D) at (0,0.9) {$D$};
+    \node[bigv] (B) at (-1.6,0) {$B$};
+    \node[bigv] (C) at (1.6,0) {$C$};
+    \draw[gray] (A) -- node[left, font=\small] {6} (D);
+    \draw[gray] (A) -- node[above left, font=\small] {3} (B);
+    \draw[orange, line width=2pt] (A) -- node[above right, font=\small, black] {1} (C);
+    \draw[orange, line width=2pt] (B) -- node[below, font=\small, black] {2} (C);
+    \draw[orange, line width=2pt] (B) -- node[above, font=\small, black] {4} (D);
+    \draw[gray] (D) -- node[above, font=\small] {5} (C);
+\end{tikzpicture}
+\end{center}
+La solution (en orange) est formée des liaisons $AC$, $CB$ et $BD$, de longueur totale $1 + 2 + 4 = 7$ km. On verra que, lorsque les poids sont positifs, un tel sous-graphe de poids minimum est un \textbf{arbre couvrant} (section~\ref{sec:arbres}).}
+
+\definition{Soit $G = (V, E)$ un graphe pondéré par $\omega$ et $P$ un chemin de $G$. La \textbf{longueur} (ou \textbf{poids}) du chemin $P$ est $\omega(P) = \sum_{e \in E(P)} \omega(e)$. La \textbf{distance} de $u$ à $v$ est
+$$\operatorname{dist}(u, v) = \min\{\omega(P) : P \text{ est un chemin de } u \text{ à } v\}.$$}
+
+\subsubsection{Vocabulaire des graphes orientés}
+
+\vocabulary{Dans un graphe orienté $G = (V, A)$, les arcs sont représentés par des flèches : si $(u, v) \in A$, on trace une flèche de $u$ vers $v$ ; $u$ est la \textbf{tête} et $v$ la \textbf{queue} de l'arc $(u,v)$.}
+
+\definition{Soit $G = (V, A)$ un graphe orienté.
+\begin{itemize}
+    \item Un \textbf{chemin} (ou chaîne orientée) est une suite $(v_0, e_1, v_1, \ldots, e_k, v_k)$ où $v_i \in V$, $e_i \in A$ et $e_{i+1} = (v_i, v_{i+1})$. L'entier $k$ est la \textbf{longueur} du chemin.
+    \item Un \textbf{circuit} (ou cycle orienté) est une suite $(v_0, e_1, v_1, \ldots, e_k, v_0)$ où $v_i \in V$, $e_i \in A$ et $e_{i+1} = (v_i, v_{i+1})$ (le dernier sommet est $v_0$). L'entier $k$ est la \textbf{longueur} du circuit.
+    \item Un \textbf{graphe orienté acyclique} (ou \textbf{DAG}, \textit{directed acyclic graph}) est un graphe orienté sans circuit.
+\end{itemize}}
+
+\attention{Dans un graphe orienté, le mot « chemin » désigne une chaîne orientée (qui peut a priori repasser par un même sommet), alors que dans un graphe non orienté, un « chemin » est une chaîne élémentaire.}
+
+\definition{Soit $G = (V, A)$ un graphe orienté et $v \in V$. Le \textbf{degré entrant} $d^-(v)$ (resp. \textbf{sortant} $d^+(v)$) est le nombre d'arcs de $A$ de queue (resp. de tête) $v$, i.e. d'arcs entrant dans $v$ (resp. sortant de $v$). On note $N^+(v) = \{u \in V \mid (v,u) \in A\}$ l'ensemble des \textbf{voisins sortants} de $v$, et $N^-(v) = \{u \in V \mid (u,v) \in A\}$ celui des \textbf{voisins entrants}. Une \textbf{source} est un sommet de degré entrant nul (aucun arc n'entre dans le sommet) et un \textbf{puits} est un sommet de degré sortant nul (aucun arc ne sort du sommet).}
+
+\remark{Dans un graphe orienté, la notion d'accessibilité n'est plus symétrique : le sommet $v$ peut être accessible depuis $u$ sans que $u$ soit accessible depuis $v$.}
+
+\subsection{Sous-graphes}
+
+\definition{
+    Soient $G = (V, E)$ et $H = (W, F)$ deux graphes. On dit que :
+    \begin{itemize}
+        \item $H$ est un \textbf{sous-graphe} de $G$ si $W \subseteq V$ et $F \subseteq \binom{W}{2} \cap E$, 
+        \item $H$ est un \textbf{sous-graphe induit} (et on le note $G[W]$) de $G$ si $W \subseteq V$ et $F$ contient toutes les arêtes de $E$ dont les deux extrémités sont dans $W$ ($F = \binom{W}{2} \cap E$),
+        \item $H$ est un \textbf{sous-graphe couvrant} de $G$ si $W = V$ et $F \subseteq E$.
+    \end{itemize}
+}
+
+\remark{$\binom{W}{2} = \{ \{u, v\} \mid u, v \in W, u \neq v \}$ est l'ensemble de toutes les paires d'éléments distincts de $W$.\\ La différence avec $V^2 = \{(u,v) \mid u, v \in V\}$ est que $\binom{W}{2}$ ne contient pas les paires ordonnées et ne contient pas les paires avec des éléments identiques.}
+
+\remark{
+    De manière intuitive, un sous-graphe...
+    \begin{itemize}
+        \item est un graphe formé à partir d'un ensemble de sommets et d'arêtes du graphe original.
+        \item induit est un sous-graphe qui contient toutes les arêtes entre les sommets choisis.
+        \item couvrant est un sous-graphe qui contient tous les sommets du graphe original, mais seulement certaines arêtes.
+    \end{itemize}
+}
+
+\example{Illustration des différents types de sous-graphes.
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \node[vtx, label=left:{$u$}] (u) at (0,1.6) {};
+            \node[vtx, label=above:{$v$}] (v) at (1.6,2) {};
+            \node[vtx, label=left:{$x$}] (x) at (0,0) {};
+            \node[vtx, label=below:{$y$}] (y) at (1.6,0.2) {};
+            \node[vtx, label=right:{$z$}] (z) at (2.4,1) {};
+            \draw (u)--(v); \draw (u)--(x); \draw (v)--(y); \draw (x)--(y); \draw (y)--(z);
+        \end{tikzpicture}
+        \caption*{graphe $G$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \node[vtx, label=left:{$u$}] (u) at (0,1.6) {};
+            \node[vtx, label=above:{$v$}] (v) at (1.6,2) {};
+            \node[vtx, label=left:{$x$}] (x) at (0,0) {};
+            \node[vtx, label=below:{$y$}] (y) at (1.6,0.2) {};
+            \draw (u)--(v); \draw (u)--(x); \draw (x)--(y);
+        \end{tikzpicture}
+        \caption*{sous-graphe de $G$}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \node[vtx, label=left:{$u$}] (u) at (0,1.6) {};
+            \node[vtx, label=above:{$v$}] (v) at (1.6,2) {};
+            \node[vtx, label=left:{$x$}] (x) at (0,0) {};
+            \node[vtx, label=below:{$y$}] (y) at (1.6,0.2) {};
+            \node[vtx, label=right:{$z$}] (z) at (2.4,1) {};
+            \draw (u)--(x); \draw (v)--(y); \draw (y)--(z);
+        \end{tikzpicture}
+        \caption*{sous-graphe couvrant}
+    \end{subfigure}
+    \begin{subfigure}[b]{0.23\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.8]
+            \node[vtx, label=left:{$u$}] (u) at (0,1.6) {};
+            \node[vtx, label=above:{$v$}] (v) at (1.6,2) {};
+            \node[vtx, label=below:{$y$}] (y) at (1.6,0.2) {};
+            \draw (u)--(v); \draw (v)--(y);
+        \end{tikzpicture}
+        \caption*{induit $G[\{u,v,y\}]$}
+    \end{subfigure}
+\end{figure}
+}
+
+\theorem{Proposition}{Sous-graphe induit couvrant}{false}{
+    Soit $G = (V, E)$. Le sous-graphe couvrant induit par $V$ est $G$ lui-même. En d'autres termes, $G[V] = G$.
+}
+
+\subsection{Graphes complets et complémentaires}
+
+\definition{
+    Un graphe $G = (V, E)$ est dit \textbf{complet} si pour tout couple de sommets distincts $(u, v) \in V^2$, il existe une arête entre $u$ et $v$. On note le graphe complet sur $n$ sommets par $K_n$ (pour $n \geq 1$).
+}
+
+\theorem{Proposition}{Caractérisation du graphe complet}{false}{
+    Il vient : $$K_n = (\{1, 2, \ldots, n\}, \binom{\{1, 2, \ldots, n\}}{2}).$$
+}
+
+\theorem{Proposition}{Nombre d'arêtes dans un graphe complet}{false}{
+    Le nombre d'arêtes dans un graphe complet à $n$ sommets est donné par la formule :
+    $$|E(K_n)| = \binom{n}{2} = \frac{n(n-1)}{2} \in \Theta(n^2)$$
+}
+
+\example{Les graphes $K_1$, $K_2$, $K_3$, $K_4$, $K_5$ ont respectivement $0$, $1$, $3$, $6$ et $10$ arêtes.
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+    \node[vtx, label=below:{$K_1$}] at (0,0) {};
+    \begin{scope}[xshift=2cm]
+        \node[vtx] (a) at (0,0) {}; \node[vtx] (b) at (1,0) {}; \draw (a)--(b);
+        \node at (0.5,-0.7) {$K_2$};
+    \end{scope}
+    \begin{scope}[xshift=5cm]
+        \node[vtx] (a) at (0,0) {}; \node[vtx] (b) at (1.2,0) {}; \node[vtx] (c) at (0.6,1) {};
+        \draw (a)--(b)--(c)--(a); \node at (0.6,-0.7) {$K_3$};
+    \end{scope}
+    \begin{scope}[xshift=8cm]
+        \node[vtx] (a) at (0,0) {}; \node[vtx] (b) at (1.2,0) {}; \node[vtx] (c) at (1.2,1.2) {}; \node[vtx] (d) at (0,1.2) {};
+        \draw (a)--(b)--(c)--(d)--(a); \draw (a)--(c); \draw (b)--(d); \node at (0.6,-0.7) {$K_4$};
+    \end{scope}
+    \begin{scope}[xshift=11.5cm, yshift=0.5cm]
+        \foreach \i in {0,...,4}{\node[vtx] (p\i) at ({90+72*\i}:0.8) {};}
+        \foreach \i in {0,...,3}{\foreach \j in {\i,...,4}{\ifnum\i<\j \draw (p\i)--(p\j);\fi}}
+        \node at (0,-1.2) {$K_5$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}}
+
+\definition{
+    Soit $G = (V, E)$ un graphe. Le \textbf{graphe complémentaire} de $G$, noté $\overline{G}$, est le graphe défini par :
+    $$\overline{G} = (V, \binom{V}{2} \setminus E)$$
+    c'est-à-dire que les arêtes de $\overline{G}$ sont les non-arêtes de $G$, et vice versa.
+}
+
+\newpage
+
+\section{Stockage des graphes}
+
+\subsection{Vocabulaire et conventions}
+
+\reminder{Les conventions $V$, $E$, $n = |V|$ et $m = |E|$ ont été fixées plus haut.}
+
+\definition{
+    Soient $G$ un graphe, $u$ et $v$ deux sommets de $G$ et $e$ une arête de $G$. On dit que :
+    \begin{itemize}
+        \item $u$ et $v$ sont \textbf{adjacents} (ou voisins) si $\{u, v\} \in E$,
+        \item $e$ est \textbf{incident} à $u$ si $u \in e$,
+        \item les deux éléments de $e$ sont ses \textbf{extrémités},
+        \item le \textbf{voisinage} d'un sommet $u$ est l'ensemble des sommets adjacents à $u$, noté $N_G(u)$,
+        \item les \textbf{voisins} de $u$ sont les éléments de $N_G(u)$.
+    \end{itemize}
+}
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[scale=1.1]
+        \node[bigv] (v0) at (1.4,2) {$v_0$};
+        \node[bigv] (v1) at (0,1) {$v_1$};
+        \node[bigv] (v2) at (0.8,-0.2) {$v_2$};
+        \node[bigv] (v3) at (2.4,0.2) {$v_3$};
+        \node[bigv] (v4) at (3.2,1.8) {$v_4$};
+        \draw (v0)--node[above left, font=\small] {$e_1$}(v1);
+        \draw (v0)--node[right, font=\small, pos=0.35] {$e_2$}(v2);
+        \draw (v1)--node[left, font=\small] {$e_3$}(v2);
+        \draw (v1)--node[above, font=\small, pos=0.6] {$e_4$}(v3);
+    \end{tikzpicture}
+    \caption{Un graphe à $n = 5$ sommets et $m = 4$ arêtes. Il sera utilisé comme exemple courant dans cette section.}
+    \label{fig:exemple5}
+\end{figure}
+
+\example{Dans le graphe de la figure~\ref{fig:exemple5} :
+\begin{itemize}
+    \item $v_0$ et $v_1$ sont adjacents ; $v_2$ est voisin de $v_0$ ;
+    \item $N(v_1) = \{v_0, v_2, v_3\}$ ;
+    \item $N(v_4) = \emptyset$ ($v_4$ est \textbf{isolé}) ;
+    \item l'arête $v_1v_2$ est incidente à $v_2$.
+\end{itemize}}
+
+Il y a plusieurs façons de représenter un graphe en mémoire de l'ordinateur. On en voit trois : la matrice d'adjacence, les listes d'adjacence et la matrice d'incidence. En général, chacune est plus ou moins adaptée au problème considéré et possède des avantages et des inconvénients, notamment par rapport à la \textbf{densité} (en arêtes) du graphe.
+
+\subsection{Matrice d'adjacence}
+
+\definition{
+    Soit $G$ un graphe à $n$ sommets. On numérote les sommets $V(G) = \{v_0, v_1, \ldots, v_{n-1}\}$. La \textbf{matrice d'adjacence} de $G$ (pour la numérotation choisie), notée $A(G)$, est la matrice carrée $n \times n$ sur $\{0,1\}$ définie par :
+    \[
+    A(G)_{ij} = \begin{cases}
+    1 & \text{si } \{v_i, v_j\} \in E(G) \\
+    0 & \text{sinon}
+    \end{cases}
+    \]
+}
+
+\example{Pour le graphe de la figure~\ref{fig:exemple5}, on obtient (lignes et colonnes indexées par $v_0, \ldots, v_4$) :
+\[
+A = \begin{pmatrix}
+0 & 1 & 1 & 0 & 0 \\
+1 & 0 & 1 & 1 & 0 \\
+1 & 1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 0 & 0
+\end{pmatrix}
+\]
+}
+\remark{La matrice d'adjacence est symétrique pour un graphe non orienté, et sa diagonale est nulle.}
+
+\subsection{Liste d'adjacence}
+
+\definition{
+    Soit $G$ un graphe à $n$ sommets. On numérote les sommets $V(G) = \{v_0, v_1, \ldots, v_{n-1}\}$.\\
+    La \textbf{liste d'adjacence} de $G$ est une liste contenant, pour chaque sommet $v_i$, la liste des indices de ses voisins.
+}
+
+\example{Pour le graphe de la figure~\ref{fig:exemple5} :
+    \[
+    \begin{aligned}
+        L[0] &= [1, 2] \\
+        L[1] &= [0, 2, 3] \\
+        L[2] &= [0, 1] \\
+        L[3] &= [1] \\
+        L[4] &= [\,]
+    \end{aligned}
+    \]
+}
+
+\subsection{Matrice d'incidence}
+
+\definition{
+    Soit $G$ un graphe à $n$ sommets et $m$ arêtes. On numérote les sommets $V(G) = \{v_0, v_1, \ldots, v_{n-1}\}$ et les arêtes $E(G) = \{e_0, e_1, \ldots, e_{m-1}\}$. La \textbf{matrice d'incidence} de $G$, notée $B(G)$, est la matrice $n \times m$ sur $\{0,1\}$ définie par :
+    \[
+    B(G)_{ij} = \begin{cases}
+    1 & \text{si } v_i \in e_j \\
+    0 & \text{sinon}
+    \end{cases}
+    \]
+}
+
+\remark{La somme des éléments de chaque colonne de la matrice d'incidence est toujours égale à 2 pour un graphe simple non orienté.}
+\remark{La somme des éléments de chaque ligne de la matrice d'incidence est égale au degré du sommet correspondant.}
+
+\example{Pour le graphe de la figure~\ref{fig:exemple5} (avec les arêtes $e_1 = v_0v_1$, $e_2 = v_0v_2$, $e_3 = v_1v_2$, $e_4 = v_1v_3$ numérotées de $1$ à $4$ comme sur la figure, et les sommets de $v_0$ à $v_4$) :
+    \[
+    M = \begin{pmatrix}
+    1 & 1 & 0 & 0 \\
+    1 & 0 & 1 & 1 \\
+    0 & 1 & 1 & 0 \\
+    0 & 0 & 0 & 1 \\
+    0 & 0 & 0 & 0
+    \end{pmatrix}
+    \]
+}
+
+
+\subsection{Comparaison des trois représentations}
+
+\remark{Pour un graphe à $n$ sommets et $m$ arêtes, on a les ordres de grandeur suivants (avec $\deg(u)$ le nombre de voisins de $u$) :
+\begin{center}
+\begin{tabular}{l|c|c|c}
+ & matrice d'adjacence & listes d'adjacence & matrice d'incidence \\ \hline
+Espace mémoire & $\Theta(n^2)$ & $\Theta(n + m)$ & $\Theta(n \cdot m)$ \\
+Tester si $uv \in E$ & $O(1)$ & $O(\deg(u))$ & $O(m)$ \\
+Parcourir les voisins de $u$ & $O(n)$ & $O(\deg(u))$ & $O(n \cdot m)$
+\end{tabular}
+\end{center}
+Les listes d'adjacence sont donc particulièrement adaptées aux graphes \textit{peu denses} ($m$ petit devant $n^2$).}
+
+\subsection{Stockage d'un graphe orienté}
+
+\definition{Soit $G = (V, A)$ un graphe orienté, avec $V = \{v_0, \ldots, v_{n-1}\}$. Les \textbf{listes d'adjacence} de $G$ sont données, pour chaque sommet $v_i$, par la liste $L[i]$ des indices des voisins sortants de $v_i$. Ainsi, $j \in L[i]$ si et seulement si $v_i \to v_j$ est un arc de $G$. De même, la matrice d'adjacence $A$ vérifie $A[i][j] = 1$ si et seulement si $(v_i, v_j) \in A$ (elle n'est plus symétrique en général).}
+
+\example{Pour le graphe orienté d'arcs $(v_0, v_1)$, $(v_0, v_4)$, $(v_1, v_2)$, $(v_1, v_3)$, $(v_3, v_2)$, $(v_4, v_3)$ :
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+    \node[bigv] (v0) at (1.5,2) {$v_0$};
+    \node[bigv] (v1) at (0,1) {$v_1$};
+    \node[bigv] (v4) at (3,1) {$v_4$};
+    \node[bigv] (v2) at (0.4,-0.4) {$v_2$};
+    \node[bigv] (v3) at (2.6,-0.4) {$v_3$};
+    \draw[darc] (v0)--(v1); \draw[darc] (v0)--(v4); \draw[darc] (v1)--(v2);
+    \draw[darc] (v1)--(v3); \draw[darc] (v3)--(v2); \draw[darc] (v4)--(v3);
+\end{tikzpicture}
+\end{center}
+on a $L[0] = [1, 4]$, $L[1] = [2, 3]$, $L[2] = [\,]$, $L[3] = [2]$ et $L[4] = [3]$.}
+
+\problem{Comment trouver une source (sommet de degré entrant nul) à partir des listes d'adjacence ?\\
+Pour chaque sommet, on cherche s'il apparaît dans l'une des listes : s'il n'apparaît dans aucune liste, c'est une source. Ici, $v_0$ est la seule source. La méthode naïve parcourt toutes les listes, ce qui coûte $O(n + m)$ \emph{par recherche de source} ; on verra (algorithme de Kahn) comment faire mieux en maintenant les degrés entrants.}
+
+\subsection{Calcul du degré d'un sommet et minoration du nombre d'arêtes}
+
+\subsubsection{Algorithme par représentation}
+\vocabulary{Le \textbf{degré} d'un sommet $v$, noté $\deg(v)$ (ou $d_G(v)$), est le nombre d'arêtes incidentes à $v$.}
+
+\training{Pour chacune des trois représentations (matrice d'adjacence, liste d'adjacence, matrice d'incidence), proposer un algorithme pour calculer le degré moyen du graphe.}
+
+\begin{algorithm}[h]
+\caption{Degré moyen (matrice d'adjacence)}
+\begin{algorithmic}[1]
+\Require graphe $G$ à $n$ sommets sous forme de matrice d'adjacence $A$
+\Ensure degré moyen de $G$
+\State $\mathit{somme\_degre} \gets 0$
+\For{$i$ de $0$ à $n-1$}
+    \For{$j$ de $0$ à $n-1$}
+        \State $\mathit{somme\_degre} \gets \mathit{somme\_degre} + A[i][j]$
+    \EndFor
+\EndFor
+\State \Return $\mathit{somme\_degre}/n$
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+\caption{Degré moyen (listes d'adjacence)}
+\begin{algorithmic}[1]
+\Require graphe $G$ à $n$ sommets sous forme de listes d'adjacence $L$
+\Ensure degré moyen de $G$
+\State $\mathit{somme\_degre} \gets 0$
+\For{$i$ de $0$ à $n-1$}
+    \State $\mathit{somme\_degre} \gets \mathit{somme\_degre} + \mathrm{len}(L[i])$ \Comment{$\mathrm{len}(L[i]) = \deg(v_i)$}
+\EndFor
+\State \Return $\mathit{somme\_degre}/n$
+\end{algorithmic}
+\end{algorithm}
+
+
+\begin{algorithm}[h]
+\caption{Degré moyen (matrice d'incidence)}
+\begin{algorithmic}[1]
+\Require graphe $G$ à $n$ sommets et $m$ arêtes sous forme de matrice d'incidence $M$
+\Ensure degré moyen de $G$
+\State $\mathit{somme\_degre} \gets 0$
+\For{$i$ de $0$ à $n-1$}
+    \For{$j$ de $0$ à $m-1$}
+        \State $\mathit{somme\_degre} \gets \mathit{somme\_degre} + M[i][j]$
+    \EndFor
+\EndFor
+\State \Return $\mathit{somme\_degre}/n$
+\end{algorithmic}
+\end{algorithm}
+
+\theorem{Théorème}{Somme des degrés}{false}{
+    Soit $G = (V, E)$ un graphe simple non orienté à $n$ sommets et $m$ arêtes. Alors :
+    $$\sum_{v \in V} \deg(v) = 2m$$
+}
+\noindent{\textbf{Preuve :} Soit $S$ la somme de tous les éléments de la matrice d'incidence de $G$.\\
+La somme de chaque ligne est égale au degré du sommet correspondant, donc $S = \sum_{v \in V} \deg(v)$.\\
+La somme de chaque colonne est égale à 2, car chaque arête a exactement deux extrémités, et il y a $m = |E(G)|$ colonnes, donc $S = 2m$.\\
+Ainsi, $\sum_{v \in V} \deg(v) = 2m$.}
+
+\example{Pour le graphe de la figure~\ref{fig:exemple5}, les degrés sont $2, 3, 2, 1, 0$ et $S = 2+3+2+1+0 = 8 = 2 \cdot 4 = 2m$.}
+
+\remark{En particulier, le \textbf{degré moyen} d'un graphe vaut $\frac{1}{n}\sum_{v \in V}\deg(v) = \frac{2m}{n}$.}
+
+\theorem{Corollaire}{Parité du degré}{false}{
+    Soit $G = (V, E)$ un graphe. Alors :
+    $$\sum_{v \in V} \deg(v) \in 2\mathbb{N}$$
+    Autrement dit, le nombre de sommets de degré impair dans un graphe est pair.
+}
+
+\example{Sept personnes se serrent la main. Il n'est pas possible que chacun d'entre eux serre la main exactement trois fois (et même un nombre impair de fois). En effet, si chacun serre la main trois fois, on obtiendrait un graphe à $7$ sommets dans lequel tous les sommets sont de degré $3$, donc $\sum_{v \in V} \deg(v) = 7 \times 3 = 21$, ce qui est impair. Or, d'après le corollaire précédent, cette somme doit être paire.}
+
+
+\subsubsection{Complexité du calcul du degré moyen}
+
+\theorem{Proposition}{Complexité du degré moyen}{false}{
+    Le calcul du degré moyen a pour complexité :
+    \begin{itemize}
+        \item $\Theta(n^2)$ avec une matrice d'adjacence (deux boucles imbriquées de $n$ itérations) ;
+        \item $\Theta(n)$ avec des listes d'adjacence (une boucle de $n$ itérations, $\mathrm{len}(L[i])$ s'obtenant en temps constant) ;
+        \item $\Theta(n \cdot m)$ avec une matrice d'incidence (deux boucles imbriquées de $n$ et $m$ itérations).
+    \end{itemize}
+}
+
+Clairement, $\Theta(n)$ est le meilleur. Pour comparer $\Theta(n^2)$ et $\Theta(n\cdot m)$, il faut connaître la relation entre $n$ et $m$.
+
+\subsubsection{Relation entre $n$ et $m$}
+
+Un graphe à $n$ sommets possède au plus $\binom{n}{2} = \frac{n(n-1)}{2}$ arêtes (c'est le nombre d'arêtes de $K_n$), donc $m = O(n^2)$. Dans l'autre sens, un graphe peut avoir $m = 0$. Si on suppose le graphe connexe, on a le résultat suivant.
+
+\theorem{Proposition}{Nombre minimal d'arêtes d'un graphe connexe}{false}{
+    Soit $G$ un graphe connexe à $n$ sommets et $m$ arêtes. Alors :
+    $$m \geq n - 1$$
+}
+\noindent{\textbf{Preuve :} Partons du graphe sans arête sur les mêmes $n$ sommets : il possède $n$ composantes connexes. Ajouter une arête réduit ce nombre d'au plus 1. Comme $G$ n'a qu'une seule composante, il faut donc au moins $n - 1$ arêtes.}
+
+\remark{Plus généralement, pour rendre connexe un graphe à $c$ composantes connexes, il faut ajouter au moins $c - 1$ arêtes.}
+
+\remark{\textbf{Comparaison des complexités.} Pour un graphe connexe, on a $n - 1 \leq m = O(n^2)$, donc $n \cdot m \geq n(n-1)$ : la complexité $\Theta(n \cdot m)$ de la matrice d'incidence est toujours au moins aussi mauvaise que $\Theta(n^2)$ (matrice d'adjacence), et strictement pire dès que le graphe n'est pas très dense. Dans tous les cas, les listes d'adjacence donnent le meilleur résultat pour le degré moyen.}
+
+\section{Arbres}
+\label{sec:arbres}
+
+\subsection{Définition et caractérisation}
+\definition{Un \textbf{arbre} est un graphe connexe et acyclique.}
+
+\vocabulary{Un sommet de degré 1 dans un arbre est appelé une \textbf{feuille}.}
+
+\theorem{Théorème}{Caractérisation des arbres}{false}{
+    Soit $G = (V, E)$ un graphe simple non orienté à $n$ sommets. Alors les propositions suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $G$ est un arbre,
+        \item Pour toute paire de sommets $u,v \in V(G)$, il existe un unique chemin (chaîne élémentaire) reliant $u$ à $v$,
+        \item $G$ est connexe, et toute suppression d'une arête de $G$ le rend non connexe,
+        \item $G$ est acyclique, et tout ajout d'une arête à $G$ le rend cyclique,
+        \item $G$ est acyclique et $|E(G)| = |V(G)| - 1$ ($m = n - 1$),
+        \item $G$ est connexe et $m = n - 1$ ($n-1$ arêtes pour $n$ sommets).
+    \end{enumerate}
+}
+
+
+\subsection{Algorithme : faire pousser un arbre}
+
+\theorem{Lemme}{}{false}{Tout arbre avec au moins deux sommets contient au moins deux feuilles.}
+\preuve{Soit $P = (v_0, \ldots, v_k)$ un chemin de longueur maximale dans l'arbre ($k \geq 1$ car l'arbre a au moins deux sommets et est connexe). Si $v_0$ avait un voisin autre que $v_1$, ce voisin serait soit hors de $P$ (et $P$ ne serait pas maximal), soit sur $P$ (et on aurait un cycle). Donc $v_0$ est de degré $1$, et de même $v_k$. Ce sont deux feuilles distinctes.}
+
+\theorem{Lemme}{}{false}{\begin{center}$G$ est un arbre avec une feuille $v$ $\Leftrightarrow \; G - v$ est un arbre. \end{center}}
+\preuve{Supprimer une feuille $v$ ne crée pas de cycle et ne déconnecte pas le graphe, car aucun chemin entre deux autres sommets ne passe par un sommet de degré $1$. Réciproquement, si $G - v$ est un arbre et que $v$ est relié à $G - v$ par exactement une arête, alors $G$ est connexe et acyclique.}
+
+\remark{Ces deux lemmes permettent de « faire pousser » un arbre : on part d'un sommet isolé et on ajoute successivement une feuille. Ils fournissent la preuve par récurrence que tout arbre à $n$ sommets possède $n - 1$ arêtes (équivalence entre les énoncés 1 et 5/6 du théorème de caractérisation).}
+
+\subsection{Arbre couvrant}
+
+\definition{Soit $G=(V, E)$ un graphe. Un \textbf{arbre couvrant} de $G$ est un sous-graphe couvrant de $G$ (ie. contenant tous les sommets de $G$) qui est un arbre.}
+\example{
+    \begin{figure}[htbp]
+    \centering
+    \tikzset{
+        vertex/.style={circle, draw, fill=black, inner sep=0pt, minimum size=3pt},
+        tree edge/.style={line width=1.5pt, red}
+    }
+
+    % 1. Graphe de départ G
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            % Sommets
+            \node[vertex, label=above:{$v_1$}] (v1) at (0,2) {};
+            \node[vertex, label=above:{$v_2$}] (v2) at (2.5,2) {};
+            \node[vertex, label=below:{$v_3$}] (v3) at (0,0) {};
+            \node[vertex, label=below:{$v_4$}] (v4) at (2.5,0) {};
+            \node[vertex, label=right:{$v_5$}] (v5) at (4,1) {};
+
+            % Arêtes
+            \draw (v1) -- (v2);
+            \draw (v1) -- (v3);
+            \draw (v2) -- (v3);
+            \draw (v2) -- (v4);
+            \draw (v3) -- (v4);
+            \draw (v2) -- (v5);
+            \draw (v4) -- (v5);
+        \end{tikzpicture}
+        \caption*{Graphe initial $G=(V,E)$}
+    \end{subfigure}
+    \hspace{0.2cm}
+    % 2. Arbre couvrant T de G
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.9]
+            % Sommets (tous conservés)
+            \node[vertex, label=above:{$v_1$}] (v1) at (0,2) {};
+            \node[vertex, label=above:{$v_2$}] (v2) at (2.5,2) {};
+            \node[vertex, label=below:{$v_3$}] (v3) at (0,0) {};
+            \node[vertex, label=below:{$v_4$}] (v4) at (2.5,0) {};
+            \node[vertex, label=right:{$v_5$}] (v5) at (4,1) {};
+
+            % Arêtes non retenues (pointillées/grises)
+            \draw[gray!40, dashed] (v2) -- (v3);
+            \draw[gray!40, dashed] (v3) -- (v4);
+            \draw[gray!40, dashed] (v4) -- (v5);
+
+            % Arêtes de l'arbre couvrant (rouges et épaissies)
+            \draw[tree edge] (v1) -- (v2);
+            \draw[tree edge] (v1) -- (v3);
+            \draw[tree edge] (v2) -- (v4);
+            \draw[tree edge] (v2) -- (v5);
+        \end{tikzpicture}
+        \caption*{Un arbre couvrant $T=(V, E')$}
+    \end{subfigure}
+    \end{figure}
+}
+
+\theorem{Proposition}{Lien entre connexité et arbre couvrant}{false}{
+    Un graphe $G$ est connexe si et seulement s'il possède un arbre couvrant.
+}
+\noindent{\textbf{Preuve :} Soit $G$ un graphe connexe.
+\begin{itemize}
+    \item Retirons de $G$, tant que possible, une arête qui ne rend pas le graphe non connexe (le graphe reste connexe).
+    \item On obtient $T$ un sous-graphe couvrant de $G$ qui est connexe par la condition sur les arêtes, et acyclique (sinon on pourrait retirer une arête du cycle sans rendre le graphe non connexe).
+    \item Donc $T$ est un arbre couvrant de $G$.
+    \item La réciproque est immédiate : si $G$ possède un arbre couvrant, alors $G$ est connexe.
+\end{itemize}}
+
+\remark{\textbf{Retour sur l'exemple « relier quatre sites ».} Si les poids sont strictement positifs, un sous-graphe couvrant connexe de poids minimum ne peut pas contenir de cycle (on pourrait retirer une arête du cycle sans perdre la connexité, et diminuer le poids). C'est donc un arbre couvrant de poids minimum ; sa construction fait l'objet d'algorithmes dédiés.}
+
+\section{Algorithme : décider si un graphe est connexe}
+
+Une question fondamentale que l'on peut se poser à propos d'un graphe est la suivante : \textit{le graphe $G$ est-il connexe ? Sinon, quelles sont les composantes connexes de $G$ ?} Pour de petits graphes, on peut le faire par inspection ; pour de grands graphes, il faut un algorithme.
+
+Plus généralement, deux problèmes algorithmiques se posent :
+\begin{itemize}
+    \item le plus évident : trouver le \textbf{chemin le plus court} entre deux sommets donnés (itinéraire routier, sortie d'un labyrinthe dont on connaît le plan) ;
+    \item si l'on programme un robot qui doit sortir d'un labyrinthe, on n'a pas accès à l'ensemble du graphe : c'est le robot lui-même qui \textbf{explore} le graphe au cours de son parcours. Les \textbf{algorithmes d'exploration} visitent tous les sommets, en partant d'un sommet et en parcourant les arêtes, afin par exemple de trouver un sommet spécifique (le sommet le plus éloigné du point de départ) ou de tester des propriétés globales (la connexité).
+\end{itemize}
+
+\subsection{Marquage des sommets}
+
+\begin{algorithm}[h]
+\caption{Algorithme de marquage}
+\begin{algorithmic}[1]
+\Require graphe $G = (V, E)$ et sommet $s \in V$
+\State marquer$(s)$
+\While{$\exists\, uv \in E$ où $u$ est marqué et $v$ non marqué}
+    \State marquer$(v)$
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\theorem{Proposition}{Correction du marquage}{false}{
+    À la fin de l'algorithme de marquage, les sommets marqués sont exactement les sommets accessibles depuis $s$. En particulier, $G$ est connexe si et seulement si tous ses sommets sont marqués.
+}
+\preuve{Un sommet n'est marqué que s'il est voisin d'un sommet déjà marqué : par récurrence, tout sommet marqué est accessible depuis $s$. Réciproquement, supposons qu'un sommet $v$ accessible depuis $s$ reste non marqué à la fin, et soit une chaîne de $s$ à $v$. Le premier sommet non marqué de cette chaîne a pour prédécesseur un sommet marqué : l'arête correspondante contredit la condition d'arrêt de la boucle.}
+
+\problem{\textbf{Comment améliorer cet algorithme ?} Si, à un moment donné, tous les voisins d'un sommet marqué sont marqués, nous n'avons plus besoin de considérer ce sommet (puisque seul un sommet non marqué peut devenir marqué, et non l'inverse). Il suffit de ne considérer que les sommets marqués « sur le bord ». En spécialisant l'ordre de traitement des arêtes à partir des sommets marqués, nous obtenons des parcours spécifiques, adaptés à différents types de problèmes. Le \textbf{parcours en largeur} prend systématiquement les arêtes les plus proches de la racine.}
+
+\reminder{Une \textbf{file} est une structure de données linéaire dans laquelle les éléments ne peuvent être insérés qu'en arrière, et supprimés qu'en avant. Elle suit le principe \textbf{FIFO} (\textit{first in, first out}) : l'élément inséré en premier dans la file est le premier à être supprimé. \textit{Enfiler} = insérer un élément dans (la fin d')une file ; \textit{défiler} = supprimer un élément de (la tête d')une file.}
+
+\subsection{Algorithme BFS : parcours en largeur}
+
+\begin{algorithm}[h]
+\caption{Parcours en largeur (BFS, \textit{breadth-first search})}
+\begin{algorithmic}[1]
+\Require graphe $G = (V, E)$ et sommet $s \in V$
+\State créer file$(Q)$
+\State marquer$(s)$
+\State enfiler$(Q, s)$
+\While{$Q \neq \emptyset$}
+    \State $u \gets$ défiler$(Q)$
+    \ForAll{$uv \in E$}
+        \If{$v$ non marqué}
+            \State marquer$(v)$
+            \State enfiler$(Q, v)$
+        \EndIf
+    \EndFor
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+\caption{Parcours en largeur (version avec distances)}
+\begin{algorithmic}[1]
+\Require graphe $G = (V, E)$ et sommet $s \in V$
+\Ensure pour tout $v \in V$, la distance $d[v]$ de $s$ à $v$
+\ForAll{$u \in V \setminus \{s\}$}
+    \State $d[u] \gets \infty$
+    \State $\mathit{parent}[u] \gets \emptyset$
+\EndFor
+\State $d[s] \gets 0$
+\State $Q \gets [s]$
+\While{$Q \neq \emptyset$}
+    \State $u \gets$ défiler$(Q)$
+    \ForAll{$uv \in E$}
+        \If{$d[v] = \infty$}
+            \State $d[v] \gets d[u] + 1$
+            \State enfiler$(Q, v)$
+            \State $\mathit{parent}[v] \gets u$
+        \EndIf
+    \EndFor
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\example{Exécution du BFS (version avec distances) depuis $s$ sur un petit graphe. Chaque sommet est annoté par sa distance $d$ à $s$ ; les sommets sont traités par « couches » : d'abord $s$, puis ses voisins, puis les voisins de ses voisins, etc.
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+    \node[bigv, fill=gray!10] (s) at (0,1) {$s$};
+    \node[bigv, fill=gray!25] (a) at (1.3,2) {$a$};
+    \node[bigv, fill=gray!25] (b) at (1.3,0) {$b$};
+    \node[bigv, fill=gray!40] (c) at (2.8,2) {$c$};
+    \node[bigv, fill=gray!40] (d) at (2.8,0) {$d$};
+    \node[bigv, fill=gray!55] (e) at (4.2,1) {$e$};
+    \draw (s)--(a); \draw (s)--(b); \draw (a)--(c); \draw (b)--(c); \draw (b)--(d); \draw (c)--(e); \draw (d)--(e);
+    \node[above=2pt of s, font=\small] {$d=0$};
+    \node[above=2pt of a, font=\small] {$d=1$};
+    \node[below=2pt of b, font=\small] {$d=1$};
+    \node[above=2pt of c, font=\small] {$d=2$};
+    \node[below=2pt of d, font=\small] {$d=2$};
+    \node[right=2pt of e, font=\small] {$d=3$};
+\end{tikzpicture}
+\end{center}
+En traitant les voisins par ordre alphabétique, la file évolue ainsi : $[s] \to [a,b] \to [b,c] \to [c,d] \to [d,e] \to [e] \to [\,]$.}
+
+\remark{\textbf{Modèle physique.} Le BFS se comporte comme une onde qui se propage depuis $s$ : à l'instant $k$, elle atteint exactement les sommets à distance $k$ de $s$. Les arêtes $uv$ avec $\mathit{parent}[v] = u$ forment un arbre (l'\textbf{arbre BFS}) qui donne un plus court chemin de $s$ à chaque sommet atteint.}
+
+\subsubsection{Complexité du BFS}
+
+\theorem{Proposition}{Complexité du BFS}{false}{
+    Si $G = (V, E)$ est représenté par des listes d'adjacence, la complexité du BFS est $O(n + m)$, où $n = |V|$ et $m = |E|$.
+}
+\noindent{\textbf{Preuve :} Chaque sommet est enfilé puis défilé une fois ; BFS traite chaque arête deux fois (une fois depuis chacune de ses extrémités). La complexité est donc linéaire par rapport à la taille de la représentation.}
+
+\remark{Si $G$ est représenté par une matrice d'adjacence, parcourir les voisins d'un sommet $u$ demande de parcourir toute la ligne $u$ (en $\Theta(n)$) : chaque sommet étant défilé une fois, la complexité devient $O(n^2)$.}
+
+\subsubsection{Correction du BFS}
+
+\theorem{Lemme}{}{false}{Après la terminaison du BFS, $d(v) \geq \operatorname{dist}(s, v)$ pour tout sommet $v \in V$.}
+\preuve{Par récurrence sur les affectations : lorsque $d[v]$ prend la valeur $d[u]+1$, il existe une chaîne de $s$ à $u$ de longueur $d[u]$ (hypothèse de récurrence) ; en lui ajoutant l'arête $uv$ on obtient une chaîne de $s$ à $v$ de longueur $d[u]+1 = d[v]$. Donc $d[v]$ est toujours la longueur d'une chaîne de $s$ à $v$, et $d[v] \geq \operatorname{dist}(s,v)$.}
+
+\theorem{Lemme}{}{false}{Si au cours du BFS $Q = [v_1, v_2, \ldots, v_r]$, alors $d(v_r) \leq d(v_1) + 1$ et $d(v_i) \leq d(v_{i+1})$ pour $i = 1, 2, \ldots, r-1$.}
+\noindent{\textbf{Preuve :} On montre que la propriété est invariante par les opérations sur la file. Initialement, $Q = [s]$ : la propriété est vraie.
+\begin{itemize}
+    \item \textbf{Cas 1 : le sommet $v_1$ est défilé de $Q$.} Si $Q$ devient vide, la propriété est trivialement vraie. Sinon, par l'hypothèse de récurrence, $d(v_1) \leq d(v_2)$ et $d(v_r) \leq d(v_1) + 1$, et donc $d(v_r) \leq d(v_2) + 1$. Les inégalités entre les autres éléments de $Q$ restent inchangées.
+    \item \textbf{Cas 2 : un nouveau sommet $v_{r+1}$ est enfilé dans $Q$.} Soit $u$ le dernier sommet défilé de $Q$, dont les voisins (parmi lesquels se trouve $v_{r+1}$) sont en train d'être examinés.
+    \begin{itemize}
+        \item Cas trivial : le défilement de $u$ a vidé $Q$. Dans ce cas, tous les sommets de $Q$, y compris $v_{r+1}$, ont la même valeur de $d$ (égale à $d(u)+1$).
+        \item Sinon, par l'hypothèse de récurrence, $d(u) \leq d(v_1)$. Donc $d(v_{r+1}) = d(u) + 1 \leq d(v_1) + 1$. On a aussi $d(v_r) \leq d(u) + 1 = d(v_{r+1})$ par l'hypothèse de récurrence.
+    \end{itemize}
+\end{itemize}
+\hfill$\square$}
+
+\theorem{Corollaire}{}{false}{Si le sommet $v_i$ est enfilé dans $Q$ avant $v_j$, alors $d(v_i) \leq d(v_j)$.}
+
+\theorem{Théorème}{Correction du BFS}{false}{
+    BFS découvre tous les sommets accessibles à partir de $s$, et après la terminaison, $d(v) = \operatorname{dist}(s, v)$ pour tout $v \in V$.
+}
+\noindent{\textbf{Preuve :} Supposons par l'absurde qu'il existe $v \in V$ tel que $d(v) \neq \operatorname{dist}(s, v)$. Soit $v$ un tel sommet qui minimise $\operatorname{dist}(s, v)$. Grâce au Lemme 1, on a $d(v) > \operatorname{dist}(s, v)$ (en particulier $v$ est accessible depuis $s$, sinon $\operatorname{dist}(s,v) = \infty = d(v)$). Considérons une chaîne de longueur minimale de $s$ à $v$, et soit $u$ le prédécesseur immédiat de $v$ sur cette chaîne : $\operatorname{dist}(s, v) = \operatorname{dist}(s, u) + 1$. Par la minimalité de $v$, on a
+$$d(v) > \operatorname{dist}(s, v) = \operatorname{dist}(s, u) + 1 = d(u) + 1.$$
+Considérons le moment où $u$ est défilé de $Q$.
+\begin{itemize}
+    \item \textbf{Cas 1 :} $v$ n'est pas marqué : $d(v) = d(u) + 1$.
+    \item \textbf{Cas 2 :} $v$ a déjà été traité (défilé) : $d(v) \leq d(u)$ (corollaire).
+    \item \textbf{Cas 3 :} $v$ est dans la file : il a été enfilé au moment du traitement d'un sommet $w$, défilé avant $u$, pour lequel $d(v) = d(w) + 1$. Par le corollaire, on a $d(w) \leq d(u)$, et donc $d(v) \leq d(u) + 1$.
+\end{itemize} 
+Les trois cas contredisent l'inégalité $d(v) > d(u) + 1$.}
+
+\remark{\textbf{Résumé du BFS.} Algorithme efficace pour explorer un graphe, de complexité $O(n + m)$. Il parcourt les sommets à partir d'un sommet « source » par des couches : $s$ d'abord, ensuite les voisins de $s$, ensuite les voisins des voisins de $s$, etc. Il est bien adapté aux problèmes où l'on cherche un plus court chemin (en nombre d'arêtes) : par exemple, si l'on veut résoudre le Rubik's Cube en un nombre minimum de coups.}
+
+\section{Parcours en profondeur (DFS)}
+
+\subsection{Exploration d'un labyrinthe et piles}
+
+\example{\textbf{Exploration d'un labyrinthe.} Pour explorer un labyrinthe, il suffit d'une pelote de ficelle et d'un morceau de craie : on marque à la craie les directions que l'on a déjà visitées pour empêcher de boucler, et on utilise la ficelle pour pouvoir revenir au point de départ. On peut utiliser le même principe pour explorer un graphe : c'est le parcours en profondeur (la craie correspond au marquage, la ficelle à la pile).}
+
+\reminder{Une \textbf{pile} est une structure de données linéaire dans laquelle les éléments ne peuvent être insérés et supprimés qu'en haut de la pile. Elle suit le principe \textbf{LIFO} (\textit{last in, first out}) : l'élément inséré en dernier est le premier à être supprimé. \textit{Empiler} (en anglais \textit{push}) = ajouter un élément sur la pile ; \textit{dépiler} (en anglais \textit{pop}) = enlever un élément de la pile et le renvoyer.}
+
+\subsection{DFS pour les graphes connexes}
+
+\begin{algorithm}[h]
+\caption{Parcours en profondeur (DFS) pour les graphes connexes, version itérative}
+\begin{algorithmic}[1]
+\Require graphe $G = (V, E)$ et sommet $r \in V$
+\State créer pile$(S)$
+\ForAll{$u \in V$}
+    \State $\mathit{marqué}[u] \gets \text{Faux}$
+\EndFor
+\State empiler$(S, r)$
+\While{$S \neq \emptyset$}
+    \State $u \gets$ dépiler$(S)$
+    \If{$\mathit{marqué}[u] = \text{Faux}$}
+        \State $\mathit{marqué}[u] \gets \text{Vrai}$
+        \ForAll{$uv \in E$}
+            \State empiler$(S, v)$
+        \EndFor
+    \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+\caption{Version récursive de DFS pour les graphes connexes}
+\begin{algorithmic}[1]
+\Procedure{explorer}{$G, u$}
+    \State $\mathit{marqué}[u] \gets \text{Vrai}$
+    \ForAll{$uv \in E(G)$}
+        \If{$\mathit{marqué}[v] = \text{Faux}$}
+            \State \textproc{explorer}$(G, v)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\theorem{Proposition}{Correction de la procédure \textproc{explorer}}{false}{
+    La procédure \textproc{explorer}$(G, u)$ visite tous les sommets de $G$ atteignables à partir de $u$.
+}
+\preuve{Supposons par l'absurde que, à la fin de l'exécution de \textproc{explorer}$(G, u)$, il existe un sommet $v$ atteignable à partir de $u$ mais non marqué. Soit $P$ une chaîne de $u$ à $v$. Soit $w$ le dernier sommet de $P$ (le plus éloigné de $u$) qui est marqué, et $x$ le successeur de $w$ dans $P$. Contradiction : la procédure \textproc{explorer}$(G, w)$ aurait marqué le sommet $x$.}
+
+\subsubsection{Terminologie et arêtes retour}
+
+\vocabulary{L'exécution de \textproc{explorer}$(G, a)$ sur un graphe $G$ (en parcourant les arêtes par ordre alphabétique) produit un arbre : chaque fois qu'un nouveau sommet $v$ est marqué depuis un sommet $u$ (c'est-à-dire que \textproc{explorer}$(G, v)$ est appelé lorsque l'algorithme traite $u$), on trace une flèche de $u$ vers $v$. Ces arêtes forment l'\textbf{arbre DFS}. Les autres arêtes sont appelées les \textbf{arêtes retour}.}
+
+\vocabulary{Dans l'arbre DFS : $a$ est la \textbf{racine} de l'arbre ; les autres sommets sont des \textbf{descendants} de $a$ ; de même, un sommet $f$ a pour descendants les sommets de son sous-arbre ; inversement, $f$ est un \textbf{ancêtre} de ses descendants. Les ancêtres immédiats sont les \textbf{parents}, et les descendants immédiats sont les \textbf{enfants} : si $c$ est le parent de $f$, alors $f$ est l'enfant de $c$.}
+
+\subsubsection{Graphes non connexes et composantes connexes}
+
+Si le graphe n'est pas connexe, un seul appel à \textproc{explorer} ne visite que la composante connexe de la racine.
+
+\begin{algorithm}[h]
+\caption{DFS pour un graphe quelconque}
+\begin{algorithmic}[1]
+\Procedure{explorer}{$G, u$}
+    \State $\mathit{marqué}[u] \gets \text{Vrai}$
+    \ForAll{$uv \in E(G)$}
+        \If{$\mathit{marqué}[v] = \text{Faux}$}
+            \State \textproc{explorer}$(G, v)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\Procedure{DFS}{$G$}
+    \ForAll{$u \in V(G)$}
+        \State $\mathit{marqué}[u] \gets \text{Faux}$
+    \EndFor
+    \ForAll{$u \in V(G)$}
+        \If{$\mathit{marqué}[u] = \text{Faux}$}
+            \State \textproc{explorer}$(G, u)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+On peut utiliser le parcours en profondeur pour identifier les \textbf{composantes connexes} d'un graphe : on numérote les composantes grâce à un compteur $cc$ incrémenté à chaque nouvel appel de \textproc{explorer} depuis la procédure \textproc{DFS}, et une procédure \textproc{prévisite} enregistre le numéro de la composante.
+
+\begin{algorithm}[h]
+\caption{Composantes connexes par DFS}
+\begin{algorithmic}[1]
+\Procedure{prévisite}{$u$}
+    \State $\mathit{ccnum}[u] \gets \mathit{cc}$
+\EndProcedure
+\Procedure{explorer}{$G, u$}
+    \State $\mathit{marqué}[u] \gets \text{Vrai}$
+    \State \textproc{prévisite}$(u)$
+    \ForAll{$uv \in E(G)$}
+        \If{$\mathit{marqué}[v] = \text{Faux}$}
+            \State \textproc{explorer}$(G, v)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\Procedure{DFS}{$G$}
+    \State $\mathit{cc} \gets 0$
+    \ForAll{$u \in V(G)$}
+        \State $\mathit{marqué}[u] \gets \text{Faux}$
+    \EndFor
+    \ForAll{$u \in V(G)$}
+        \If{$\mathit{marqué}[u] = \text{Faux}$}
+            \State $\mathit{cc} \gets \mathit{cc} + 1$
+            \State \textproc{explorer}$(G, u)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{Complexité du DFS}
+
+\theorem{Proposition}{Complexité du DFS}{false}{
+    La complexité du parcours en profondeur est $O(n + m)$ (égale à celle du parcours en largeur).
+}
+\noindent{\textbf{Preuve :} Chaque sommet n'est exploré qu'une seule fois, grâce au marquage. Pendant l'exploration d'un sommet $u$, il y a deux étapes : (1) marquer le sommet (et éventuellement la pré- et la post-visite), (2) parcourir les arêtes incidentes à $u$ pour vérifier si elles mènent à un sommet non marqué. Le temps total de l'étape 1 est $O(n)$. Dans l'étape 2, chaque arête $uv \in E$ est examinée exactement deux fois (une fois pendant \textproc{explorer}$(G, u)$ et une fois pendant \textproc{explorer}$(G, v)$ ; une seule fois si elle est orientée). Le temps total de l'étape 2 est donc $O(m)$.}
+
+\section{Parcours en profondeur dans les graphes orientés}
+
+\subsection{DFS orienté, pré-visites et post-visites}
+
+Le parcours en profondeur s'étend tel quel aux graphes orientés : il suffit de ne parcourir que les arcs \textit{sortants} $(u, v) \in E(G)$.
+
+\begin{algorithm}[h]
+\caption{DFS dans les graphes orientés (version itérative)}
+\begin{algorithmic}[1]
+\Require graphe orienté $G = (V, E)$ et sommet $r \in V$
+\State créer pile$(S)$
+\ForAll{$u \in V$}
+    \State $\mathit{marqué}[u] \gets \text{Faux}$
+\EndFor
+\State empiler$(S, r)$
+\While{$S \neq \emptyset$}
+    \State $u \gets$ dépiler$(S)$
+    \If{$\mathit{marqué}[u] = \text{Faux}$}
+        \State $\mathit{marqué}[u] \gets \text{Vrai}$
+        \ForAll{$(u, v) \in E$}
+            \State empiler$(S, v)$
+        \EndFor
+    \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+\caption{DFS dans les graphes orientés (version récursive)}
+\begin{algorithmic}[1]
+\Procedure{explorer}{$G, u$}
+    \State $\mathit{marqué}[u] \gets \text{Vrai}$
+    \ForAll{$(u, v) \in E(G)$}
+        \If{$\mathit{marqué}[v] = \text{Faux}$}
+            \State \textproc{explorer}$(G, v)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\Procedure{DFS}{$G$}
+    \ForAll{$u \in V(G)$}
+        \State $\mathit{marqué}[u] \gets \text{Faux}$
+    \EndFor
+    \ForAll{$u \in V(G)$}
+        \If{$\mathit{marqué}[u] = \text{Faux}$}
+            \State \textproc{explorer}$(G, u)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+On ajoute des \textbf{pré-visites} et des \textbf{post-visites} : un compteur de temps $t$ est incrémenté à chaque pré-visite et à chaque post-visite.
+
+\begin{algorithm}[h]
+\caption{Parcours en profondeur : pré- et post-visites}
+\begin{algorithmic}[1]
+\Procedure{prévisite}{$u$}
+    \State $\mathit{pre}[u] \gets t$
+    \State $t \gets t + 1$
+\EndProcedure
+\Procedure{postvisite}{$u$}
+    \State $\mathit{post}[u] \gets t$
+    \State $t \gets t + 1$
+\EndProcedure
+\Procedure{explorer}{$G, u$}
+    \State $\mathit{marqué}[u] \gets \text{Vrai}$
+    \State \textproc{prévisite}$(u)$
+    \ForAll{$(u, v) \in E(G)$}
+        \If{$v$ non marqué}
+            \State \textproc{explorer}$(G, v)$
+        \EndIf
+    \EndFor
+    \State \textproc{postvisite}$(u)$
+\EndProcedure
+\Procedure{DFS}{$G$}
+    \State $t \gets 1$
+    \ForAll{$u \in V(G)$}
+        \State $\mathit{marqué}[u] \gets \text{Faux}$
+    \EndFor
+    \ForAll{$u \in V(G)$}
+        \If{$\mathit{marqué}[u] = \text{Faux}$}
+            \State \textproc{explorer}$(G, u)$
+        \EndIf
+    \EndFor
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+\remark{La complexité du DFS avec pré- et post-visites reste $O(n + m)$ : on marque chaque sommet en $O(n)$ au total et on parcourt les arcs sortants de chaque sommet, soit $O(m)$ au total.}
+
+\theorem{Théorème}{Théorème des parenthèses}{false}{
+    Pour toute paire de sommets $u$ et $v$ d'un graphe, soit les deux intervalles $[\mathit{pre}(u), \mathit{post}(u)]$ et $[\mathit{pre}(v), \mathit{post}(v)]$ sont disjoints, soit l'un est contenu dans l'autre.
+}
+\noindent{\textbf{Justification :} L'intervalle $[\mathit{pre}(u), \mathit{post}(u)]$ représente le temps pendant lequel le sommet $u$ était sur la pile $S$ (appels récursifs en cours). Si $[\mathit{pre}(u), \mathit{post}(u)] \cap [\mathit{pre}(v), \mathit{post}(v)] \neq \emptyset$, alors il existe un temps $t$ où $u$ et $v$ étaient dans la pile $S$. Si $u$ a été empilé avant $v$, alors $u$ sera dépilé après $v$, et donc $\mathit{pre}(u) < \mathit{pre}(v) < \mathit{post}(v) < \mathit{post}(u)$. De même, si $v$ a été empilé avant $u$, alors $\mathit{pre}(v) < \mathit{pre}(u) < \mathit{post}(u) < \mathit{post}(v)$.}
+
+\subsection{Classification des arcs}
+
+\definition{Un parcours en profondeur dans un graphe orienté $G$ donne lieu à $4$ types d'arcs de $G$. On dit que l'arc $(u, v)$ est :
+\begin{enumerate}
+    \item un \textbf{arc de l'arbre} si $u$ est un parent de $v$ ;
+    \item un \textbf{arc avant} si $u$ est un ancêtre (non parent) de $v$ ;
+    \item un \textbf{arc retour} si $v$ est un ancêtre de $u$ ;
+    \item un \textbf{arc transverse} dans les autres cas.
+\end{enumerate}}
+
+\theorem{Proposition}{Caractérisation par les intervalles}{false}{
+    Notons $[_u\ ]_u$ l'intervalle $[\mathit{pre}[u], \mathit{post}[u]]$.
+    \begin{itemize}
+        \item $u$ est un ancêtre de $v$ si et seulement si $u$ est marqué en premier et $v$ est marqué pendant \textproc{explorer}$(u)$, si et seulement si $[\mathit{pre}(u), \mathit{post}(u)] \supset [\mathit{pre}(v), \mathit{post}(v)]$ ;
+        \item puisque $u$ est un descendant de $v$ si et seulement si $v$ est un ancêtre de $u$, $(u, v)$ est un arc retour si et seulement si $[\mathit{pre}(u), \mathit{post}(u)] \subset [\mathit{pre}(v), \mathit{post}(v)]$ ;
+        \item finalement, $(u, v)$ est transverse si et seulement si $[\mathit{pre}(u), \mathit{post}(u)] \cap [\mathit{pre}(v), \mathit{post}(v)] = \emptyset$.
+    \end{itemize}
+}
+
+\remark{\textbf{Résumé} des différentes possibilités pour un arc $(u, v)$ :
+\begin{center}
+\begin{tabular}{ll}
+$[_u\ [_v\ ]_v\ ]_u$ & arcs de l'arbre et arcs avant \\
+$[_v\ [_u\ ]_u\ ]_v$ & arcs retour \\
+$[_v\ ]_v\ [_u\ ]_u$ & arcs transverses
+\end{tabular}
+\end{center}
+En particulier, si $(u,v)$ est un arc avec $\mathit{post}(u) < \mathit{post}(v)$, alors $(u, v)$ est un arc retour.}
+
+\example{Considérons le graphe orienté d'arcs $ab$, $bc$, $cd$, $db$, $ac$, $ae$, $ed$ (en parcourant les voisins par ordre alphabétique, depuis $a$). Les valeurs $(\mathit{pre}, \mathit{post})$ sont : $a : (1, 10)$, $b : (2, 7)$, $c : (3, 6)$, $d : (4, 5)$, $e : (8, 9)$.
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \node[bigv] (a) at (0,1.5) {$a$};
+    \node[bigv] (b) at (2,3) {$b$};
+    \node[bigv] (c) at (4.5,3) {$c$};
+    \node[bigv] (d) at (4.5,0.8) {$d$};
+    \node[bigv] (e) at (2,0) {$e$};
+    \node[font=\scriptsize, left=2pt of a] {$1$--$10$};
+    \node[font=\scriptsize, above=2pt of b] {$2$--$7$};
+    \node[font=\scriptsize, above=2pt of c] {$3$--$6$};
+    \node[font=\scriptsize, right=2pt of d] {$4$--$5$};
+    \node[font=\scriptsize, below=2pt of e] {$8$--$9$};
+    \draw[darc, red, thick] (a)--(b);
+    \draw[darc, red, thick] (b)--(c);
+    \draw[darc, red, thick] (c)--(d);
+    \draw[darc, red, thick] (a)--(e);
+    \draw[darc, green!60!black, thick] (d) -- (b);
+    \draw[darc, orange, thick] (a) to[bend right=20] (c);
+    \draw[darc, blue, thick] (e)--(d);
+\end{tikzpicture}
+\end{center}
+En rouge les arcs de l'arbre ($ab$, $bc$, $cd$, $ae$), en orange l'arc avant $ac$ ($[1,10] \supset [3,6]$), en vert l'arc retour $db$ ($[4,5] \subset [2,7]$) et en bleu l'arc transverse $ed$ ($[8,9] \cap [4,5] = \emptyset$).}
+
+\subsection{Détection de circuits}
+
+\theorem{Théorème}{Circuits et arcs retour}{false}{
+    Un graphe orienté contient un circuit si et seulement si le parcours en profondeur trouve un arc retour.
+}
+\preuve{Si le DFS trouve un arc retour $(u, v)$, alors $v$ est un ancêtre de $u$ : en suivant l'arbre de $v$ à $u$ puis l'arc $(u, v)$, on obtient un circuit. Inversement, si le graphe possède un circuit $C = (v_1, v_2, \ldots, v_k, v_1)$, soit $v_i$ le premier sommet de $C$ visité. Tous les autres sommets $v_j$ de $C$ sont atteignables depuis $v_i$ et seront donc ses descendants dans l'arbre DFS. En particulier, l'arc $(v_{i-1}, v_i)$ (ou $(v_k, v_1)$ si $i = 1$) est un arc retour.}
+
+\section{Graphes orientés acycliques et tri topologique}
+
+\subsection{À quoi servent les DAG ?}
+
+Les DAG permettent de modéliser des relations telles que les causalités, les hiérarchies et les dépendances temporelles. Par exemple, supposons que l'on doive effectuer de nombreuses tâches, mais que certaines d'entre elles ne puissent pas commencer avant que d'autres ne soient terminées. La question qui se pose alors est de savoir quel est l'ordre valide dans lequel les tâches doivent être accomplies.
+
+\example{Vous devez vous réveiller avant de vous lever. Vous devez être levé, mais pas encore habillé, pour prendre une douche, et vous devez prendre une douche avant de vous habiller.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+    \node[draw, rounded corners, font=\small] (a) at (0,1.2) {se réveiller};
+    \node[draw, rounded corners, font=\small] (b) at (3,1.2) {se lever};
+    \node[draw, rounded corners, font=\small] (c) at (0,0) {se doucher};
+    \node[draw, rounded corners, font=\small] (d) at (3,0) {s'habiller};
+    \draw[darc] (a)--(b); \draw[darc] (b)--(c); \draw[darc] (c)--(d);
+\end{tikzpicture}
+\end{center}}
+
+\remark{De telles contraintes sont commodément représentées par un graphe orienté dans lequel chaque tâche est un sommet, et il existe un arc de $u$ à $v$ si $u$ est une précondition pour $v$. En d'autres termes, avant d'exécuter une tâche, toutes les tâches qui lui sont liées doivent être achevées. Si ce graphe orienté comporte un circuit, il n'y a pas de solution. Si, par contre, le graphe est un DAG, on aimerait trier les sommets de sorte que chaque arête aille d'un sommet antérieur à un sommet postérieur, afin que toutes les contraintes de précédence soient satisfaites.}
+
+\subsection{Tri topologique}
+
+\definition{Un \textbf{tri topologique} d'un graphe orienté $G = (V, E)$ est une énumération $(s_1, s_2, \ldots, s_n)$ des éléments de $V$ telle que, pour tous $i, j$, on ait $(s_i, s_j) \in E \Rightarrow i < j$.}
+
+\remark{Un tri topologique permet de déterminer l'ordre dans lequel effectuer les actions tout en respectant les dépendances. Dans l'exemple précédent, \textit{se réveiller, se lever, se doucher, s'habiller} est un tri topologique.}
+
+\theorem{Propriété}{Existence d'un tri topologique}{false}{
+    Un graphe orienté admet un tri topologique si et seulement s'il ne contient aucun cycle (circuit).
+}
+\noindent{\textbf{Preuve :}
+\begin{itemize}
+    \item \textbf{Tri topologique $\Rightarrow$ acyclique.} Par l'absurde, supposons qu'il existe un circuit $(v_1, v_2, \ldots, v_k, v_1)$. Notons $\mathrm{pos}(v)$ la position de $v$ dans l'énumération. Il existe forcément $i \leq k$ tel que $\mathrm{pos}(v_i) > \mathrm{pos}(v_{i+1})$ (avec $v_{k+1} = v_1$), sinon on aurait $\mathrm{pos}(v_1) < \mathrm{pos}(v_2) < \cdots < \mathrm{pos}(v_k) < \mathrm{pos}(v_1)$. Contradiction avec le fait que $(v_i, v_{i+1}) \in E$.
+    \item \textbf{Acyclique $\Rightarrow$ tri topologique.} On fait un parcours en profondeur. L'ordre topologique est l'\textbf{ordre inverse des post-visites} (ordre des sommets par $\mathit{post}$ décroissant). Si on avait un arc $(u, v)$ avec $u$ placé après $v$ dans cet ordre, on aurait $\mathit{post}(u) < \mathit{post}(v)$, donc $(u, v)$ serait un arc retour, et $G$ ne serait pas acyclique.
+\end{itemize}
+\hfill$\square$}
+
+\remark{\textbf{Tri topologique par date postfixe.} Si $G$ est un DAG, un ordre topologique peut donc être trouvé en effectuant un DFS (en $O(n + m)$) puis en triant les sommets par valeur $\mathit{post}$ décroissante (il n'est même pas nécessaire de trier : on peut ajouter chaque sommet en tête d'une liste lors de sa post-visite).}
+
+\example{\textbf{Application : tableur.} Dans un tableur, chaque cellule est un sommet, et un arc $X \to Y$ signifie que la formule de $Y$ utilise la valeur de $X$ : on obtient un graphe de dépendances, \emph{orienté} car la relation n'est pas symétrique. Lorsque la valeur d'une cellule (par exemple $A2$) change, il faut recalculer ses descendants \textbf{dans un ordre topologique} : ainsi, chaque cellule n'est recalculée qu'après toutes les cellules dont elle dépend. De même, pour préparer un café, \textit{mettre le filtre} et \textit{moudre le café} doivent précéder \textit{mettre le café}, qui précède \textit{verser l'eau chaude} (après \textit{chauffer l'eau}), puis \textit{boire le café} : tout ordre topologique du graphe de dépendances est un ordre valide.}
+
+\subsection{Sources, puits et algorithme de Kahn}
+
+\remark{Dans un tri topologique de $G$, le premier sommet est une \textbf{source} (aucun arc n'entre dans le sommet) ; de même, le dernier sommet est un \textbf{puits} (aucun arc ne sort du sommet).}
+
+\theorem{Théorème}{Sources et puits d'un DAG}{false}{
+    Tout graphe orienté acyclique (avec au moins $2$ sommets) contient au moins une source et au moins un puits.
+}
+\preuve{Considérons un chemin $P = (v_0, \ldots, v_k)$ de longueur maximale dans le DAG (il existe car le graphe est fini et sans circuit, donc les chemins sont élémentaires). Si $v_0$ avait un arc entrant $(u, v_0)$, alors soit $u \notin P$ et le chemin $(u, v_0, \ldots, v_k)$ serait plus long, soit $u \in P$ et on aurait un circuit : donc $v_0$ est une source. Symétriquement, $v_k$ est un puits.}
+
+\remark{Ce théorème est la base d'une autre approche du tri topologique :
+\begin{itemize}
+    \item trouver un sommet source de $G$ ;
+    \item le placer comme premier sommet du tri topologique, puis le supprimer de $G$ ;
+    \item répéter de manière récursive sur le graphe restant.
+\end{itemize}
+Une \textbf{implémentation naïve} (à chaque itération, chercher un sommet de degré entrant nul puis supprimer le sommet de $G$) a une complexité $O(n(m+n))$, car il y a $n$ itérations coûtant chacune $O(n + m)$.}
+
+\problem{\textbf{Comment trouver une source de manière efficace ?} On peut garder une file avec les sommets de degré entrant $0$, pour ne pas avoir à rechercher ces sommets plusieurs fois ; le degré entrant d'un sommet ne change que lorsque l'un de ses voisins entrants est supprimé ; et on garde un tableau des degrés entrants des sommets pour ne pas avoir à modifier le graphe.}
+
+\begin{algorithm}[h]
+\caption{Algorithme de Kahn (tri topologique)}
+\begin{algorithmic}[1]
+\Require graphe orienté acyclique $G = (V, E)$
+\State $L \gets [\,]$
+\State $Q \gets$ file vide
+\ForAll{$u \in V$}
+    \State $d^-(u) \gets \deg^-_G(u)$
+    \If{$d^-(u) = 0$}
+        \State enfiler$(Q, u)$
+    \EndIf
+\EndFor
+\While{$Q \neq \emptyset$}
+    \State $v \gets$ défiler$(Q)$
+    \State $L \gets L + v$
+    \ForAll{$u \in N^+(v)$}
+        \State $d^-(u) \gets d^-(u) - 1$
+        \If{$d^-(u) = 0$}
+            \State enfiler$(Q, u)$
+        \EndIf
+    \EndFor
+\EndWhile
+\State \Return $L$
+\end{algorithmic}
+\end{algorithm}
+
+\theorem{Proposition}{Complexité de l'algorithme de Kahn}{false}{
+    L'algorithme de Kahn a pour complexité $O(n + m)$, la même que celle du DFS.
+}
+\noindent{\textbf{Preuve :} L'initialisation prend un temps $O(n + m)$ (calcul des degrés entrants), la boucle \textit{tant que} est parcourue $O(n)$ fois, et réduire le degré de tous les voisins sortants de $v$ est de complexité $O(|N^+(v)|)$. Une majoration grossière donne $O(n \cdot m)$. Or, si on est attentif, on remarque que chaque arc n'est traité qu'une seule fois (au moment où son origine est défilée), donc finalement la boucle \textit{tant que} prend un temps $\sum_{v} (1 + |N^+(v)|) = O(n + m)$.}
+
+\section{Composantes fortement connexes}
+
+\subsection{Définition}
+
+\remark{\textbf{Rappel : connexité dans les graphes orientés.} La notion de connexité dans les graphes orientés change : $u$ accessible depuis $v$ n'implique plus $v$ accessible depuis $u$.}
+
+\definition{Soit $G = (V, E)$ un graphe orienté. Un ensemble $C \subseteq V$ est une \textbf{composante fortement connexe} (CFC) si tout sommet de $C$ est accessible depuis tout autre sommet de $C$ (et on conserve la notion de \textit{maximalité} : $C$ n'est contenu dans aucun ensemble strictement plus grand ayant cette propriété). D'une façon informelle, une composante fortement connexe consiste en tous les sommets tels que, pour chaque paire de sommets $u$, $v$, il existe un chemin de $u$ à $v$ et un chemin de $v$ à $u$.}
+
+\theorem{Propriété}{Relation d'équivalence}{false}{
+    Soit $\sim$ la relation suivante : $u \sim v$ si et seulement s'il existe un chemin de $u$ à $v$ \emph{et} aussi un chemin de $v$ à $u$. C'est une relation d'équivalence (réflexive, symétrique et transitive). Ses classes d'équivalence forment une partition de $V(G)$ : ce sont les composantes fortement connexes de $G$.
+}
+
+\remark{Dans un graphe non orienté, un DFS depuis $s$ visite exactement la composante connexe de $s$. Ce n'est pas le cas pour les composantes fortement connexes : un DFS depuis un sommet visite tous les sommets \emph{accessibles}, et l'ensemble visité n'est en général pas une composante fortement connexe (il peut en contenir plusieurs, et un DFS depuis un autre sommet peut visiter un ensemble différent).}
+
+\subsection{Le graphe contracté est acyclique}
+
+\vocabulary{Si on identifie chaque classe comme un sommet unique (on \textbf{contracte} chaque composante fortement connexe), on obtient le \textbf{graphe contracté} $G'$ : on trace un arc $C \to D$ s'il existe dans $G$ un arc d'un sommet de $C$ vers un sommet de $D$ (avec $C \neq D$).}
+
+\theorem{Théorème}{Le graphe contracté est un DAG}{false}{
+    Soit $G$ un graphe orienté quelconque, et soit $G'$ le graphe obtenu en contractant chaque composante fortement connexe à un seul sommet. Alors $G'$ est un graphe orienté acyclique (un DAG).
+}
+\preuve{Soit $\mathcal{C} = (C_1, C_2, \ldots, C_k, C_1)$ un circuit dans $G'$ ($k \geq 2$, puisqu'il n'y a pas de boucle dans $G'$). Alors tous les sommets de $G$ dans la composante fortement connexe $C_i$ sont atteignables depuis tous les sommets de $C_j$, pour tous $i, j \in \{1, \ldots, k\}$ : on suit les arcs du circuit entre composantes, et à l'intérieur de chaque composante les chemins existent par forte connexité. Donc $V(C_1) \cup V(C_2) \cup \cdots \cup V(C_k)$ est contenu dans une seule composante fortement connexe, ce qui contredit la maximalité des $C_i$ (distinctes). Il n'y a donc pas de circuit.}
+
+\remark{En particulier, pour deux composantes fortement connexes distinctes $C$ et $D$, on ne peut pas avoir à la fois un arc de $C$ vers $D$ et un arc de $D$ vers $C$. De plus, on peut effectuer un tri topologique des composantes fortement connexes.}
+
+\subsection{Algorithme de calcul des composantes fortement connexes}
+
+\textbf{Idée générale.} On commence par un parcours en profondeur sur $G$. On identifie les sommets par ordre décroissant de date de post-visite, et on considère $G'$ le graphe $E' = \{(v, u) \mid (u, v) \in E\}$ où l'on a inversé les arêtes. On fait un parcours dans $G'$ en priorisant à chaque fois le sommet non visité de post-visite maximale avec le précédent parcours. Les CFC apparaissent en utilisant les arcs de la forêt des arêtes utilisées durant le parcours.
+
+\theorem{Propriété}{1}{false}{
+    Si aucun sommet n'est encore marqué, l'appel \textproc{explorer}$(u)$ visite exactement les sommets atteignables depuis $u$.
+}
+
+\theorem{Propriété}{2}{false}{
+    Pour une composante fortement connexe $C$, posons $P(C) = \max\{\mathit{post}(v) : v \in C\}$. S'il existe un arc de $C_i$ vers $C_j$ (avec $C_i \neq C_j$), alors $P(C_i) \geq P(C_j)$.
+}
+\noindent{\textbf{Preuve :} On distingue la composante dans laquelle le DFS découvre un sommet en premier.
+\begin{enumerate}
+    \item \textbf{Si c'est $C_i$ :} soit $x$ son premier sommet découvert. Tous les sommets de $C_i$ et de $C_j$ sont atteignables depuis $x$. L'appel \textproc{explorer}$(x)$ ne termine qu'après leur exploration. Ainsi $P(C_i) = \mathit{post}(x) > P(C_j)$.
+    \item \textbf{Si c'est $C_j$ :} son premier sommet découvert permet d'explorer toute $C_j$, mais ne permet pas d'atteindre $C_i$ (sinon $C_i$ et $C_j$ seraient fortement connexes ensemble). Tous les sommets de $C_j$ reçoivent donc leur date $\mathit{post}$ avant la découverte du premier sommet de $C_i$. Ainsi, $P(C_j) < P(C_i)$.
+\end{enumerate}
+\hfill$\square$}
+
+\theorem{Corollaire}{}{false}{
+    Soient $C_i$ et $C_j$ des composantes fortement connexes de $G$. S'il existe un arc d'un sommet de $C_i$ à un sommet de $C_j$, alors $\max\{\mathit{post}(v) : v \in C_i\} \geq \max\{\mathit{post}(v) : v \in C_j\}$.
+}
+
+\remark{Le sommet avec la valeur maximum de $\mathit{post}(\cdot)$ dans une recherche en profondeur appartient à une composante fortement connexe de type \textbf{source} (dans le graphe contracté).}
+
+\remark{\textbf{Vers l'algorithme.}
+\begin{enumerate}
+    \item Si $u$ est un sommet dans une composante fortement connexe $C_i$ qui est un \emph{puits} dans le graphe contracté $G'$ (tous les arcs incidents à $C_i$ pointent vers $C_i$), alors \textproc{explorer}$(u)$ va parcourir précisément les sommets de $C_i$.
+    \item Le sommet avec la valeur maximum de $\mathit{post}(\cdot)$ dans un DFS appartient à une composante fortement connexe de type \emph{source}.
+    \item \textbf{La dernière astuce.} Soit $G^R$ le graphe orienté inverse, défini par $G^R = (V, E^R)$ où $(u,v) \in E^R$ si et seulement si $(v,u) \in E$ (on inverse la direction des arcs). $G^R$ a les mêmes composantes fortement connexes que $G$. En effectuant un parcours en profondeur sur $G^R$, le sommet avec la valeur maximale de $\mathit{post}(\cdot)$ appartient à une composante fortement connexe de $G^R$ de type « source », c'est-à-dire à une composante fortement connexe de $G$ de type « puits ».
+    \item \textbf{Comment continuer ?} Tout comme dans l'algorithme de Kahn : une fois que l'on a trouvé la première composante fortement connexe $C_1$ et qu'on l'a supprimée du graphe, le sommet avec le nombre $\mathit{post}$ maximum dans $G - V(C_1)$ appartiendra à une composante fortement connexe de type puits de $G - V(C_1)$. On peut donc continuer à utiliser les nombres $\mathit{post}(\cdot)$ du parcours en profondeur initial sur $G^R$ pour produire successivement la deuxième composante fortement connexe, la troisième, etc.
+\end{enumerate}}
+
+\method{Algorithme des composantes fortement connexes}{
+    \begin{enumerate}
+        \item Exécuter un parcours en profondeur sur $G^R$ et garder pour chaque sommet sa valeur $\mathit{post}$.
+        \item Trier les sommets par valeur $\mathit{post}$ décroissante.
+        \item Exécuter un parcours en profondeur sur $G$ selon cet ordre (en particulier, chaque fois que la procédure \textproc{DFS} appelle la procédure \textproc{explorer}, commencer par le premier sommet non visité selon cet ordre). Chaque arbre de la forêt ainsi obtenue est une composante fortement connexe de $G$.
+    \end{enumerate}
+}
+
+\remark{L'algorithme symétrique fonctionne aussi : on effectue le premier DFS sur $G$, puis le second sur $G^R$ en traitant les sommets par $\mathit{post}$ décroissant (calculé sur $G$). L'ensemble de l'algorithme repose sur deux DFS, donc sa complexité est $O(n + m)$.}
+
+\theorem{Résumé}{Applications du parcours en profondeur}{false}{
+    \begin{enumerate}
+        \item \textbf{Détection de circuits} dans les graphes orientés : un DFS révèle un arc retour si et seulement si le graphe contient un circuit.
+        \item \textbf{Tri topologique} des graphes orientés acycliques : il suffit de faire un DFS qui garde trace des temps de visite, et ensuite de trier les sommets par nombre $\mathit{post}$ décroissant.
+        \item \textbf{Calcul des composantes fortement connexes} d'un graphe orienté : on fait un DFS sur le graphe inverse $G^R$ et on trie les sommets selon l'ordre décroissant de nombre $\mathit{post}$ ; ensuite on fait un DFS sur $G$ en utilisant l'ordre trouvé dans la première étape.
+    \end{enumerate}
+}
+
+\section{Plus courts chemins}
+
+\subsection{Chemins pondérés et distance}
+
+\reminder{Soit $G = (V, E)$ un graphe orienté pondéré (avec pondération $\omega$) et $P$ un chemin de $G$. La \textbf{longueur} (ou poids) du chemin $P$ est $\omega(P) = \sum_{e \in E(P)} \omega(e)$, et la \textbf{distance} de $u$ à $v$ est $\operatorname{dist}(u, v) = \min\{\omega(P) : P \text{ est un chemin de } u \text{ à } v\}$.}
+
+\example{Dans le graphe pondéré suivant, $\operatorname{dist}(u, v) = 6$.
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+    \node[bigv] (u) at (0,0) {$u$};
+    \node[bigv] (a) at (1.6,1) {};
+    \node[bigv] (b) at (1.6,-1) {};
+    \node[bigv] (c) at (3.2,0) {};
+    \node[bigv] (v) at (4.8,0) {$v$};
+    \draw[darc] (u)--node[above left, font=\small] {$4$}(a);
+    \draw[darc] (u)--node[below left, font=\small] {$4$}(b);
+    \draw[darc] (a)--node[above right, font=\small] {$1$}(c);
+    \draw[darc] (b)--node[below right, font=\small] {$3$}(c);
+    \draw[darc] (c)--node[above, font=\small] {$1$}(v);
+\end{tikzpicture}
+\end{center}
+Les deux chemins de $u$ à $v$ ont pour poids $4 + 1 + 1 = 6$ et $4 + 3 + 1 = 8$ ; le plus court est de poids $6$.}
+
+\problem{\textbf{Problème du plus court chemin.} Étant donné un graphe orienté $G = (V, E)$ pondéré (avec pondération $\omega$) et deux sommets $u \neq v$ dans $V$, trouver un plus court chemin (« chaîne orientée ») de $u$ vers $v$.}
+
+\remark{Il peut ne pas exister de plus court chemin de $u$ à $v$ :
+\begin{itemize}
+    \item s'il n'y a aucun chemin de $u$ à $v$ : $\operatorname{dist}(u, v) = +\infty$ ;
+    \item s'il y a un circuit négatif sur le chemin de $u$ à $v$ : $\operatorname{dist}(u, v) = -\infty$.
+\end{itemize}}
+
+\subsection{Poids entiers positifs : peut-on utiliser BFS ?}
+
+\reminder{Dans un graphe non pondéré, un BFS depuis $s$ calcule pour chaque sommet $v$ atteignable la distance $d(s, v)$ : le nombre minimal d'arêtes d'un chemin de $s$ à $v$. Peut-on adapter BFS pour trouver, depuis $s$, des chemins de poids total minimal ?}
+
+Supposons que tous les poids soient des entiers strictement positifs. On remplace chaque arc $e$ de poids $\omega(e)$ par un chemin de $\omega(e)$ arcs (en ajoutant $\omega(e) - 1$ sommets intermédiaires) : un chemin de poids $L$ devient un chemin de $L$ arêtes, et BFS peut donc trouver les plus courts chemins dans le graphe transformé $G^*$. Mais,
+$$|V^*| = n + \sum_{e \in E}(\omega(e) - 1), \qquad |E^*| = \sum_{e \in E}\omega(e),$$
+donc BFS prend un temps $O\bigl(n + \sum_{e \in E} \omega(e)\bigr)$.
+
+\attention{Une seule arête de poids $10^9$ crée $10^9 - 1$ nouveaux sommets : cette méthode n'est pas efficace en général.}
+
+\subsection{Algorithme de Dijkstra}
+
+\problem{\textbf{Poids positifs : pour quel sommet connaît-on la distance ?} Soit $S$ l'ensemble des sommets dont la distance minimale depuis $s$ est désormais connue. Pour choisir le prochain sommet, on doit comparer les coûts complets $D[u] + \omega(u, v)$ pour $u \in S$ et $v \notin S$ (avec $(u,v) \in E$), puis retenir le plus petit.}
+
+\begin{algorithm}[h]
+\caption{Algorithme de Dijkstra}
+\begin{algorithmic}[1]
+\Require graphe orienté $G = (V, E)$ avec pondération $\omega : E \to \mathbb{R}^+$, un sommet $s \in V$
+\Ensure distances de $s$ aux autres sommets
+\State $S \gets \emptyset$ \Comment{les sommets marqués}
+\State $D[s] \gets 0$ \Comment{distances provisoires}
+\ForAll{$u \in V \setminus \{s\}$}
+    \State $D[u] \gets +\infty$
+\EndFor
+\While{$S \neq V$}
+    \State trouver $u \in V \setminus S$ tel que $D[u]$ est minimum
+    \State $S \gets S \cup \{u\}$
+    \ForAll{$v \in V \setminus S$ tels que $(u, v) \in E$}
+        \State $D[v] \gets \min(D[v],\, D[u] + \omega(u, v))$
+    \EndFor
+\EndWhile
+\State \Return $D$
+\end{algorithmic}
+\end{algorithm}
+
+\theorem{Théorème}{Justification de l'algorithme de Dijkstra}{true}{
+    On suppose les poids positifs ou nuls. Alors :
+    \begin{enumerate}
+        \item la mise à jour $D[v] \gets \min(D[v], D[u] + \omega(u, v))$ maintient $D[v]$ comme borne supérieure de la distance réelle ;
+        \item \textbf{Lemme :} le sommet $u \in V \setminus S$ avec $D[u]$ minimum a sa distance finale ;
+        \item pour tout $u \in S$, $D[u]$ est la distance minimale de $s$ à $u$ ;
+        \item quand $S = V$, toutes les distances minimales sont calculées.
+    \end{enumerate}
+}
+\remark{La preuve détaillée de ce théorème est reportée au cours suivant (elle repose sur la positivité des poids : c'est elle qui rend le choix du minimum sûr). À titre indicatif, avec un simple tableau pour $D$ (recherche linéaire du minimum), l'algorithme effectue $n$ recherches de minimum en $O(n)$ et examine chaque arc une fois, soit une complexité $O(n^2 + m) = O(n^2)$.}
+
+\section{Compléments : modélisations et énigmes}
+
+Ces exemples illustrent la démarche de modélisation par un graphe (sommets = situations, arêtes = coups légaux) ainsi que l'analyse de complexité.
+
+\example{\textbf{Énigme des bidons d'eau.} John et Zeus ont deux bidons non gradués, l'un de $5$ litres et l'autre de $3$ litres, et une fontaine à proximité. Ils disposent de trois opérations : verser le contenu d'un bidon dans l'autre (jusqu'à ce que le bidon source soit vide ou que le bidon de destination soit plein), remplir un bidon à la fontaine, vider un bidon. Comment obtenir $4$ litres dans le bidon de $5$ litres ?\\
+\textbf{Modélisation :} les sommets sont les états $(x, y)$ où $x \in \{0, \ldots, 5\}$ et $y \in \{0, \ldots, 3\}$ sont les contenus des bidons ; il y a un arc d'un état à un autre si une opération permet de passer de l'un à l'autre. Il suffit de trouver un plus court chemin de $(0,0)$ à un état $(4, \ast)$ : c'est exactement le rôle d'un BFS. Une solution est
+$$(0,0) \to (5,0) \to (2,3) \to (2,0) \to (0,2) \to (5,2) \to (4,3),$$
+c'est-à-dire : remplir le grand bidon, le verser dans le petit, vider le petit, verser le reste du grand dans le petit, remplir le grand, le verser dans le petit (qui n'a plus la place que pour $1$ litre).}
+
+\example{\textbf{Énigme de l'échange de cavaliers} (d'après Jean-Paul Davalan). Il faut échanger les positions des deux cavaliers blancs avec celles des deux cavaliers noirs, en respectant les déplacements du cavalier aux échecs et en n'utilisant que dix cases données.\\
+\textbf{Modélisation :} chaque case est un sommet ; deux sommets sont adjacents si un cavalier peut passer de l'une des cases à l'autre en un seul coup. Le graphe obtenu a une structure très simple (un grand cycle sur neuf cases, et une dixième case qui sert de « voie de garage »).\\ \textbf{Solution :} la case $6$ sert de « voie de garage » pour effectuer les échanges ; on peut échanger les quatre cavaliers en $40$ coups.}
+
+
+\newpage
+\tableofcontents
+\section*{Crédits}
+Ce cours est inspiré des slides de cours de l'Université Paris Cité réalisés par Mónika Csikós et Mikäel Rabie. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Merci à Laurent Cai qui a rassemblé toutes ces données. Claude (Sonnet 5.5) a été utilisé pour mettre en forme ce cours et les algorithmes.\\\\
+Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
+Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+\end{document}
