@@ -1,11 +1,9 @@
-\documentclass[11pt, a4paper]{article}
-\usepackage[french]{babel}
-\usepackage[margin=2cm]{geometry}
-
+\documentclass{article}
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 
 % Charger le fichier style (choisir entre les deux)
-%\usepackage{../../../../components/fichesmaths}
-\usepackage[sansreponse]{../../../../components/fichesmaths}
+\usepackage{../../../../components/fichesmaths}
+%\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 
@@ -38,16 +36,40 @@
     \end{itemize}  
   }
   \definition{Tribu engendré}{
-    Soit $A \subset \mathcal{P}$
+    Soit $A \subset \mathcal{P}(\Omega)$.\\
+    On appelle tribu engendrée par $A$, notée $\sigma(A)$, la plus petite tribu contenant $A$.\\
+    $$ \sigma(A)=\bigcap \{\mathcal{F} \subset \mathcal{P}(\Omega) : \mathcal{F} \text{ est  une tribu de } \Omega  \text{ et }  A \subset \mathcal{F}\}$$
   }
-  \definition{Tribu borélienne}{
-
+  \theorem{Tribu borélienne}{
+    Soit $d \in \mathbb{N}^*$. La tribu borélienne sur $\mathbb{R}^d$ est engendrée par : 
+    \begin{align*}
+      \mathcal{B}(\mathbb{R}^d) &= \sigma(\{\text{ouverts de } \mathbb{R}^d\})
+      \\&= \sigma(\{\text{pavés ouverts de } \mathbb{R}^d\})
+      \\&= \sigma(\{\text{pavés ouverts de } \mathbb{R}^d \text{ à coins rationnels}\})
+      \\&= \sigma\{ \prod_{i=1}^d ]-\infty, a_i[ : a_i \in \mathbb{Q} \}
+    \end{align*}
   }
 \end{question}
 
 \begin{question}
   {Espace mesurable, mesure, \textbf{probabilité}, espace mesuré, \textbf{espace probabilisé}}
-
+  \vocabulary{
+    Espace mesurable : Couple $(\Omega, \mathcal{F})$.
+  }
+  \definition{Mesure}{
+    Soit $(\Omega, \mathcal{F})$ un espace mesurable. Soit $\mu : \mathcal{F} \to \mathbb{R}_+ \cup \{+\infty\}$ une application. On dit que $\mu$ est une mesure positive si :
+    \begin{enumerate}
+      \item $\mu(\emptyset)=0$;
+      \item $\sigma$-Additivité : Si $(A_n)_{n \in \mathbb{N}} \in \mathcal{F}^\mathbb{N}$ sont deux-à-deux disjoints, alors $\mu(\bigcup_{n \in \mathbb{N}} A_n = \sum_{n\in \mathbb{N}}\mu(A_n)$. 
+    \end{enumerate} 
+  }
+  \vocabulary{
+    \begin{itemize}
+      \item Probabilité : Si $\mu(\Omega)=1$.
+      \item Espace mesuré : Trinôme $(\Omega, \mathcal{F}, \mu)$ si $\mu$ est une mesure positive sur $(\Omega, \mathcal{F})$.
+      \item Espace probabilisé : Espace mesuré avec $\mu$ une mesure de probabilité.
+    \end{itemize}
+  }
 \end{question}
 
 \begin{question}
