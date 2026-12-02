@@ -382,7 +382,17 @@ Gamma \newline {\scriptsize $\Gamma(a, \lambda)$} & $\dfrac{\lambda^a}{\Gamma(a)
 }
 \noindent\carreaux{8}
 
-\subsection{Fonctions génératrices}
+\subsection{Fonctions génératrices et transformée de Laplace}
+
+\subsubsection{Fonction génératrice}
+
+Pour les variables aléatoires à valeurs dans $\mathbb{N}$, on veut introduire un outil qui nous permettra de caractériser la loi et de calculer les moments factoriels. On se propose de poser :
+$$p_0 + p_1 t + p_2 t^2 + \cdots = \sum_{k=0}^{+\infty} p_k t^k \; \text{ où } p_k = \mathbb{P}(X = k)$$
+et de considérer cette série entière comme une fonction de $t$. Cette série converge pour $|t| \le 1$ puisque $\sum_{k=0}^{+\infty} p_k = 1$.\\
+En appliquant cette fonction en $t = 0$, on obtient $p_0$ et ainsi de suite en dérivant, on obtient $p_k$ à partir de la $k$-ième dérivée en $0$.\\\\
+On obtient ainsi une caractérisation de la loi de $X$ par ce polynôme.
+
+
 
 \definition{
     Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}$. On définit la \textbf{fonction génératrice} de $X$, notée $G_X$, sur $[-1, 1]$ par :
@@ -400,7 +410,22 @@ Gamma \newline {\scriptsize $\Gamma(a, \lambda)$} & $\dfrac{\lambda^a}{\Gamma(a)
         En particulier, $\mathbb{E}[X] = G_X'(1^-)$ et $\text{Var}(X) = G_X''(1^-) + G_X'(1^-) - \big(G_X'(1^-)\big)^2$.
     \end{enumerate}
 }
-\subsection{Transformée de Laplace}
+
+\noindent\textbf{Preuve :} 
+\begin{enumerate}
+    \item Vérifions l'égalité. Par dérivation terme à terme d'une série entière sur $]-1, 1[$, on a : 
+    $$G_X^{(j)}(t) = \sum_{k=j}^{+\infty} k(k-1)\cdots(k-j+1) t^{k-j} \mathbb{P}(X = k)$$
+    et en particulier en $t = 0$, $G_X^{(j)}(0) = j! \, \mathbb{P}(X = j)$. En divisant par $j!$, on obtient bien $\mathbb{P}(X = j) = \frac{G_X^{(j)}(0)}{j!}$.
+    
+    \item Pour la deuxième partie, on remarque que pour tout $s \in [0, 1[$ :
+    $$G_X^{(j)}(s) = \sum_{k=j}^{+\infty} k(k-1)\cdots(k-j+1) s^{k-j} \mathbb{P}(X = k)$$
+    Pour chaque $k \ge j$ fixé, la fonction $s \mapsto k(k-1)\cdots(k-j+1) s^{k-j} \mathbb{P}(X = k)$ est positive et croissante sur $[0, 1[$. On peut donc appliquer le théorème de convergence monotone lorsque $s \to 1^-$ pour obtenir :
+    $$\lim_{s \to 1^-} G_X^{(j)}(s) = \sum_{k=j}^{+\infty} k(k-1)\cdots(k-j+1) \mathbb{P}(X = k) = \mathbb{E}\big[X(X-1)\cdots(X-j+1)\big]$$
+    En particulier, pour $j = 1$, on a $\mathbb{E}[X] = G_X'(1^-)$. De plus, comme $X^2 = X(X-1) + X$, par linéarité de l'espérance, $\mathbb{E}[X^2] = G_X''(1^-) + G_X'(1^-)$, d'où :
+    $$\text{Var}(X) = \mathbb{E}[X^2] - (\mathbb{E}[X])^2 = G_X''(1^-) + G_X'(1^-) - \big(G_X'(1^-)\big)^2$$
+\end{enumerate}
+
+\subsubsection{Transformée de Laplace}
 
 \definition{
     Soit $X$ une variable aléatoire réelle. On définit la \textbf{transformée de Laplace} de $X$ (notée $\psi_X$) pour tout $t \in \mathbb{R}$ tel que $\mathbb{E}[e^{-tX}] < \infty$ par :
@@ -417,6 +442,8 @@ Gamma \newline {\scriptsize $\Gamma(a, \lambda)$} & $\dfrac{\lambda^a}{\Gamma(a)
         \item \textbf{Somme de variables indépendantes :} Si $X$ et $Y$ sont indépendantes, alors $\mathcal{L}_{X+Y}(t) = \psi_X(t)\,\mathcal{L}_Y(t)$ là où les transformées sont finies.
     \end{enumerate}
 }
+
+\subsubsection{Tableau récapitulatif pour les lois usuelles}
 
 \begin{center}
 \renewcommand{\arraystretch}{1.9}
