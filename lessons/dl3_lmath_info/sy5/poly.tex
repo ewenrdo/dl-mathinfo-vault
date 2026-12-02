@@ -24,6 +24,50 @@
 
 \fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
 \fancyfoot[R]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\footskip}{36pt}
+\addtolength{\textheight}{-10pt}
+
+% Intitulés en français
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+
+% Chiffres romains plus larges dans la table des matières
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \ifnum \c@tocdepth >\z@
+    \addpenalty\@secpenalty
+    \addvspace{1.0em \@plus\p@}%
+    \setlength\@tempdima{2.6em}%
+    \begingroup
+      \parindent \z@ \rightskip \@pnumwidth
+      \parfillskip -\@pnumwidth
+      \leavevmode \bfseries
+      \advance\leftskip\@tempdima
+      \hskip -\leftskip
+      #1\nobreak\hfil
+      \nobreak\hb@xt@\@pnumwidth{\hss #2}\par
+    \endgroup
+  \fi}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.6em}{2em}}
+\makeatother
+
+% Réglages des listings (complètent ceux de mathtex.sty)
+\lstset{
+  language=C,
+  upquote=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=2em,
+  xrightmargin=3pt,
+  aboveskip=0.8em,
+  belowskip=0.8em,
+  literate=%
+   {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {à}{{\`a}}1 {â}{{\^a}}1
+   {î}{{\^i}}1 {ô}{{\^o}}1 {û}{{\^u}}1 {ù}{{\`u}}1 {ç}{{\c{c}}}1
+   {É}{{\'E}}1
+}
 
 \begin{document}
 
@@ -40,6 +84,8 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
     Un \textbf{Système d'Exploitation} (OS : Operating System) est une couche logicielle qui fait l'interface entre le matériel (processeur, mémoire, périphériques) et les applications ou l'utilisateur. Il fournit le bon niveau d'abstraction et gère les ressources de façon équitable et sécurisée.
 }
 
+Les ressources à gérer sont notamment le temps de calcul du processeur, la mémoire et les périphériques. Certaines des opérations nécessaires à cette gestion sont \textbf{critiques}.
+
 \remark{
     Pour garantir la sécurité et l'équité, les processeurs modernes possèdent au moins deux modes de fonctionnement :
     \begin{itemize}
@@ -49,9 +95,17 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
 }
 \vocabulary{La transition entre le mode utilisateur et le mode noyau s'effectue via un \textbf{appel système} (\textit{syscall}).}
 
-\remark{Sur Linux, la commande \texttt{strace} permet de tracer les appels système effectués par un programme. La page 2 du manuel fournit l'ensemble des appels système disponibles.}
+Un appel système s'écrit comme un appel de fonction ordinaire. Les appels système sont documentés dans la section 2 du manuel (\texttt{man 2 open}), et les fonctions C usuelles dans la section 3 (\texttt{man 3 printf}).
 
-\theorem{Important}{}{false}{
+\remark{Sur Linux, la commande \texttt{strace} permet de tracer les appels système effectués par un programme. La section 2 du manuel fournit l'ensemble des appels système disponibles (voir \texttt{man 2 syscalls}).}
+
+\example{Observer les appels système réalisés par la commande \texttt{cat} :}
+\begin{lstlisting}[language=bash]
+strace cat toto                      # tous les appels système
+strace -e trace=read,write cat toto  # seulement les lectures et écritures
+\end{lstlisting}
+
+\theorem{Important}{Coût d'un appel système}{false}{
     Un appel système est plus long qu'un appel de fonction classique car il nécessite :
     \begin{enumerate}
         \item Le passage du mode utilisateur au mode noyau (changement de contexte).
@@ -59,7 +113,52 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
     \end{enumerate}
 }
 
-\subsection{Espace d'adressage et états d'un processus}
+\illustration{Le but du cours est de comprendre (les grandes lignes de) la couche située entre les applications et le matériel, dans le cas des systèmes \textbf{POSIX} : l'interface des appels système (incluse) et ce qui se trouve en dessous, jusqu'à l'interface avec le matériel (exclue).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    layer/.style={draw=blue!80!black, thick, minimum width=8cm, minimum height=0.75cm, align=center}
+]
+    \node[layer, fill=blue!5] at (0, 2.4) {Utilisateur et applications};
+    \node[layer, fill=blue!15] at (0, 1.2) {Système d'exploitation (mode noyau)};
+    \node[layer, fill=blue!5] at (0, 0) {Matériel};
+    \draw[very thick, danger] (-5, 1.8) -- (5, 1.8) node[right, font=\small] {appels système (inclus)};
+    \draw[very thick, dashed, gray] (-5, 0.6) -- (5, 0.6) node[right, font=\small] {matériel (exclu)};
+\end{tikzpicture}
+\caption{Périmètre du cours}
+\end{figure}
+
+
+\subsection{Quelques mots sur le matériel}
+
+\definition{
+    Le \textbf{processeur} répète un cycle de base : \textbf{extraire} une instruction, la \textbf{décoder}, l'\textbf{exécuter}, puis \textbf{écrire} le résultat. Il possède un jeu d'instructions spécifique qui agit sur la mémoire et sur les \textbf{registres}.
+}
+
+\vocabulary{Parmi les registres, on trouve :
+\begin{itemize}
+    \item le \textbf{compteur ordinal} (\textit{program counter}) : adresse de la prochaine instruction à exécuter ;
+    \item le \textbf{pointeur de pile} (\textit{stack pointer}) : adresse du sommet de la pile ;
+    \item le \textbf{mot d'état du programme} (PSW, \textit{program status word}) : indicateurs sur l'état du processeur, dont le mode courant. 
+\end{itemize}}
+
+
+\subsection{Hiérarchie des mémoires}
+Les niveaux de mémoire se caractérisent par des vitesses et des capacités (très) différentes.
+
+\theorem{Principe}{Hiérarchie de stockage}{false}{
+    Pour stocker des données, on doit faire des compromis entre la vitesse d'accès, la capacité et le coût :
+    \begin{enumerate}
+        \item \textbf{Registres} ($\sim 0.5$ ns, très faibles capacités).
+        \item \textbf{Caches} ($\sim 2$ ns).
+        \item \textbf{Mémoire RAM} ($\sim 10$ ns) — volatile.
+        \item \textbf{Stockage secondaire SSD / HDD} ($0.1$ ms à $10$ ms) — non volatile.
+        \item \textbf{Bandes magnétiques} ($\sim 100$ s) — archivage.
+    \end{enumerate}
+}
+
+\subsection{Processus et espace d'adressage}
 
 \begin{paracol}{2}
 \definition{
@@ -105,61 +204,40 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
 
 \end{paracol}
 
-\remark{Le processus peut se trouver dans différents états au cours de son cycle de vie. En particulier, quand une opération est en attente et demande un temps d'attente (ex: lecture sur disque), le processus passe de l'état \textbf{ACTIF} à l'état \textbf{EN ATTENTE}. Il ne peut revenir à l'état \textbf{ACTIF} que lorsqu'un signal ou la fin de l'opération d'entrée/sortie est reçue.}
+\remark{Un processus possède aussi des \textbf{registres} (à sauvegarder en cas d'interruption) et des caractéristiques telles que son identité, son propriétaire, son état ou son répertoire courant. Le système les recense dans la \textbf{table des processus}. Les processus sont étudiés en détail dans la partie \ref{sec:processus}.}
 
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[
-    state/.style={circle, draw=blue!80!black, thick, minimum size=1.6cm, align=center, font=\bfseries},
-    >=stealth
-]
-    % Nœuds principaux
-    \node[state, fill=blue!10] (pret) at (0, 2.5) {PRÊT};
-    \node[state, fill=blue!10] (actif) at (4.5, 2.5) {ACTIF};
-    \node[state, fill=blue!10] (attente) at (2.25, -0.8) {EN ATTENTE};
+\subsection{Fichiers et répertoires}
 
-    % Flèche PRÊT -> ACTIF
-    \draw[->, thick, blue!80!black] (pret) -- (actif);
-
-    % Flèche ACTIF -> PRÊT (retour)
-    \draw[->, thick, blue!80!black] (actif) to[out=150, in=30] (pret);
-
-    % Flèche ACTIF -> EN ATTENTE
-    \draw[->, thick, blue!80!black] (actif) to[out=-40, in=15] node[midway, right=4pt, align=left, font=\small] {quand opérations\\lentes (I/O, etc.)} (attente);
-
-    % Flèche EN ATTENTE -> PRÊT
-    \draw[->, thick, blue!80!black] (attente) to[out=165, in=-110] node[midway, left=4pt, align=right, font=\small] {signal ou\\fin d'I/O} (pret);
-
-\end{tikzpicture}
-\caption{Diagramme des états d'un processus}
-\end{figure}
-
-\subsection{Hiérarchie des mémoires}
-
-\theorem{Principe}{Hiérarchie de stockage}{false}{
-    Pour stocker des données, on doit faire des compromis entre la vitesse d'accès, la capacité et le coût :
-    \begin{enumerate}
-        \item \textbf{Registres} ($\sim 0.5$ ns, très faibles capacités).
-        \item \textbf{Caches} ($\sim 2$ ns).
-        \item \textbf{Mémoire RAM} ($\sim 10$ ns) — volatile.
-        \item \textbf{Stockage secondaire SSD / HDD} ($0.1$ ms à $10$ ms) — non volatile.
-        \item \textbf{Bandes magnétiques} ($\sim 100$ s) — archivage.
-    \end{enumerate}
+\definition{
+    Un \textbf{fichier} est une abstraction qui masque les particularités des disques de stockage et des autres périphériques d'entrée/sortie.
 }
 
-% ==========================================
-% SECTION 2 : GESTION DES ENTRÉES/SORTIES ET FICHIERS
-% ==========================================
-\section{Gestion des Entrées/Sorties et Fichiers}
+Des appels système sont nécessaires pour créer et supprimer les fichiers, ainsi que pour y accéder en lecture et en écriture.
+
+\vocabulary{Dans la plupart des systèmes, l'ensemble des fichiers est structuré grâce à la notion de \textbf{répertoire}, qui permet d'établir une \textbf{hiérarchie}.}
+\ndlr{Le temps a manqué pour voir les répertoires en détail, je vous redirige vers les slides de Dominique Poulalhon.}
+
+\section{Gestion des I/O et fichiers}
+
+L'accès à un fichier est une action critique : il passe donc nécessairement par des appels système.
 
 \subsection{Descripteurs et tables de fichiers}
 
 \definition{
-    Un \textbf{descripteur de fichier} (\textit{file descriptor} ou \texttt{fd}) est un entier positif renvoyé par un appel système (comme \texttt{open}) qui sert d'index à un processus pour accéder à un fichier.
+    Un \textbf{descripteur de fichier} (\textit{file descriptor} ou \texttt{fd}) est un entier positif ou nul renvoyé par un appel système (comme \texttt{open}) qui sert d'index à un processus pour accéder à un fichier.
 }
+
+Lors d'une ouverture, \texttt{open} effectue deux tâches :
+\begin{enumerate}
+    \item il teste si le chemin \texttt{pathname} est une référence valide et accessible ; sinon, il renvoie \texttt{-1} et positionne la variable \texttt{errno} (valeurs détaillées dans \texttt{man 2 open}) ;
+    \item il met en place, en mémoire, les structures nécessaires pour accéder simplement au contenu du fichier. Le descripteur renvoyé est le point d'accès du processus à ces structures.
+\end{enumerate}
+
+L'accès et la modification d'un fichier passent ainsi par plusieurs niveaux de tables : la table des descripteurs (propre au \textbf{processus}), la table des ouvertures de fichiers (du \textbf{système}), la table des i-nœuds virtuels (du système, \textbf{en mémoire}) et les tables des i-nœuds physiques (\textbf{sur disque}).
 
 \begin{figure}[H]
     \centering
+    \resizebox{\textwidth}{!}{%
     \begin{tikzpicture}[
         node distance=1.5cm, 
         >=stealth, 
@@ -183,7 +261,7 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
         \draw[->, thick, blue!80!black] (openfile) -- (vnode);
         \draw[->, thick, blue!80!black] (vnode) -- (inode);
 
-    \end{tikzpicture}
+    \end{tikzpicture}}
     \caption{Indirections lors de l'accès à un fichier}
 \end{figure}
 
@@ -194,7 +272,10 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
         \item \texttt{1} : Sortie standard (\texttt{STDOUT\_FILENO}).
         \item \texttt{2} : Sortie d'erreur standard (\texttt{STDERR\_FILENO}).
     \end{itemize}
+    Remarquons que ces trois descripteurs possèdent aussi en C des \textbf{flots} (\textit{streams}) correspondants : \texttt{stdin}, \texttt{stdout} et \texttt{stderr} (voir la partie sur la surcouche \texttt{FILE*} dans la partie \ref{sec:stdio}).
 }
+
+Ces trois descripteurs sont (en général) \textbf{hérités du processus père} et ne nécessitent pas d'ouverture. Les macros correspondantes sont définies dans \texttt{unistd.h}. La partie \ref{sec:redirections} montre comment changer les fichiers ouverts qui leur sont associés.
 
 \subsection{Appels système fondamentaux pour les I/O}
 
@@ -216,7 +297,7 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
         
         \texttt{ssize\_t write(int fd, const void *buf, size\_t count);}
         
-        Écrit \texttt{count} octets depuis \texttt{buf} dans le fichier.
+        Écrit (au plus) \texttt{count} octets depuis \texttt{buf} dans le fichier. Renvoie le nombre d'octets écrits, ou \texttt{-1} en cas d'erreur.
 
         \item \textbf{Positionnement (\texttt{lseek}) :}
         
@@ -232,42 +313,1003 @@ Attention, ce polycopié n'est pas officiel et peut contenir des erreurs. Il est
     \end{enumerate}
 }
 
-\attention{Certains appels systèmes sont bufferisés par la bibliothèque standard C. Par exemple, \texttt{printf} utilise un tampon interne et ne déclenche pas immédiatement un appel système \texttt{write}. Pour forcer l'écriture immédiate, on peut utiliser \texttt{fflush(stdout)}.}
+\subsubsection{Modes d'ouverture}
 
+Le paramètre \texttt{flags} indique le mode d'ouverture souhaité : \textbf{exactement un} flag pour le type d'accès, éventuellement combiné à d'autres.
+
+\begin{center}
+\begin{tabular}{ll}
+    \hline
+    \textbf{Flag} & \textbf{Effet} \\
+    \hline
+    \texttt{O\_RDONLY} / \texttt{O\_WRONLY} / \texttt{O\_RDWR} & lecture seule / écriture seule / lecture et écriture \\
+    \texttt{O\_CREAT} & crée le fichier s'il n'existe pas \\
+    \texttt{O\_EXCL} & avec \texttt{O\_CREAT} : échoue si le fichier existe déjà \\
+    \texttt{O\_TRUNC} & vide le fichier existant (ouvert en écriture) \\
+    \texttt{O\_APPEND} & chaque écriture se fait en fin de fichier \\
+    \hline
+\end{tabular}
+\end{center}
+
+\attention{Avec \texttt{O\_CREAT}, \texttt{open} attend un 3\textsuperscript{e} paramètre décrivant les \textbf{droits d'accès} à donner au fichier éventuellement créé (au format octal, eg. \texttt{0644}).}
+
+\remark{La réussite de l'ouverture dépend du mode demandé, de l'existence préalable du fichier, des droits d'accès au fichier (s'il existe)... En cas d'échec, il faut consulter la variable \texttt{errno}.}
+
+\example{\texttt{perror} affiche un message correspondant à la valeur de \texttt{errno}. Les droits \texttt{0644} (en octal) signifient lecture et écriture pour le propriétaire, lecture seule pour les autres (droits éventuellement restreints par le \texttt{umask}).}
+\begin{lstlisting}
+int fd = open("journal.log", O_WRONLY | O_CREAT | O_APPEND, 0644);
+if (fd == -1) {
+  perror("open");  // ex. EACCES : accès refusé
+  exit(1);
+}
+\end{lstlisting}
+
+\subsubsection{Lecture et écriture}
+
+Les deux appels partagent les mêmes paramètres :
+\begin{itemize}
+    \item \texttt{fd} est un descripteur ;
+    \item \texttt{count} est la taille, \textbf{en octets}, des données à lire ou à écrire ;
+    \item \texttt{buf} est l'adresse d'un emplacement mémoire pour stocker les données lues, ou pour lire les données à écrire. Les données peuvent être \textbf{de type quelconque} (pas nécessairement un tableau de \texttt{char}).
+\end{itemize}
+
+\vocabulary{Les types \texttt{size\_t} (non signé) et \texttt{ssize\_t} (signé) sont des entiers définis par POSIX.1. Ils servent essentiellement à conserver la compatibilité entre les différentes versions de POSIX.}
+
+\theorem{Propriété}{Valeur de retour et position courante}{false}{
+    La valeur de retour \texttt{nb} ($\leqslant$ \texttt{count}) est le nombre d'octets effectivement lus ou écrits, ou \texttt{-1} en cas d'erreur (voir alors \texttt{errno}). Par effet de bord, la \textbf{position courante} (\textit{offset}) de la tête de lecture/écriture avance de \texttt{nb} octets.
+}
+
+\paragraph{Détail de \texttt{read}.}
+\begin{itemize}
+    \item Renvoie \texttt{-1} notamment si \texttt{fd} n'est pas un descripteur ouvert en lecture (\texttt{O\_RDONLY} ou \texttt{O\_RDWR}) ou si l'adresse \texttt{buf} est invalide.
+    \item Si la tête de lecture n'a pas atteint la fin du fichier, lit au plus \texttt{count} octets (sans dépasser la fin du fichier), les copie à l'adresse \texttt{buf}, avance l'offset et renvoie le nombre d'octets lus.
+    \item Si l'offset est égal ou supérieur à la taille du fichier, renvoie \texttt{0}.
+\end{itemize}
+
+\example{Une boucle qui calcule la taille d'un fichier (sans gestion des erreurs). La tête est au début du fichier après \texttt{open}, et on lit jusqu'à la fin.}
+\begin{lstlisting}
+char buf[256];
+ssize_t nb;
+int taille = 0;
+int fd = open("toto", O_RDONLY);  // tête au début du fichier
+while ((nb = read(fd, buf, sizeof(buf))) > 0)
+  taille += nb;
+close(fd);
+\end{lstlisting}
+\noindent{\textit{Attention}, ce n'est vraiment pas une manière raisonnable d'obtenir la taille d'un fichier : elle impose de lire tout son contenu.}
+
+\paragraph{Détail de \texttt{write}.}
+\begin{itemize}
+    \item Renvoie \texttt{-1} notamment si \texttt{fd} n'est pas un descripteur ouvert en écriture (\texttt{O\_WRONLY} ou \texttt{O\_RDWR}) ou si l'adresse \texttt{buf} est invalide.
+    \item Si \texttt{fd} est ouvert avec \texttt{O\_APPEND}, la tête est d'abord déplacée en fin de fichier.
+    \item (Au plus) \texttt{count} octets lus à l'adresse \texttt{buf} sont copiés à partir de la position de la tête ; l'offset augmente en conséquence (ainsi qu'éventuellement la taille du fichier).
+    \item La valeur renvoyée est le nombre d'octets correctement écrits : si elle est strictement inférieure à \texttt{count}, il y a eu un problème (disque plein par exemple).
+\end{itemize}
+
+\disclaimer{Le paramètre \texttt{count} doit correspondre à la quantité de données que l'on souhaite \textbf{réellement} copier, qui n'est pas nécessairement la taille du tampon. S'il a été rempli par \texttt{nb = read(fd, buf, size)}, le nombre d'octets pertinents est \texttt{nb}, qui vaut \textbf{au plus} \texttt{size} mais peut être strictement inférieur.}
+
+\example{Copie d'un fichier, avec gestion des erreurs.}
+\begin{lstlisting}
+#include <fcntl.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+
+#define TAILLE 4096
+
+int main(int argc, char *argv[]) {
+  if (argc != 3) {
+    fprintf(stderr, "usage : %s source destination\n", argv[0]);
+    exit(1);
+  }
+  int src = open(argv[1], O_RDONLY);
+  if (src == -1) { perror("open source"); exit(1); }
+  int dst = open(argv[2], O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (dst == -1) { perror("open destination"); exit(1); }
+
+  char buf[TAILLE];
+  ssize_t nb;
+  while ((nb = read(src, buf, TAILLE)) > 0) {
+    if (write(dst, buf, nb) < nb) {  // nb, et surtout pas TAILLE !
+      fprintf(stderr, "erreur d'écriture\n");
+      exit(1);
+    }
+  }
+  if (nb == -1) { perror("read"); exit(1); }
+
+  close(src);
+  close(dst);
+  return 0;
+}
+\end{lstlisting}
+
+\example{Les données ne sont pas forcément des caractères : on peut écrire directement la représentation binaire d'un entier.}
+\begin{lstlisting}
+int n = 2026;
+write(fd, &n, sizeof(n));  // écrit sizeof(int) octets
+\end{lstlisting}
+
+\subsubsection{Déplacement de la tête de lecture/écriture}
+
+\begin{itemize}
+    \item \texttt{open} positionne la tête au début du fichier (offset égal à 0) ;
+    \item chaque lecture ou écriture entraîne un déplacement de cette tête ;
+    \item en mode \texttt{O\_RDWR}, la \textbf{même tête} sert pour les lectures et les écritures.
+\end{itemize}
+
+\example{Suivi du contenu et de l'offset (sans gestion des erreurs).}
+\begin{lstlisting}
+int fd, nb;
+char buf[3];
+fd = open("toto", O_WRONLY | O_CREAT | O_TRUNC, 0600); // toto vide, offset=0
+write(fd, "abcdefghi", 9);       // toto contient "abcdefghi", offset=9
+close(fd);
+fd = open("toto", O_RDWR);       // toto contient "abcdefghi", offset=0
+nb = read(fd, buf, 3); write(1, buf, nb);  // offset=3, affichage="abc"
+write(fd, "DEF", 3);             // toto contient "abcDEFghi", offset=6
+nb = read(fd, buf, 3); write(1, buf, nb);  // offset=9, affichage="ghi"
+close(fd);
+\end{lstlisting}
+
+\noindent Pour les \textbf{fichiers ordinaires}, les lectures et écritures ne sont pas nécessairement séquentielles (c'est-à-dire que l'on peut lire ou écrire à des positions non consécutives) : \texttt{lseek} permet de changer de position courante.
+\begin{itemize}
+    \item \texttt{whence} est une position de référence : le début du fichier (\texttt{SEEK\_SET}), la position courante (\texttt{SEEK\_CUR}) ou la fin du fichier (\texttt{SEEK\_END}) ;
+    \item \texttt{offset} est un décalage par rapport à cette position de référence ;
+    \item la valeur de retour est la nouvelle position courante, ou \texttt{-1} en cas d'erreur.
+\end{itemize}
+
+\tip{Obtenir des informations avec \texttt{lseek}}{
+    \texttt{lseek(fd, 0, SEEK\_CUR)} donne la position courante d'une ouverture, et \texttt{lseek(fd, 0, SEEK\_END)} donne la taille du fichier (en déplaçant la tête à la fin).
+}
+
+\example{Lire les 10 derniers octets d'un fichier.}
+\begin{lstlisting}
+char fin[10];
+lseek(fd, -10, SEEK_END);  // échoue si le fichier fait moins de 10 octets
+ssize_t nb = read(fd, fin, sizeof(fin));
+\end{lstlisting}
+
+\subsubsection{Fermeture}
+
+\texttt{close(fd)} libère les ressources associées au descripteur ; il renvoie \texttt{0} en cas de succès et \texttt{-1} en cas d'erreur.
 
 \subsection{Surcouche \texttt{FILE*} de la bibliothèque standard}
+\label{sec:stdio}
+
+\problem{Les appels système sont peu pratiques à utiliser directement : ils nécessitent de gérer des tampons mémoire, de vérifier les erreurs, de manipuler des descripteurs... Et surtout, on veut en réduire le nombre pour améliorer les performances du programme.}
 
 \remark{
     La bibliothèque standard C (\texttt{stdio.h}) propose des fonctions de plus haut niveau manipulant des pointeurs \texttt{FILE*}.
     Un objet \texttt{FILE} encapsule un descripteur de fichier et y ajoute un \textbf{tampon mémoire (buffer)} pour réduire le nombre d'appels système.
 }
 
-\attention{
+\vocabulary{Ces objets sont appelés des \textbf{flots}. Il s'agit d'une \textbf{surcouche} au-dessus des descripteurs et des appels système qui les manipulent.}
+
+Un \texttt{FILE} contient :
+\begin{itemize}
+    \item un \textbf{descripteur}, donc un accès à une entrée de la table des ouvertures de fichiers (avec entre autres un mode d'ouverture et une tête de lecture/écriture) ;
+    \item un \textbf{tampon} pour limiter le nombre d'appels à \texttt{read} et \texttt{write} en les mutualisant entre différentes demandes : les appels à \texttt{write} sont retardés au maximum, les appels à \texttt{read} anticipent de futures demandes de lecture ;
+    \item les données nécessaires pour manipuler ce tampon : sa capacité, le nombre de caractères présents et un pointeur vers la position courante dans le tampon.
+\end{itemize}
+
+\attention{Les écritures faites avec la bibliothèque standard C sont bufferisées : elles ne déclenchent pas toujours immédiatement un appel système. Par exemple, \texttt{printf} utilise un tampon interne et ne déclenche pas forcément tout de suite un appel système \texttt{write}. Pour forcer l'écriture, on peut utiliser \texttt{fflush(stdout)}.}
+\remark{Le tampon d'écriture est vidé le moins souvent possible, pour préserver l'efficacité, mais suffisamment pour éviter les pertes d'information.}
+
+\remark{
     Le buffer d'un flot \texttt{FILE*} est vidé (\textit{flushed}) automatiquement dans les cas suivants :
     \begin{itemize}
         \item Quand le tampon est plein.
         \item Lors d'un appel explicite à \texttt{fflush(stream)}.
         \item À la fermeture avec \texttt{fclose(stream)}.
-        \item À la fin normale du processus via \texttt{exit} (mais \textbf{pas} lors d'un arrêt brutal comme un \texttt{SIGKILL} ou un crash).
+        \item À la fin normale du processus via \texttt{exit} (mais \textbf{pas} lors d'un arrêt brutal comme un \texttt{SIGKILL} ou un crash, ni lors d'un appel à \texttt{\_exit}).
+        \item Lors d'un appel à \texttt{fseek}.
         \item Pour les sorties sur terminal, à chaque saut de ligne (\texttt{'\textbackslash n'}).
     \end{itemize}
 }
 
+\theorem{Propriété}{Stratégies de bufferisation}{false}{
+    \begin{itemize}
+        \item \textbf{Par bloc :} mode par défaut générique.
+        \item \textbf{Par ligne :} mode par défaut pour les terminaux.
+        \item \textbf{Sans bufferisation :} mode par défaut pour la sortie d'erreur \texttt{stderr} \textit{(car on veut savoir immédiatement si une erreur survient)}.
+    \end{itemize}
+    Voir \texttt{man setbuf} pour plus de précisions.
+}
+
+\example{L'ordre d'affichage peut surprendre.}
+\begin{lstlisting}
+printf("A");              // reste dans le tampon de stdout
+fprintf(stderr, "B");     // affiché immédiatement
+write(1, "C", 1);         // affiché immédiatement (appel système)
+printf("D\n");            // sur un terminal : le tampon est vidé ici
+// affichage sur un terminal : BCAD
+\end{lstlisting}
+
 \subsection{Notion d'atomicité}
+
+\problem{Lorsque deux actions sont nécessaires, comment s'assurer qu'il ne s'est rien produit entre les deux qui annule les effets de la première ? Ou que la seconde sera toujours possible une fois la première effectuée ?}
 
 \definition{
     Une opération est dite \textbf{atomique} si elle s'exécute en une seule étape ininterrompue par le système d'exploitation.
 }
 
+Cette problématique est omniprésente ; certains appels système offrent une garantie d'atomicité, c'est-à-dire de \textbf{non-interruption}.
+
 \example{
     L'ouverture avec \texttt{O\_CREAT | O\_EXCL} garantit que la vérification de l'existence et la création du fichier se font de façon atomique. De même, l'ouverture en mode \texttt{O\_APPEND} garantit que le repositionnement en fin de fichier et l'écriture s'effectuent atomiquement.
 }
 
+\cexample{Faire « \texttt{lseek} \textbf{puis} \texttt{write} » n'est pas équivalent à \texttt{O\_APPEND} : un autre processus peut écrire dans le fichier entre les deux appels, et ses données sont alors écrasées. De même, « tester l'existence \textbf{puis} créer » (deux appels système) laisse la place à une création concurrente.}
+
+\example{Un fichier verrou : un seul processus peut réussir à le créer.}
+\begin{lstlisting}
+int fd = open("verrou", O_WRONLY | O_CREAT | O_EXCL, 0600);
+if (fd == -1 && errno == EEXIST)
+  fprintf(stderr, "une autre instance a déjà créé le verrou\n");
+\end{lstlisting}
+
+\section{Processus}
+\label{sec:processus}
+
+\subsection{États d'un processus et ordonnancement}
+
+\reminder{Un processus est un objet dynamique correspondant à une exécution d'un programme.}
+
+Au cours du temps, un processus passe en boucle par trois états :
+\begin{itemize}
+    \item \textbf{prêt} à s'exécuter (\textit{runnable}) ;
+    \item \textbf{actif}, c'est-à-dire en cours d'exécution (\textit{running}), en mode noyau ou utilisateur ;
+    \item \textbf{endormi} ou \textbf{en attente} d'un événement (\textit{waiting}).
+\end{itemize}
+
+Il existe d'autres états, transitoires : l'état \textbf{initial}, l'état \textbf{suspendu} (\textit{stopped}) et l'état mort ou \textbf{zombie}.
+
+\remark{Le processus peut se trouver dans différents états au cours de son cycle de vie. En particulier, quand une opération est en attente et demande un temps d'attente (ex: lecture sur disque), le processus passe de l'état \textbf{ACTIF} à l'état \textbf{EN ATTENTE}. Il ne peut revenir à l'état \textbf{ACTIF} que lorsqu'un signal ou la fin de l'opération d'entrée/sortie est reçue (en repassant d'abord par l'état \textbf{PRÊT}).}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    state/.style={circle, draw=blue!80!black, thick, minimum size=1.6cm, align=center, font=\bfseries},
+    >=stealth
+]
+    % Nœuds principaux
+    \node[state, fill=blue!10] (pret) at (0, 2.5) {PRÊT};
+    \node[state, fill=blue!10] (actif) at (4.5, 2.5) {ACTIF};
+    \node[state, fill=blue!10] (attente) at (2.25, -0.8) {EN ATTENTE};
+    % États transitoires
+    \node[state, fill=gray!10] (initial) at (-4, 2.5) {INITIAL};
+    \node[state, fill=gray!10] (zombie) at (8.8, 2.5) {ZOMBIE};
+
+    % Flèche INITIAL -> PRÊT
+    \draw[->, thick, blue!80!black] (initial) -- (pret);
+
+    % Flèche PRÊT -> ACTIF
+    \draw[->, thick, blue!80!black] (pret) -- node[below, font=\small] {élection} (actif);
+
+    % Flèche ACTIF -> PRÊT (retour)
+    \draw[->, thick, blue!80!black] (actif) to[out=150, in=30] node[above, font=\small] {préemption} (pret);
+
+    % Flèche ACTIF -> ZOMBIE
+    \draw[->, thick, blue!80!black] (actif) -- node[above, font=\small] {terminaison} (zombie);
+
+    % Flèche ACTIF -> EN ATTENTE
+    \draw[->, thick, blue!80!black] (actif) to[out=-40, in=15] node[midway, right=4pt, align=left, font=\small] {appel bloquant :\\quand opérations\\lentes (I/O, etc.)} (attente);
+
+    % Flèche EN ATTENTE -> PRÊT
+    \draw[->, thick, blue!80!black] (attente) to[out=165, in=-110] node[midway, left=4pt, align=right, font=\small] {déblocage :\\signal ou\\fin d'I/O} (pret);
+
+\end{tikzpicture}
+\caption{Diagramme des états d'un processus}
+\end{figure}
+
+\definition{
+    L'\textbf{ordonnanceur} est la partie du système qui assure le passage du processeur d'un processus à un autre.
+}
+
+Pour cela, il maintient les structures de données suivantes : le processus en cours d'exécution, une \textbf{file} de processus prêts, un ensemble de processus en attente d'un événement et un ensemble de processus morts.
+
+\subsection{Implémentation}
+
+Un processus a deux constituants :
+\begin{itemize}
+    \item son \textbf{espace d'adressage} : la zone mémoire où il travaille, divisée en un segment de texte (le code à exécuter) et un segment de données, statiques et dynamiques (pile et tas) ;
+    \item son \textbf{bloc de contrôle} : toutes les informations dont le système a besoin pour gérer le processus (identifiant, état, compteur ordinal, pointeur de pile, répertoire de travail, table des descripteurs...).
+\end{itemize}
+
+\vocabulary{Les informations utiles même lorsque le processus est inactif sont stockées dans la \textbf{table des processus} ; les autres (les descripteurs par exemple) peuvent être stockées dans l'espace d'adressage.}
+
+\subsection{Quelques attributs des processus}
+
+\paragraph{Identifiants} (le sien, celui de son père, de son groupe, de sa session) :
+\begin{lstlisting}
+pid_t getpid(void);                 // identifiant du processus
+pid_t getppid(void);                // identifiant du père
+pid_t getpgid(pid_t pid);           // groupe de processus
+pid_t getsid(pid_t pid);            // session
+int   setpgid(pid_t pid, pid_t pgid);
+pid_t setsid(void);                 // crée une nouvelle session
+\end{lstlisting}
+
+\paragraph{Propriétaires} (utilisateur et groupe, réels et effectifs) :
+\begin{lstlisting}
+uid_t getuid(void);     int setuid(uid_t uid);    // utilisateur réel
+uid_t geteuid(void);    int seteuid(uid_t euid);  // utilisateur effectif
+gid_t getgid(void);     int setgid(gid_t gid);    // groupe réel
+gid_t getegid(void);    int setegid(gid_t egid);  // groupe effectif
+\end{lstlisting}
+
+\remark{En général, l'identité \textbf{réelle} désigne celui qui a lancé le processus, et l'identité \textbf{effective} est celle utilisée pour vérifier les droits d'accès.}
+
+\paragraph{Répertoire de travail courant :}
+\begin{lstlisting}
+char *getcwd(char *buf, size_t size);  // le consulter
+int chdir(const char *path);           // le changer (par un chemin)
+int fchdir(int fd);                    // le changer (par un descripteur)
+\end{lstlisting}
+
+\example{Afficher quelques attributs du processus courant.}
+\begin{lstlisting}
+char rep[4096];
+printf("pid=%d, père=%d, uid=%d\n",
+       (int)getpid(), (int)getppid(), (int)getuid());
+if (getcwd(rep, sizeof(rep)) != NULL)
+  printf("répertoire courant : %s\n", rep);
+\end{lstlisting}
+
+\theorem{À retenir}{}{false}{
+    Ces quelques commandes de celles présentées ci-dessus sont les plus souvent utilisées : 
+    \begin{itemize}
+        \item \texttt{getpid}, \texttt{getppid} et \texttt{getuid} pour identifier le processus courant ;
+        \item \texttt{getcwd} pour connaître le répertoire de travail courant.
+    \end{itemize}
+}
+
+\subsection{Création de processus}
+
+On a vu que IS1 que tous les programmes étaient des fils du programme \texttt{0} (le noyau). En pratique, le processus \texttt{init} (pid=1) est le père de tous les autres. Il est créé par le noyau au démarrage du système, et il crée à son tour tous les autres processus.
+
+\theorem{Principe}{Une création en deux étapes sous UNIX}{false}{
+    \begin{itemize}
+        \item Le \textbf{clonage} (\texttt{fork()}) crée un processus (presque) identique au processus appelant : même état de la mémoire (code, pile, tas), même compteur ordinal, même pointeur de pile, mêmes fichiers ouverts... Le nouveau processus dispose de son propre espace d'adressage, indépendant de celui de son père, et de son propre bloc de contrôle.
+        \item Le \textbf{recouvrement} (famille \texttt{exec*()}) remplace (presque) toute la mémoire : nouveau segment de code, réinitialisation de la pile, du tas et des registres.
+    \end{itemize}
+}
+
+\remark{Sous Windows, une seule fonction à 10 paramètres, \texttt{CreateProcess}, regroupe les deux étapes.}
+
+\vocabulary{Il existe une \textbf{hiérarchie} de processus : un processus et ses descendants forment (par défaut) un \textbf{groupe} de processus, auquel on peut envoyer collectivement un signal. De plus, le père est d'une certaine manière « responsable » de ses fils.}
+
+\subsubsection{L'appel \texttt{fork}}
+
+\begin{lstlisting}
+pid_t fork(void);
+\end{lstlisting}
+
+En cas d'erreur, \texttt{fork} retourne \texttt{-1} (et \texttt{errno} est positionnée). Sinon, il crée un nouveau processus (le \textbf{fils}) par clonage du processus courant (le \textbf{père}), et retourne :
+\begin{itemize}
+    \item \texttt{0} dans le processus fils ;
+    \item le pid du fils dans le processus père.
+\end{itemize}
+
+\disclaimer{\textbf{Un appel} à \texttt{fork()} entraîne \textbf{deux retours} (dans deux processus différents). Le fils poursuit l'exécution \textbf{au point où en était son père} ; il ne diffère essentiellement de lui que par son identifiant (et celui de son père).}
+
+\method{Différencier le père du fils}{
+    On teste la valeur de retour de \texttt{fork()} : \texttt{-1} (erreur), \texttt{0} (fils) ou une valeur strictement positive (père).
+}
+
+\begin{lstlisting}
+pid_t r;
+switch (r = fork()) {
+  case -1:
+    perror("fork");
+    exit(1);
+  case 0:   /* code pour le fils */
+    printf("fils : pid=%d, père=%d\n", (int)getpid(), (int)getppid());
+    break;
+  default:  /* code pour le père */
+    printf("père : pid=%d, fils=%d\n", (int)getpid(), (int)r);
+}
+\end{lstlisting}
+
+\remark{Pourquoi ce choix de valeurs de retour, et pas l'inverse ? Parce que c'est \textbf{la seule} manière pour le père de connaître l'identifiant de son fils. La situation n'est pas symétrique : le père peut avoir stocké son identifiant dans une variable avant l'appel, et de toute façon le fils y a toujours accès via \texttt{getppid()}. Celui-ci peut être stocké dans la table des processus car un processus ne peut pas avoir un nombre quelconque de pères.}
+
+\subsubsection{Caractéristiques du nouveau processus}
+
+Le fils est un clone quasi parfait de son père.
+
+\theorem{Propriété}{Ce que le fils reçoit de son père}{false}{
+    \begin{itemize}
+        \item Son \textbf{espace d'adressage} est (initialement) une copie de celui du père : même code à exécuter, même état de la pile d'appel, variables avec les mêmes identifiants et les mêmes valeurs...
+        \item Sa \textbf{table des descripteurs} est (initialement) une copie de celle du père : chaque descripteur du fils pointe sur la \textbf{même entrée} de la table des ouvertures que le descripteur correspondant du père. Ils partagent donc la \textbf{même position courante} dans le fichier ouvert.
+    \end{itemize}
+}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    block/.style={draw=blue!80!black, thick, fill=blue!10, minimum width=3.4cm, minimum height=0.9cm, align=center, font=\small}
+]
+    \node[block] (pere) at (0, 1.4) {\textbf{Père}\\descripteur \texttt{3}};
+    \node[block] (fils) at (0, 0) {\textbf{Fils}\\descripteur \texttt{3}};
+    \node[block] (ouv) at (5.5, 0.7) {\textbf{Une seule ouverture}\\mode, offset, compteur = 2};
+    \node[block] (inode) at (11, 0.7) {\textbf{i-nœud virtuel}};
+    \draw[->, thick, blue!80!black] (pere) -- (ouv);
+    \draw[->, thick, blue!80!black] (fils) -- (ouv);
+    \draw[->, thick, blue!80!black] (ouv) -- (inode);
+\end{tikzpicture}
+\caption{Partage d'une ouverture de fichier après un \texttt{fork}}
+\end{figure}
+
+\example{La mémoire est copiée, mais l'ouverture de fichier est partagée.}
+\begin{lstlisting}
+int x = 1;
+int fd = open("trace", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+write(fd, "A", 1);
+if (fork() == 0) {
+  x = 2;               // ne modifie que la copie du fils
+  write(fd, "B", 1);   // avance l'offset partagé
+  exit(0);
+}
+wait(NULL);            // attend la fin du fils
+write(fd, "C", 1);     // écrit après le B
+printf("x = %d\n", x); // affiche x = 1 ; trace contient "ABC"
+\end{lstlisting}
+
+\problem{Le tampon d'un \texttt{FILE*} fait partie de l'espace d'adressage : il est donc copié par \texttt{fork}. Dans le programme ci-dessous, \texttt{bonjour} apparaît une fois si la sortie standard est un terminal, mais deux fois si elle est redirigée vers un fichier. La solution est d'appeler \texttt{fflush(stdout)} avant le \texttt{fork}.}
+\begin{lstlisting}
+printf("bonjour\n");
+fork();
+\end{lstlisting}
+
+\subsection{Recouvrement}
+
+Comment obtenir des processus qui font autre chose que le processus originel ? Les fonctions de la famille \texttt{exec} permettent de \textbf{recouvrir} le processus, c'est-à-dire de remplacer le contenu de son espace d'adressage, dont le programme qu'il doit exécuter.
+
+\begin{lstlisting}
+int execl (const char *path, const char *arg, ... /*, (char*)NULL */);
+int execlp(const char *file, const char *arg, ... /*, (char*)NULL */);
+int execle(const char *path, const char *arg,
+           ... /*, (char*)NULL, char *const envp[] */);
+int execv (const char *path, char *const argv[]);
+int execvp(const char *file, char *const argv[]);
+int execve(const char *path, char *const argv[], char *const envp[]);
+\end{lstlisting}
+
+Le premier argument désigne l'exécutable à charger, les suivants représentent ses arguments (le tableau \texttt{argv}), éventuellement suivis d'un nouvel environnement.
+
+\theorem{Important}{Valeur de retour}{false}{
+    Ces fonctions retournent \texttt{-1} en cas d'erreur (et \texttt{errno} est positionnée). Sinon, il n'y a \textbf{pas de retour} : le processus exécute la fonction \texttt{main} du nouveau programme avec les arguments \texttt{argv}.
+}
+
+Elles diffèrent par la manière dont les paramètres leur sont fournis :
+
+\begin{center}
+\begin{tabular}{cl}
+    \hline
+    \textbf{Lettre} & \textbf{Signification} \\
+    \hline
+    \texttt{l} & arguments donnés sous forme de \textbf{liste}, terminée par \texttt{NULL} \\
+    \texttt{v} & arguments donnés sous forme de \textbf{tableau} (avec \texttt{NULL} dans la dernière case) \\
+    \texttt{p} & l'exécutable est cherché selon la variable \texttt{PATH} : son seul nom (\textit{basename}) suffit \\
+    (sans \texttt{p}) & il faut nécessairement fournir une référence valide explicite \\
+    \texttt{e} & le dernier paramètre spécifie un nouvel environnement (chaînes \texttt{"VARIABLE=valeur"}) \\
+    \hline
+\end{tabular}
+\end{center}
+
+\example{Plusieurs façons d'exécuter \texttt{ls -l}. Par convention, \texttt{argv[0]} est le nom du programme.}
+\begin{lstlisting}
+char *args[] = {"ls", "-l", NULL};
+char *env[]  = {"LANG=C", NULL};
+
+execl ("/bin/ls", "ls", "-l", (char *)NULL);
+execlp("ls", "ls", "-l", (char *)NULL);
+execle("/bin/ls", "ls", "-l", (char *)NULL, env);
+execv ("/bin/ls", args);
+execvp("ls", args);
+execve("/bin/ls", args, env);
+// seul le premier appel qui réussit a un effet : il ne retourne pas
+\end{lstlisting}
+
+\method{Lancer une commande et attendre sa fin}{
+    On clone le processus (\texttt{fork}), on recouvre le fils (\texttt{exec}) et le père attend le fils (\texttt{wait}, voir partie \ref{sec:zombies}).
+}
+
+\begin{lstlisting}
+switch (fork()) {
+  case -1:
+    perror("fork");
+    exit(1);
+  case 0:
+    execlp("ls", "ls", "-l", (char *)NULL);
+    perror("execlp");  // atteint seulement en cas d'échec
+    exit(1);
+  default:
+    wait(NULL);
+    printf("ls est terminé\n");
+}
+\end{lstlisting}
+
+\subsubsection{Environnement d'un processus}
+
+\ndlr{Cette section n'a pas été vue en cours, mais elle est utile pour comprendre le fonctionnement de \texttt{exec}.}
+
+\definition{L'\textbf{environnement} d'un processus est une liste de chaînes de caractères de la forme \texttt{VARIABLE=valeur}, selon laquelle il module son comportement : \texttt{HOME}, \texttt{PATH}, \texttt{USER}, \texttt{LANG}...}
+
+\noindent Par défaut, l'environnement du fils est celui hérité de son père. Un programme peut y accéder :
+\begin{itemize}
+    \item via la variable \texttt{extern char **environ} ;
+    \item via les fonctions \texttt{getenv()}, \texttt{setenv()}, \texttt{unsetenv()}... ;
+    \item via la forme étendue du \texttt{main} (non POSIX) : \texttt{int main(int argc, char *argv[], char *envp[])}.
+\end{itemize}
+
+\example{Consulter et modifier l'environnement.}
+\begin{lstlisting}
+extern char **environ;
+
+const char *home = getenv("HOME");   // NULL si la variable n'existe pas
+setenv("LANG", "C", 1);              // 1 : écrase une valeur existante
+unsetenv("USER");
+for (char **v = environ; *v != NULL; v++)
+  puts(*v);
+\end{lstlisting}
+
+\subsection{Duplication de descripteurs et redirections}
+\label{sec:redirections}
+
+\theorem{Principe}{Pourquoi séparer clonage et recouvrement ?}{false}{
+    Principalement parce que cela laisse une opportunité de modifier certaines choses entre les deux, impérativement parmi celles qui ne seront \textbf{pas} écrasées par le recouvrement :
+    \begin{itemize}
+        \item la \textbf{table des descripteurs} : changer les fichiers associés aux descripteurs standard permet de réaliser des \textbf{redirections} ;
+        \item le comportement associé à la réception de \textbf{signaux} (cf. cours ultérieur).
+    \end{itemize}
+}
+
+Il est possible de définir un \textbf{synonyme} \texttt{fd2} d'un descripteur \texttt{fd1}, c'est-à-dire de faire pointer \texttt{fd2} sur la même ligne de la table des ouvertures de fichiers que \texttt{fd1}.
+
+\begin{lstlisting}
+int dup2(int fd1, int fd2);
+int dup(int fd1);  /* variante : fd2 est choisi par le système
+                      parmi les descripteurs non alloués (le plus petit) */
+\end{lstlisting}
+
+\begin{itemize}
+    \item \texttt{fd1} doit être un descripteur valide ; \texttt{fd2} est un descripteur quelconque, alloué ou non.
+    \item Si \texttt{fd2} est déjà alloué (et différent de \texttt{fd1}), le système le ferme (comme avec \texttt{close(fd2)}) avant la duplication.
+    \item La valeur de retour est \texttt{fd2}, ou \texttt{-1} en cas d'échec.
+    \item \texttt{fd1} et \texttt{fd2} partagent alors la même position courante (\textit{offset}).
+\end{itemize}
+
+L'utilité principale est la réalisation des \textbf{redirections} des flots standard.
+
+\example{L'équivalent de la commande shell \texttt{ls > liste.txt}.}
+\begin{lstlisting}
+if (fork() == 0) {
+  int fd = open("liste.txt", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+  if (fd == -1) { perror("open"); exit(1); }
+  if (dup2(fd, STDOUT_FILENO) == -1) { perror("dup2"); exit(1); }
+  close(fd);                       // descripteur devenu inutile
+  execlp("ls", "ls", (char *)NULL);
+  perror("execlp");
+  exit(1);
+}
+wait(NULL);                        // la sortie du père est inchangée
+\end{lstlisting}
+
+\tip{Les autres redirections}{
+    \texttt{>>} utilise \texttt{O\_APPEND} au lieu de \texttt{O\_TRUNC} ; \texttt{<} ouvre en \texttt{O\_RDONLY} puis duplique vers \texttt{STDIN\_FILENO} ; \texttt{2>} duplique vers \texttt{STDERR\_FILENO}.
+}
+
+\reminder{La duplication avec \texttt{dup2()} est \textbf{atomique}, contrairement à la séquence « \texttt{close()} \textbf{puis} \texttt{dup()} ».}
+
+\begin{center}
+\begin{tabular}{lll}
+    \hline
+    \textbf{Besoin} & \textbf{Solution atomique} & \textbf{Version non atomique} \\
+    \hline
+    créer un fichier inexistant & \texttt{open} avec \texttt{O\_CREAT | O\_EXCL} & tester \textbf{puis} créer \\
+    écrire en fin de fichier & \texttt{open} avec \texttt{O\_APPEND} & \texttt{lseek()} \textbf{puis} \texttt{write()} \\
+    dupliquer sur un descripteur donné & \texttt{dup2()} & \texttt{close()} \textbf{puis} \texttt{dup()} \\
+    \hline
+\end{tabular}
+\end{center}
+
+\subsection{Terminaison, zombies et synchronisation père-fils}
+\label{sec:zombies}
+
+\definition{Lorsqu'il a terminé son exécution (appel à \texttt{\_exit} ou signal), un processus libère toutes ses ressources, \textbf{sauf} son entrée dans la table des processus : c'est l'état \textbf{zombie}.}
+\remark{Cette ligne n'est libérée que lorsque le père du processus prend connaissance de sa terminaison.}
+
+\vocabulary{Un processus dont le père est mort est un \textbf{orphelin}. Il est pris en charge par un mécanisme d'\textbf{adoption}, traditionnellement par le processus n\textsuperscript{o}~1 exécutant \texttt{init}, ou par un processus exécutant \texttt{systemd} (un par utilisateur).}
+
+\subsubsection{L'appel \texttt{wait}}
+
+\begin{lstlisting}
+pid_t wait(int *pwstatus);
+\end{lstlisting}
+
+\begin{itemize}
+    \item Retourne \texttt{-1} avec \texttt{errno = ECHILD} si le processus appelant n'a pas de fils.
+    \item Si au moins un fils est zombie, retourne son pid ; ce fils est alors détruit.
+    \item Sinon, \textbf{bloque} en attendant la mort d'un fils.
+\end{itemize}
+
+\noindent Si le pointeur \texttt{pwstatus} n'est pas \texttt{NULL}, \texttt{wait} stocke à cette adresse un entier (noté \texttt{wstatus}) décrivant la mort du fils. On le consulte via des macros : \texttt{WIFEXITED(wstatus)} (terminaison normale ?) et \texttt{WEXITSTATUS(wstatus)} (valeur de retour), mais aussi \texttt{WIFSIGNALED(wstatus)} et \texttt{WTERMSIG(wstatus)} (terminaison par un signal).
+
+\theorem{Propriété}{Triple rôle de \texttt{wait}}{false}{
+    \begin{enumerate}
+        \item Permettre au père de récupérer des informations sur son fils.
+        \item Permettre de libérer les dernières ressources utilisées par le fils défunt.
+        \item Permettre la \textbf{synchronisation} du père sur la terminaison de son fils.
+    \end{enumerate}
+}
+
+\attention{\texttt{wait()} ne permet pas à un processus de se synchroniser sur un processus quelconque, ni sur son père, ni sur un petit-fils.}
+
+\example{Créer trois fils et récupérer leurs valeurs de retour. L'ordre des terminaisons n'est pas garanti.}
+\begin{lstlisting}
+for (int i = 1; i <= 3; i++) {
+  pid_t r = fork();
+  if (r == -1) { perror("fork"); exit(1); }
+  if (r == 0)
+    exit(i);          // le fils ne doit pas continuer la boucle
+}
+int wstatus;
+pid_t pid;
+while ((pid = wait(&wstatus)) > 0) {
+  if (WIFEXITED(wstatus))
+    printf("fils %d : retour %d\n", (int)pid, WEXITSTATUS(wstatus));
+}
+\end{lstlisting}
+
+\subsubsection{La variante \texttt{waitpid}}
+
+\begin{lstlisting}
+pid_t waitpid(pid_t pid, int *wstatus, int options);
+\end{lstlisting}
+
+\begin{center}
+\begin{tabular}{ll}
+    \hline
+    \textbf{Valeur de \texttt{pid}} & \textbf{Fils attendu} \\
+    \hline
+    \texttt{pid > 0} & le fils précis d'identifiant \texttt{pid} \\
+    \texttt{-1} & n'importe quel fils \\
+    \texttt{0} & n'importe quel fils appartenant au groupe du père (l'appelant) \\
+    \texttt{pid < -1} & un fils appartenant au groupe \texttt{-pid} \\
+    \hline
+\end{tabular}
+\end{center}
+
+Les \texttt{options} modulent le comportement, notamment \texttt{WNOHANG} (ne pas bloquer en l'absence de fils zombie) et \texttt{WUNTRACED} (attendre également les fils suspendus).
+
+\example{Surveiller un fils sans se bloquer. Avec \texttt{WNOHANG}, \texttt{waitpid} renvoie \texttt{0} si le fils n'est pas encore terminé.}
+\begin{lstlisting}
+pid_t fils = fork();
+if (fils == -1) { perror("fork"); exit(1); }
+if (fils == 0) { sleep(2); exit(0); }
+
+int wstatus;
+while (waitpid(fils, &wstatus, WNOHANG) == 0) {
+  printf("le fils travaille encore...\n");
+  sleep(1);
+}
+\end{lstlisting}
+
+% ==========================================
+% SECTION 4 : TUBES
+% ==========================================
+\section{Communication par tubes}
+
+\subsection{Comment faire communiquer des processus ?}
+
+Chaque processus est \textbf{isolé} dans son espace mémoire. Deux processus, même père et fils, ne peuvent donc pas partager des données simplement par l'intermédiaire de variables situées dans leur espace mémoire (spécifique à chaque processus).
+
+\begin{itemize}
+    \item Solution (très) partielle : la \textbf{valeur de retour} du fils. Elle ne permet de transmettre qu'une valeur entre 0 et 255, d'un fils vers son père, et seulement à la terminaison du fils.
+    \item Dans tous les autres cas, il faut un stockage \textbf{extérieur}, par exemple un fichier...
+    \item ... ce qui pose un problème de \textbf{synchronisation} des processus, plus général que la synchronisation d'un père sur la terminaison d'un fils.
+\end{itemize}
+
+Il faut donc d'autres mécanismes de synchronisation que \texttt{wait}.
+
+\subsection{Qu'est-ce qu'un tube ?}
+
+\definition{Un \textbf{tube} (\textit{pipe}) est un mécanisme de communication entre processus, manipulable presque comme un fichier ordinaire (avec des descripteurs, \texttt{read}, \texttt{write}...).}
+
+\theorem{Propriété}{Caractéristiques d'un tube}{false}{
+    \begin{itemize}
+        \item La lecture est \textbf{destructrice} : tout octet lu est consommé et retiré du tube.
+        \item C'est un \textbf{flot continu} d'octets : aucune marque de séparation entre deux écritures successives.
+        \item Le flot est \textbf{unidirectionnel} : un tube a deux extrémités, une en écriture et une en lecture.
+        \item Fonctionnement de type \textbf{FIFO} : les octets sont lus dans l'ordre où ils ont été écrits.
+        \item La capacité est limitée (il existe donc la notion de \textbf{tube plein}).
+        \item Par défaut, les lectures et écritures sur les tubes sont \textbf{bloquantes} (c'est-à-dire que les appels bloquent jusqu'à ce que l'opération soit terminée, par exemple \texttt{read} attend que des données soient disponibles).
+    \end{itemize}
+}
+
+\remark{Un tube est \textbf{auto-synchronisant} : il est impossible de lire un caractère avant qu'il ne soit écrit !}
+
+\vocabulary{Un \textbf{lecteur} est un processus possédant un descripteur en lecture sur le tube ; un \textbf{écrivain} est un processus possédant un descripteur en écriture sur le tube.}
+
+Le comportement précis dépend de deux paramètres :
+\begin{itemize}
+    \item en l'absence de lecteurs, toute écriture est interdite (et provoque l'envoi du signal \texttt{SIGPIPE} par le système) ;
+    \item le comportement d'une lecture sur un tube vide dépend de l'existence d'écrivains.
+\end{itemize}
+
+\subsection{Création d'un tube anonyme}
+
+\begin{lstlisting}
+int pipe(int pipefd[2]);
+\end{lstlisting}
+
+\texttt{pipe} crée et ouvre un tube anonyme. Il alloue :
+\begin{itemize}
+    \item l'espace mémoire pour le tube proprement dit (typiquement un tampon et des curseurs) ;
+    \item un i-nœud en mémoire (dans la table des i-nœuds virtuels) ;
+    \item 2 entrées dans la table des ouvertures de fichiers (une en lecture, une en écriture) ;
+    \item 2 descripteurs pour ces 2 ouvertures.
+\end{itemize}
+
+\noindent{Les descripteurs sont stockés dans \texttt{pipefd} : \textbf{lecture} dans \texttt{pipefd[0]}, \textbf{écriture} dans \texttt{pipefd[1]}. L'appel renvoie \texttt{0} en cas de succès et \texttt{-1} en cas d'échec (par exemple si la table des descripteurs du processus ou la table des ouvertures est pleine).}
+
+\remark{Le tube créé est accessible \textbf{uniquement} via ces 2 descripteurs : comme il n'a pas de nom, on ne peut pas le rouvrir avec \texttt{open}. Seuls les \textbf{descendants} du processus qui a créé un tube anonyme peuvent donc y accéder, en héritant des descripteurs.}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    block/.style={draw=blue!80!black, thick, fill=blue!10, minimum width=3cm, minimum height=1cm, align=center, font=\small}
+]
+    \node[block] (ecr) at (0, 0) {\textbf{Écrivain}\\(le père)};
+    \node[block, fill=blue!5, minimum width=4.5cm] (tube) at (5.8, 0) {\textbf{Tube} (FIFO, noyau)};
+    \node[block] (lec) at (11.6, 0) {\textbf{Lecteur}\\(le fils)};
+    \draw[->, thick, blue!80!black] (ecr) -- node[above, font=\small] {\texttt{fd[1]}} (tube);
+    \draw[->, thick, blue!80!black] (tube) -- node[above, font=\small] {\texttt{fd[0]}} (lec);
+\end{tikzpicture}
+\caption{Communication d'un père vers son fils par un tube anonyme}
+\end{figure}
+
+\example{Le père envoie un message à son fils. Chacun ferme d'abord l'extrémité qu'il n'utilise pas.}
+\begin{lstlisting}
+int tube[2];
+if (pipe(tube) == -1) { perror("pipe"); exit(1); }
+
+switch (fork()) {
+  case -1:
+    perror("fork");
+    exit(1);
+  case 0: {                            // fils : lecteur
+    close(tube[1]);
+    char buf[64];
+    ssize_t nb;
+    while ((nb = read(tube[0], buf, sizeof(buf))) > 0)
+      write(STDOUT_FILENO, buf, nb);
+    close(tube[0]);                    // nb == 0 : plus d'écrivain
+    exit(0);
+  }
+  default:                             // père : écrivain
+    close(tube[0]);
+    write(tube[1], "bonjour\n", 8);
+    close(tube[1]);                    // signale la fin des données
+    wait(NULL);
+}
+\end{lstlisting}
+
+\subsection{Lecture dans un tube}
+
+Considérons l'appel \texttt{nb\_lus = read(tube[0], buf, TAILLE\_BUF);}
+
+\theorem{Propriété}{Comportement de la lecture}{false}{
+    \begin{itemize}
+        \item \textbf{Si le tube n'est pas vide} et contient \texttt{taille} octets : \texttt{nb\_lus = min(taille, TAILLE\_BUF)} octets sont extraits et copiés dans \texttt{buf}.
+        \item \textbf{Si le tube est vide}, le comportement dépend du nombre d'écrivains (compteur de descripteurs correspondant à l'ouverture du tube en écriture) :
+        \begin{itemize}
+            \item s'il est nul, \texttt{read} renvoie \texttt{0} ;
+            \item sinon, par défaut, la lecture est \textbf{bloquante} : le processus est mis en sommeil jusqu'à ce que quelque chose change (contenu du tube ou nombre d'écrivains).
+        \end{itemize}
+    \end{itemize}
+}
+
+Le caractère bloquant permet la synchronisation d'un lecteur sur un écrivain, mais peut aussi provoquer des \textbf{auto- ou interblocages}.
+
+\attention{La lecture \textbf{consomme} les données lues : elles ne pourront pas être relues lors d'un accès ultérieur. Il est donc indispensable que le processus lecteur soit bien celui auquel elles étaient destinées.}
+
+\subsubsection{Situations de blocage typiques}
+
+\problem{\textbf{Autoblocage} (un seul processus) : il attend des données que lui seul pourrait écrire.}
+\begin{lstlisting}
+int tube[2]; pipe(tube);
+/* ... */
+/* tube vide et le processus est le seul écrivain */
+read(tube[0], buf, 1);   // bloqué pour toujours
+\end{lstlisting}
+
+\remark{Cela peut se produire de manière plus subtile. Un père lance un fils qui aurait dû écrire, mais qui rencontre un problème et termine sans rien écrire. Si le père, qui appelle \texttt{read}, a conservé un descripteur en écriture, le système ne peut pas savoir qu'il est le seul écrivain et qu'il n'y a aucun espoir de déblocage.}
+
+\disclaimer{Règle d'or : \textbf{toujours} libérer les descripteurs inutiles.}
+
+\problem{\textbf{Interblocage} (deux processus) : chacun attend que l'autre écrive en premier.}
+\begin{lstlisting}
+int tube1[2], tube2[2]; pipe(tube1); pipe(tube2);
+if (fork() == 0) {
+  read(tube1[0], buf1, 1);    // blocage sur tube1 vide
+  write(tube2[1], buf2, 1);
+}
+else {
+  read(tube2[0], buf1, 1);    // blocage sur tube2 vide
+  write(tube1[1], buf2, 1);
+}
+\end{lstlisting}
+
+\tip{Casser l'interblocage}{
+    Il suffit que l'un des deux processus écrive avant de lire : par exemple, inverser le \texttt{read} et le \texttt{write} du père.
+}
+
+\subsection{Écriture dans un tube}
+
+Considérons l'appel \texttt{nb\_ecrits = write(tube[1], buf, taille);}
+
+\theorem{Propriété}{Comportement de l'écriture}{false}{
+    \begin{itemize}
+        \item \textbf{Si le nombre de lecteurs est nul}, le signal \texttt{SIGPIPE} est délivré, ce qui provoque par défaut la terminaison du processus. Si le signal est ignoré, \texttt{write} renvoie \texttt{-1} avec \texttt{errno = EPIPE}.
+        \item \textbf{Sinon}, par défaut, l'écriture est \textbf{bloquante} : si elle n'est pas réalisable (en particulier si le tube est plein), le processus est mis en sommeil jusqu'à ce que la situation change.
+    \end{itemize}
+}
+
+
+\theorem{Propriété}{Garantie d'atomicité}{false}{
+    Si \texttt{taille <= PIPE\_BUF}, les caractères sont écrits en une fois (l'écriture bloque tant que ce n'est pas possible). Il n'y a \textbf{aucune garantie} si \texttt{taille > PIPE\_BUF}, situation à éviter absolument.
+}
+
+\remark{\texttt{PIPE\_BUF} (défini dans \texttt{limits.h}) vaut au moins 512 octets, et 4096 sous Linux.}
+
+\subsection{Résumé et bonnes pratiques}
+
+\theorem{Résumé}{Les tubes anonymes}{false}{
+    \begin{itemize}
+        \item Flot continu d'octets (sans délimitation de messages ni possibilité de retour en arrière), sur un canal \textbf{unidirectionnel} et de capacité limitée.
+        \item Création et ouverture simultanées avec \texttt{pipe()}.
+        \item Lecture et écriture \textbf{bloquantes}.
+        \item Une lecture dans un tube \textbf{vide et sans écrivain} renvoie \texttt{0}.
+        \item Une écriture dans un tube \textbf{sans lecteur} provoque l'envoi de \texttt{SIGPIPE}.
+        \item Atomicité garantie pour les écritures \textbf{uniquement} jusqu'à \texttt{PIPE\_BUF} octets.
+        \item \textbf{Communication}, uniquement entre processus apparentés.
+        \item \textbf{Synchronisation} : toute lecture sur un tube vide bloque jusqu'à ce qu'un écrivain la « libère », soit en écrivant au moins un octet, soit en fermant le \textbf{dernier} descripteur en écriture.
+    \end{itemize}
+}
+
+\disclaimer{Ne jamais conserver de descripteurs inutiles !}
+
+\tip{Bonnes pratiques}{
+    \begin{enumerate}
+        \item Ne jamais conserver de descripteurs inutiles, sous peine de provoquer des blocages en trompant le système d'exploitation.
+        \item Un tube doit toujours avoir un \textbf{unique lecteur} : il est essentiellement impossible de gérer plusieurs lecteurs non totalement interchangeables (comment assurer que chaque message est lu une seule fois, et par le bon destinataire ?).
+        \item Toujours respecter la limite de \texttt{PIPE\_BUF} octets en écriture, pour préserver l'\textbf{atomicité} : un lecteur ne risque pas de ne lire qu'une partie du message, et les messages ne s'entrelacent pas.
+        \item Avec plusieurs écrivains sur un même tube, établir un \textbf{protocole} strict pour que les messages restent séparables : messages de taille fixe, marqueur de fin ou en-tête de taille fixe préfixant chaque message, et bien sûr écritures atomiques.
+    \end{enumerate}
+}
+
+\example{Plusieurs écrivains, un seul lecteur, des messages de taille fixe (inférieure à \texttt{PIPE\_BUF}).}
+\begin{lstlisting}
+struct message { pid_t auteur; int valeur; };
+struct message m;
+int tube[2];
+if (pipe(tube) == -1) { perror("pipe"); exit(1); }
+
+for (int i = 0; i < 4; i++) {
+  pid_t r = fork();
+  if (r == -1) { perror("fork"); exit(1); }
+  if (r == 0) {                       // écrivain
+    close(tube[0]);
+    m.auteur = getpid();
+    m.valeur = i * i;
+    write(tube[1], &m, sizeof(m));    // écriture atomique
+    exit(0);
+  }
+}
+close(tube[1]);                       // sinon read ne renverrait jamais 0
+while (read(tube[0], &m, sizeof(m)) == sizeof(m))
+  printf("%d envoie %d\n", (int)m.auteur, m.valeur);
+close(tube[0]);
+while (wait(NULL) > 0);
+\end{lstlisting}
+
+\subsection{Tubes et redirections : les \textit{pipelines}}
+
+Une commande shell de la forme \texttt{cmd1 | cmd2 | ... | cmdn} requiert :
+\begin{itemize}
+    \item $n$ processus pour les $n$ commandes ;
+    \item $n - 1$ tubes pour les relier ;
+    \item le processus exécutant \texttt{cmd}$_i$ lit dans le tube $i - 1$ (si $i > 1$) et écrit dans le tube $i$ (si $i < n$).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    proc/.style={draw=blue!80!black, thick, fill=blue!10, minimum width=1.7cm, minimum height=0.8cm, font=\ttfamily\small},
+    tube/.style={draw=blue!80!black, thick, fill=blue!5, rounded corners=4pt, minimum width=1.7cm, minimum height=0.6cm, font=\small}
+]
+    \node[proc] (c1) at (0, 0) {cmd1};
+    \node[tube] (t1) at (2.8, 0) {tube 1};
+    \node[proc] (c2) at (5.6, 0) {cmd2};
+    \node[tube] (t2) at (8.4, 0) {tube 2};
+    \node[proc] (c3) at (11.2, 0) {cmd3};
+    \draw[->, thick, blue!80!black] (c1) -- node[above, font=\scriptsize] {1} (t1);
+    \draw[->, thick, blue!80!black] (t1) -- node[above, font=\scriptsize] {0} (c2);
+    \draw[->, thick, blue!80!black] (c2) -- node[above, font=\scriptsize] {1} (t2);
+    \draw[->, thick, blue!80!black] (t2) -- node[above, font=\scriptsize] {0} (c3);
+\end{tikzpicture}
+\caption{Un pipeline de trois commandes (les nombres désignent les descripteurs standard)}
+\end{figure}
+
+Le tube $i$ doit être créé \textbf{avant} le \texttt{fork} qui sépare les processus exécutant \texttt{cmd}$_i$ et \texttt{cmd}$_{i+1}$. Cela laisse beaucoup de possibilités de généalogie : lignée dans un sens ou dans l'autre, père supervisant $n$ fils...
+
+\theorem{Important}{Contraintes d'un pipeline}{false}{
+    \begin{itemize}
+        \item Pour que la terminaison d'un processus entraîne celle de tous les processus, il faut \textbf{impérativement} que les descripteurs inutilisés soient fermés.
+        \item Pour que le shell reprenne la main à l'issue de l'exécution (et pas avant, en particulier après l'affichage de la sortie de \texttt{cmdn}), il faut que le dernier processus qui termine soit son fils.
+    \end{itemize}
+}
+
+\example{Un père supervisant $n$ fils : exécution de \texttt{ls -l | grep tex | wc -l}.}
+\begin{lstlisting}
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+void pipeline(int n, char **cmd[]) {
+  int entree = -1;       // lecture dans le tube précédent
+  int tube[2];
+  for (int i = 0; i < n; i++) {
+    if (i < n - 1 && pipe(tube) == -1) { perror("pipe"); exit(1); }
+    switch (fork()) {
+      case -1:
+        perror("fork");
+        exit(1);
+      case 0:
+        if (i > 0) {                       // lire dans le tube i-1
+          dup2(entree, STDIN_FILENO);
+          close(entree);
+        }
+        if (i < n - 1) {                   // écrire dans le tube i
+          close(tube[0]);
+          dup2(tube[1], STDOUT_FILENO);
+          close(tube[1]);
+        }
+        execvp(cmd[i][0], cmd[i]);
+        perror("execvp");
+        exit(1);
+      default:                             // le père ne garde que l'utile
+        if (i > 0) close(entree);
+        if (i < n - 1) {
+          close(tube[1]);
+          entree = tube[0];
+        }
+    }
+  }
+  while (wait(NULL) > 0);                  // attendre tous les fils
+}
+
+int main(void) {
+  char *c1[] = {"ls", "-l", NULL};
+  char *c2[] = {"grep", "tex", NULL};
+  char *c3[] = {"wc", "-l", NULL};
+  char **cmd[] = {c1, c2, c3};
+  pipeline(3, cmd);
+  return 0;
+}
+\end{lstlisting}
 
 \newpage
 \tableofcontents
 \section*{Crédits}
 Ce cours est inspiré du cours de l'Université Paris Cité réalisés par Dominique Poulalhon. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Utilisation de Claude (Sonnet 5.5) pour regrouper toutes les ressources et les adapter à un format \LaTeX.\\\\
 Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
 Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
 
