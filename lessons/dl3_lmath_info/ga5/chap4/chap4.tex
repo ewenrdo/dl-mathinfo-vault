@@ -226,15 +226,17 @@ G / \mathcal{R}_{\varphi_x} = G / \operatorname{Stab}(x)
 et $\varphi_x$ induit une application bijective $G / \operatorname{Stab}(x) \to O_x$. \hfill $\square$}
 
 \theorem{Théorème}{Formule des classes}{false}{
-Soit $G$ un groupe fini agissant sur un ensemble fini $X$. Soit $\Omega$ l'ensemble des orbites de l'action. Soit $w \in \Omega$ et $x, x' \in w$. Les groupes $\operatorname{Stab}(x)$ et $\operatorname{Stab}(x')$ sont isomorphes, donc ont même cardinal que l'on note $c_w$. On a :
+Soit $G$ un groupe fini agissant sur un ensemble fini $X$. Soit $\Omega$ l'ensemble des orbites de l'action. Soit $w \in \Omega$ et $x, x' \in w$. Les groupes $\operatorname{Stab}(x)$ et $\operatorname{Stab}(x')$ sont isomorphes. On a :
 \[
-|X| = \sum_{w \in \Omega} |w| = |G| \sum_{w \in \Omega} \frac{1}{c_w}
+|X| = \sum_{w \in \Omega} |w| = \sum_{w \in \Omega} \frac{|G|}{|Stab(x)|}
 \]
 }
 
-\noindent{\textbf{Preuve :} Les orbites forment une partition de $X$ donc la première égalité est vérifiée. Pour $x, x' \in w$, il existe $g \in G$ tel que $x' = g \cdot x$ et $\operatorname{Stab}(x') = g \operatorname{Stab}(x) g^{-1}$ est donc isomorphe à $\operatorname{Stab}(x)$. Comme $G \cdot x$ est en bijection avec $G / \operatorname{Stab}(x)$ on en déduit que pour $x \in w$ on a $|w| = \frac{|G|}{|\operatorname{Stab}(x)|} = \frac{|G|}{c_w}$ et la seconde égalité est vérifiée. \hfill $\square$}
+\noindent{\textbf{Preuve :} Les orbites forment une partition de $X$ donc la première égalité est vérifiée. Pour $x, x' \in w$, il existe $g \in G$ tel que $x' = g \cdot x$ et $\operatorname{Stab}(x') = g \operatorname{Stab}(x) g^{-1}$ est donc isomorphe à $\operatorname{Stab}(x)$. Comme $G \cdot x$ est en bijection avec $G / \operatorname{Stab}(x)$ on en déduit que pour $x \in w$ on a $|w| = \frac{|G|}{|\operatorname{Stab}(x)|}$ et la seconde égalité est vérifiée. \hfill $\square$}
 
-\courseEnd{Fin du programme du semestre 5.}
+\vspace{0.5cm}
+
+\courseEnd{Fin du programme du semestre 5}
 \iffalse
 \theorem{Théorème}{Formule de Burnside}{false}{
 Soit $G$ un groupe fini agissant sur un ensemble fini $X$. Soit $\Omega$ l'ensemble de ses orbites. Pour $g \in G$, notons
