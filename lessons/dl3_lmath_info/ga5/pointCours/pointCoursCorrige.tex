@@ -2,10 +2,11 @@
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 
 % Charger le fichier style (choisir entre les deux)
-%\usepackage{../../../../components/fichesmaths}
-\usepackage[sansreponse]{../../../../components/fichesmaths}
+\usepackage{../../../../components/fichesmaths}
+%\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
+\usepackage{hyperref}
 
 % Configuration des en-têtes et pieds de page
 \pagestyle{fancy}
@@ -28,22 +29,59 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
         \begin{itemize}
             \item Montrer que $f(e_G) = e_{G'}$ et $f(x)^{-1} = f(x^{-1})$.
             \item Montrer que si $f$ est bijective, alors $f^{-1}$ est un morphisme de groupe.
-            \item Montrer que si $H$ est un sous-groupe de $G$ alors $f(H)$ est un sous-groupe de $G'$.
-            \item Montrer que si $H$ est un sous-groupe distingué de $G$ alors $f(H)$ est un sous-groupe distingué de $f(G)$.
-            \item Montrer que si $H'$ est un sous-groupe de $G'$ alors $f^{-1}(H')$ est un sous-groupe de $G$.
-            \item Montrer que si $H'$ est un sous-groupe distingué de $G'$ alors $f{-1}(H')$ est un sous-groupe distingué de $G$.
+            \item Montrer que si $H$ est un sous-groupe de $G$, alors $f(H)$ est un sous-groupe de $G'$.\\
+                Montrer que si $H'$ est un sous-groupe de $G'$, alors $f^{-1}(H')$ est un sous-groupe de $G$.
+            \item Montrer que si $H$ est un sous-groupe distingué de $G$, alors $f(H)$ est un sous-groupe distingué de $f(G)$.\\
+                Montrer que si $H'$ est un sous-groupe distingué de $G'$, alors $f{-1}(H')$ est un sous-groupe distingué de $G$.
         \end{itemize}   }
+    \proposition{Propriété sur les morphismes de groupes}{
+        Soit $f : G \to G'$ un morphisme de groupe. 
+        \begin{itemize}
+            \item $f(e_G)=f_(e_{G'})$.
+            \item $f(x)^{-1}=f(x^{-1}), \forall x \in G$.
+        \end{itemize}
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-1-generality-sur-les-groupes}{Chapitre 1, page 4} (Attention : Les notations sont différentes)
+    }
+    \proposition{Isomorphisme de morphisme de groupe}{
+        Soit $f$ un morphisme. 
+        $$ f \text{ bijective } \Rightarrow f^{-1} \text{ est un morphisme de groupe}$$
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-1-generality-sur-les-groupes}{Chapitre 1, page 5} (Attention : Les notations sont différentes)
+    }
+    \proposition{Sous-groupe et morphisme de groupe}{
+        Soit $f : G \to G'$ un morphisme de groupe.
+        \begin{itemize}
+            \item Si $H$ est un sous-groupe de $G$, alors $f(H)$ est un sous-groupe de $G'$.
+            \item Si $H'$ est un sous-groupe de $G'$, alors $f^{-1}(H')$ est un sous-groupe de $G$.
+        \end{itemize}
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-1-generality-sur-les-groupes}{Chapitre 1, page 7} (Attention : Les notations sont différentes)
+    }
+    \proposition{Sous-groupe distingué et morphisme de groupe}{
+        Soit $f : G \to G'$ un morphisme de groupe.
+        \begin{itemize}
+            \item L'image d'un sous-groupe distingué de $G$ est un sous-groupe distingué de $f(G)$.\\
+            En particulier, $Ker(f)$ est un sous-groupe distingué de $G$.
+            \item L'image réciproque d'un sous-groupe distingué de $G'$ est un sous-groupe distingué de $G$.
+        \end{itemize}
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-2-groupes-quotients}{Chapitre 2, page 7} (Attention : Les notations sont différentes)
+    }
 
 \end{question}
 
 \begin{question}
     {   Soit $a, b \in \mathbb{N}^*$. 
         Montrer que $a\mathbb{Z} \cap b\mathbb{Z} = \ppcm(a, b)\mathbb{Z}$. }
+    Soit $x \in a\mathbb{Z} \cap b\mathbb{Z}$. Donc $a|x \text{ et } b|x$. 
+    Donc $\ppcm(a, b)|x$. Ainsi $x \in \ppcm(a, b)\mathbb{Z}$.
 \end{question}
 
 \begin{question}
     {   Soit $G$ un groupe et $x$ un élément de $G$. 
         Donner la définition de l'ordre de $x$. }
+    \definition{Ordre}{
+        Soit $x \in G$. \\
+        On appelle \textbf{ordre de $x$} le cardinal de l'ensemble $\langle x \rangle = {x^k | n \in \mathbb{Z}}$. \\
+        C'est le plus petit entier $k > 0$ tel que $x^k=e$ si il existe, sinon l'ordre de $x$ est infini.
+    }
 \end{question}
 
 \begin{question}
@@ -250,9 +288,3 @@ Compétences demandées :
 \end{itemize}
 
 \end{document}
-
-%}
-%\end{question}
-%
-%\begin{question}
-%    {
