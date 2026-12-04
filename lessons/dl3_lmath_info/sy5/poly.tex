@@ -1166,6 +1166,8 @@ Considérons l'appel \texttt{nb\_ecrits = write(tube[1], buf, taille);}
 
 \remark{\texttt{PIPE\_BUF} (défini dans \texttt{limits.h}) vaut au moins 512 octets, et 4096 sous Linux.}
 
+\attention{Si deux processus écrivent simultanément dans un tube, les écritures peuvent s'entrelacer si elles dépassent \texttt{PIPE\_BUF}. Il est donc indispensable de respecter la limite d'atomicité.}
+
 \subsection{Résumé et bonnes pratiques}
 
 \theorem{Résumé}{Les tubes anonymes}{false}{
