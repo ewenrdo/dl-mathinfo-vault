@@ -64,7 +64,6 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
         \end{itemize}
         Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-2-groupes-quotients}{Chapitre 2, page 7} (Attention : Les notations sont différentes)
     }
-
 \end{question}
 
 \begin{question}
@@ -79,7 +78,7 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
         Donner la définition de l'ordre de $x$. }
     \definition{Ordre}{
         Soit $x \in G$. \\
-        On appelle \textbf{ordre de $x$} le cardinal de l'ensemble $\langle x \rangle = {x^k | n \in \mathbb{Z}}$. \\
+        On appelle \textbf{ordre de $x$} le cardinal de l'ensemble $\langle x \rangle = \{x^k | n \in \mathbb{Z}\}$. \\
         C'est le plus petit entier $k > 0$ tel que $x^k=e$ si il existe, sinon l'ordre de $x$ est infini.
     }
 \end{question}
@@ -87,22 +86,62 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
 \begin{question}
     {   Soit $G$ un groupe et $x \in G$. On suppose qu'il existe $n \in \mathbb{N}^*$ tel que $x^n=e_G$. 
         Montrer que l'ordre de $x$ divise $n$.  }
+    \proposition{Divisibilité de l'ordre}{
+        Soit $(G, *)$ un groupe. Soit $x \in G$.
+        $$\exists m \in \mathbb{N}^* \text{ tel que }x^m=e_G \Rightarrow \ord(x)=m$$
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-1-generality-sur-les-groupes}{Chapitre 1, page 10} (Attention : Les notations sont différentes)
+    }
 \end{question}
 
 \begin{question}
     {   Soit $\mathcal{R}$ une relation d'équivalence sur un ensemble $E$ et $x, x'$ deux éléments de $E$. \\ On note $cl_\mathcal{R}(x)=\{y \in E | y\mathcal{R}x\}$.
         Montrer que $cl_\mathcal{R}(x) \ne cl_\mathcal{R}(x') \Rightarrow cl_\mathcal{R}(x) \cap cl_\mathcal{R}(x') = \emptyset$.   
     }
+    \proposition{Unicité des classes}{
+        Soit $\mathcal{R}$ une relation d'équivalence sur $E$ et $x, y \in E$.
+        $$cl_\mathcal{R}(x) \ne cl_\mathcal{R}(y) \Leftrightarrow cl_\mathcal{R}(x) \cap cl_\mathcal{R}(y) = \emptyset$$
+    }
+    \demo{
+        \begin{itemize}
+            \item["$\Rightarrow$":] Par contraposée, supposons que $cl_\mathcal{R}(x) \cap cl_\mathcal{R}(y) \ne \emptyset$, alors $\exists z \in cl_\mathcal{R}(x) \cap cl_\mathcal{R}(y)$. Donc $z \in cl_\mathcal{R}(x)$ et $z \in cl_\mathcal{R}(y)$. Donc $cl_\mathcal{R}(z)=cl_\mathcal{R}(x)$ et $cl_\mathcal{R}(z)=cl_\mathcal{R}(y)$, d'où $cl_\mathcal{R}(x)=cl_\mathcal{R}(y)$.
+            Ainsi on a $cl_\mathcal{R}(x) \ne cl_\mathcal{R}(y) \Rightarrow cl_\mathcal{R}(x) \cap cl_\mathcal{R}(y) = \emptyset$.
+            \item["$\Leftarrow$":] On a $cl_\mathcal{R}(x) \cap cl_\mathcal{R}(y) = \emptyset$, donc $cl_\mathcal{R}(x) \ne cl_\mathcal{R}(y)$.
+        \end{itemize}
+    }
 \end{question}
 
 \begin{question}
     {Enoncer le théorème de Lagrange}
-
+    \rappel{
+        Soit $(G, *)$ un groupe et $H$ un sous-groupe de $G$.
+        \begin{itemize}
+            \item Sur $G$ on définit les deux relations, notées $\equiv_g$ et $\equiv_d$ par 
+            $$x \equiv_g y \Leftrightarrow x^{-1} * y \in H \Leftrightarrow xH=yH$$
+            $$x \equiv_d y \Leftrightarrow y * x^-{1} \in H \Leftrightarrow Hx=Hy$$
+            Les relations $\equiv_g$ et $\equiv_d$ dont des relations d'équivalence. \\
+            La classe de $x$ pour $\equiv_g$ est $xH$. La classe de $x$ pour $\equiv_d$ est $Hx$.
+            \item On note : 
+                \begin{itemize}
+                    \item $G/H$ l'ensemble des classes à gauche modulo $H$, i.e. $G/H = \{xH|x \in G\}$, l'ensemble quotient de $G$ par la relation d'équivalence $\equiv_g$.
+                    \item $H \setminus G$ l'ensemble des classes à droite modulo H, i.e. $H \setminus G = \{Hx|x \in G\}$, l'ensemble quotient de $G$ par la relation d"équivalence $\equiv_d$.
+                \end{itemize}
+        \end{itemize}
+    }
+    \theorem{Théorème}{Lagrange}{
+        Soit $(G, *)$ un groupe. Soit $H$ un sous-groupe de $G$. On a 
+        $$|G| = |H| \times |G/H| = |H| \times |H \setminus G|$$
+        En particulier, l'ordre de $H$ divise l'ordre de $G$.\\
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-2-groupes-quotients}{Chapitre 2, page 5} (Attention : Les notations sont différentes)
+    }
 \end{question}
 
 \begin{question}
     {Montrer qu'un groupe d'ordre premier est cyclique}
-
+    \theorem{Corollaire}{Groupe fini d'ordre premier}{
+        Soit $(G, *)$ un groupe fini.\\
+        Si l'ordre de $G$ est premier, alors $G$ est cyclique et engendré par n'importe quel élément de $G$ différent de l'élément neutre.\\
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-2-groupes-quotients}{Chapitre 2, page 5 } (Attention : Les notations sont différentes)
+    }
 \end{question}
 
 \begin{question}
@@ -111,6 +150,25 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
             \item Quand dit-on que $H$ est distingué dans $G$ ?
             \item Montrer l'équivalence suivante $\forall x \in G, xH=Hx \Leftrightarrow \forall x \in G, \forall h \in H, xhx^{-1} \in H$.
         \end{itemize}   }
+    \definition{Sous-groupe distingué}{
+        Un sous groupe $H$ est dit \textbf{distingué (ou normal)} de $(G, *)$ si pour tout $x \in G$ et tout $h \in H$, on a $$x*h*x^{-1} \in H$$
+    }
+    \proposition{Caractérisation d'un sous-groupe distingué}{
+        Soit $H$ un sous-groupe de $(G, *)$.\\
+        $$H \text{ est distingué de } G \Leftrightarrow \forall x \in G, xH=Hx \Leftrightarrow \forall x \in G, xHx^{-1}=H$$
+    }
+    \demo{
+        Supposons que $\forall x \in G, \forall h \in H, \exists h' \in H, x*h=h'*x$.
+        On a donc $\forall x \in G, xH \subset Hx$.\\
+        Montrons que $\forall u \in G, Hu \subset uH$.
+        
+        Fixons $u \in G$ et $k \in H$. En appliquant l'hypothèse à $x=u^{-1}$ et $h=k^{-1}$, il existe $h' \in H$ tel que
+        $u^{-1}*k^{-1}=h'*u^{-1}$.\\
+        Par passage aux inverses, on obtient $k*u=u*(h')^{-1}$, donc $k*u \in uH$.\\
+        Ainsi $Hu \subset uH$ pour tout $u \in G$, d'où $xH=Hx$.
+
+        Enfin, $xHx^{-1}=H \Leftrightarrow xHx^{-1}x=Hx \Leftrightarrow xH=Hx$.
+    }
 \end{question}
 
 \begin{question}
