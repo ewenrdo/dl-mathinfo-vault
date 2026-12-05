@@ -439,9 +439,17 @@ On obtient ainsi une caractérisation de la loi de $X$ par ce polynôme.
         \item \textbf{Transformation affine :} Pour tous $a, b \in \mathbb{R}$, $\psi_{a + bX}(t) = e^{-at} \psi_X(bt)$.
         \item \textbf{Lien avec les moments :} Si $\psi_X$ est finie sur un voisinage de $0$, alors $\psi_X$ est $\mathcal{C}^\infty$ au voisinage de $0$, $X$ admet des moments de tout ordre, et :
         $$\forall k \in \mathbb{N}, \quad \mathbb{E}[X^k] = (-1)^k \psi_X^{(k)}(0)$$
-        \item \textbf{Somme de variables indépendantes :} Si $X$ et $Y$ sont indépendantes, alors $\mathcal{L}_{X+Y}(t) = \psi_X(t)\,\mathcal{L}_Y(t)$ là où les transformées sont finies.
+        En particulier, $\mathbb{E}[X] = -\psi_X'(0)$ et $\text{Var}(X) = \psi_X''(0) - (\psi_X'(0))^2$.
+        \item \textbf{Somme de variables indépendantes :} Si $X$ et $Y$ sont indépendantes, alors $\psi_{X+Y}(t) = \psi_X(t)\,\psi_Y(t)$ là où les transformées sont finies.
     \end{enumerate}
 }
+
+\theorem{Proposition}{Lien entre fonction génératrice et transformée de Laplace}{false}{
+    Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}$. Alors pour tout $t \in \mathbb{R}$ tel que $\psi_X(t) < \infty$ :
+    $$\psi_X(t) = G_X(e^{-t})$$
+}
+
+
 
 \subsubsection{Tableau récapitulatif pour les lois usuelles}
 
@@ -472,6 +480,9 @@ $\Gamma(a, \lambda)$ & --- & $\left(\dfrac{\lambda}{\lambda + t}\right)^a \quad 
 \end{tabularx}
 \end{center}
 
+\remark{Poser $s = e^{-t}$ permet de retrouver la fonction génératrice à partir de la transformée de Laplace et réciproquement, pour les lois à valeurs dans $\mathbb{N}$.}
+
+\iffalse
 \section{Indépendance de variables aléatoires}
 
 \subsection{Indépendance de deux variables aléatoires}
@@ -540,6 +551,8 @@ La notion d'indépendance se généralise naturellement à une famille finie ou 
         \item Si $X_1, \ldots, X_n \in \mathcal{L}^2$, alors $\text{Var}(X_1 + \cdots + X_n) = \text{Var}(X_1) + \cdots + \text{Var}(X_n)$.
     \end{itemize}
 }
+\fi
+
 \section{Construction explicite de variables aléatoires}
 
 \reminder{
