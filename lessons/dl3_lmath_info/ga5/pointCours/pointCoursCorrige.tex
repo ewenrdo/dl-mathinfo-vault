@@ -172,22 +172,57 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
 \end{question}
 
 \begin{question}
-    {   Soit $G$ un groupe et $H_1, H_2$ deux sous-groupes distingués de $G$.
-        Montrer que $H_1 \cap H_2$ est un sous-groupe distingué de $G$. }
-\end{question}
-
-\begin{question}
-    {   Soient $H, K \subset G$ deux sous-groupes de $G$. On suppose que $K$ est distingué dans $G$. \\
-        Montrer que $HK = \{hk, h \in H, k \in K\}$ est un sous-groupe de $G$ et que $HK=KH$.}
+    { \begin{itemize}
+        \item Soit $G$ un groupe et $H_1, H_2$ deux sous-groupes distingués de $G$. \\
+        Montrer que $H_1 \cap H_2$ est un sous-groupe distingué de $G$. 
+        \item Soient $H, K \subset G$ deux sous-groupes de $G$. On suppose que $K$ est distingué dans $G$. \\
+        Montrer que $HK = \{hk, h \in H, k \in K\}$ est un sous-groupe de $G$ et que $HK=KH$.
+      \end{itemize}
+    }
+    \proposition{Intersection et produit de sous-groupe distingué}{
+      \begin{itemize}
+        \item Une intersection de sous-groupe distingué de $G$ est un sous-groupe distingué de $G$.\\
+        En particulier, si $X$ est un sous-ensemble de $G$, il existe un plus petit sous-groupe distingué de $G$ contenant $X$.
+        \item Soient $H, K$ deux sous-groupe de $G$.\\
+        Si $H$ est un sous-groupe distingué de $G$, alors $HK$ est un sous-groupe de $G$ et on a $HK=KH$.\\
+        Si $H$ et $K$ sont des sous-groupes distingués de $G$, alors $HK$ est un sous-groupe distingué de $G$.
+      \end{itemize}
+      Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-2-groupes-quotients}{Chapitre 2, page 7} (Attention : Les notations sont différentes)
+    }
 \end{question}
 
 \begin{question}
     {Montrer que tout groupe cyclique d'ordre $n$ est isomorphe à $\mathbb{Z}/n\mathbb{Z}$.}
+    \demo{
+        Supposons $G$ un groupe cyclique d'ordre $n$. Posons $x \in G$\\
+        On sait que $G$ d'ordre $n$. Donc on suppose que $x^n=e_G$.\\
+        On sait aussi que $G$ est monogène, donc on a $G=\langle x \rangle={e, x, x^2, ..., x^{n-1}}$.
+        Considérons désormais l'application $\varphi : \mathbb{Z} \to G$ définie par $\varphi(k)= g^k$.
+        \begin{itemize}
+            \item Morphisme : On a $\varphi(k+\ell)= x^{k+\ell} = x^k \cdot x^\ell = \varphi(k) \cdot \varphi(\ell)$. Donc $\varphi$ est un morphisme.
+            \item Surjectivité : Comme $G=\langle x \rangle$, on a $\forall k \in \mathbb{Z}, x^k=\varphi(k)$. Donc $\varphi$ est surjective.
+            \item Noyau : Soit $k \in \mathbb{Z}$ tel que $k=nq+r$ ($0 \le r <n$). \\
+                On a $\varphi(k)=x^k=x^{nq+r}=x^{nq}x^r=e_G \cdot x^r$.\\
+                Donc, on doit avoir $g^r = e_G$ avec $0 \le r < n$ ce qui implique que $r=0$, donc on a $n|k$. Ainsi, $Ker(\varphi)=n\mathbb{Z}$.
+                
+        \end{itemize}
+        Par premier théorème d'isomorphisme, $\varphi$ induit donc un isomorphisme de groupe de $\mathbb{Z}/Ker(\varphi)$ vers $Im(\varphi)$, c'est-à-dire, $\mathbb{Z}/n\mathbb{Z} \approx G$.
+    }
 \end{question}
 
 \begin{question}
     {   Soit $n > 1$ et $a \in \mathbb{N}$. 
         Montrer l'équivalence suivante : $\pgcd(a, n)=1 \Leftrightarrow \bar{a} \text{ est un générateur de } \mathbb{Z}/n\mathbb{Z}$.
+    }
+    \demo{
+        \begin{itemize}
+            \item["$\Rightarrow$":] Supposons que $\pgcd(a, n) = 1$. D'après le théorème de Bézout, il existe $(u, v) \in \mathbb{Z}^2$ tel que : $au + nv = 1$. \\
+            En passant aux classes d'équivalence modulo $n$ (et en utilisant $\bar{n} = \bar{0}$), il vient : $$\overline{au + nv} = \bar{1} \Leftrightarrow u \cdot \bar{a} + v \cdot \bar{n} = \bar{1} \iff u \cdot \bar{a} = \bar{1}$$
+            Ainsi, $\bar{1} \in \langle \bar{a} \rangle$. Comme $\langle \bar{a} \rangle$ est un sous-groupe de $\mathbb{Z}/n\mathbb{Z}$ contenant le générateur $\bar{1}$, on a pour tout $\bar{k} \in \mathbb{Z}/n\mathbb{Z}$ : $\bar{k} = k \cdot \bar{1} \in \langle \bar{a} \rangle$. Donc $\langle \bar{a} \rangle = \mathbb{Z}/n\mathbb{Z}$, ce qui signifie que $\bar{a}$ est un générateur de $\mathbb{Z}/n\mathbb{Z}$.
+            \item["$\Leftarrow$":] Supposons que $\bar{a}$ est un générateur de $\mathbb{Z}/n\mathbb{Z}$, c'est-à-dire $\langle \bar{a} \rangle = \mathbb{Z}/n\mathbb{Z}$.\\
+            En particulier, $\bar{1} \in \langle \bar{a} \rangle$, donc il existe un entier $u \in \mathbb{Z}$ tel que : $u \cdot \bar{a} = \bar{1} \iff \overline{au} = \bar{1}$.\\
+            Par définition de la congruence modulo $n$, $n$ divise $au - 1$ : il existe donc $v \in \mathbb{Z}$ tel que $au - 1 = -nv$, soit :$$au + nv = 1$$
+        \end{itemize}
     }
 
 \end{question}
@@ -195,6 +230,11 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
 \begin{question}
     {   Soit $G \times X \to X$ une action d'un groupe $G$ sur un ensemble $X$. Soit $x \in X$.\\
         Montrer que le stabilisateur de $x$ est un sous-groupe de $G$.}
+    \proposition{Caractérisation d'un stabilisateur}{
+        Soit $(G, *)$ un groupe agissant sur un ensemble $X$. Soit $x \in X$\\
+        Alors $Stab_G(x)$ est un sous-groupe de $G$.
+        Démonstration dans le poly \href{https://www.ewenrdo.fr/ressources?slug=ga5-chapitre-2-groupes-quotients}{Chapitre 4, page 2 } (Attention : Les notations sont différentes)
+    }
 \end{question}
 
 \section{Petites questions rapides susceptibles d'êtres posées}
