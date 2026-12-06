@@ -28,7 +28,7 @@
   {\textbf{Tribu}, Tribu engendré, \textbf{Tribu borélienne}}
   \definition{Tribu}{
     Soit $\Omega$ un ensemble appelé univers. \\
-    Un ensemble $\mathcal{F} \subset \Omega$ est une tribu si :
+    Un ensemble $\mathcal{F} \subset \Omega$ est une \textbf{tribu} si :
     \begin{itemize}
       \item $\Omega \in \mathcal{F}$;
       \item Si $A \in \mathcal{F}$, alors $A^C \in \mathcal{F}$ (son complémentaire)
@@ -37,11 +37,11 @@
   }
   \definition{Tribu engendré}{
     Soit $A \subset \mathcal{P}(\Omega)$.\\
-    On appelle tribu engendrée par $A$, notée $\sigma(A)$, la plus petite tribu contenant $A$.\\
+    On appelle \textbf{tribu engendrée} par $A$, notée $\sigma(A)$, la plus petite tribu contenant $A$.\\
     $$ \sigma(A)=\bigcap \{\mathcal{F} \subset \mathcal{P}(\Omega) : \mathcal{F} \text{ est  une tribu de } \Omega  \text{ et }  A \subset \mathcal{F}\}$$
   }
-  \theorem{Tribu borélienne}{
-    Soit $d \in \mathbb{N}^*$. La tribu borélienne sur $\mathbb{R}^d$ est engendrée par : 
+  \theorem{Théorème}{Tribu borélienne}{
+    Soit $d \in \mathbb{N}^*$. La \textbf{tribu borélienne} sur $\mathbb{R}^d$ est engendrée par : 
     \begin{align*}
       \mathcal{B}(\mathbb{R}^d) &= \sigma(\{\text{ouverts de } \mathbb{R}^d\})
       \\&= \sigma(\{\text{pavés ouverts de } \mathbb{R}^d\})
@@ -77,13 +77,44 @@
   Espace canonique}
   \definition{Mesure de Dirac}{
     Soit $(E, \mathcal{E})$ un espace mesurable. Soit $y \in E$ \\
-    La mesure de Dirac au point $y$, notée $\delta_y$, est telle que $\delta_y = \ind{y \in E}$.
+    La \textbf{mesure de Dirac} au point $y$, notée $\delta_y$, est telle que $\delta_y = \ind{y \in E}$.
+  }
+  \definition{Mesure atomique et mesure de comptage}{
+    Soit $(E, \mathcal{E})$ un espace mesurable. Supposons que $\mathcal{E}$ contient les singletons de $E$.\\
+    On dit que $\mu$ est \textbf{atomique} si et seulement si il existe $D \subset E$ dénombrable et $(m_x, x\in D)$ des réels strictement positifs tel que :
+    $$\mu=\sum_{x \in D} m_x\delta_x$$
+    Si $m_x=1$ pour tout $x \in D$, on dit que $\mu$ est une \textbf{mesure de comptage}.
+  }
+  \theorem{Théorème}{Mesure de Lebesgue}{
+    Soit $a \le b$, $c \le d$ des réels.
+    \begin{itemize}
+      \item Il existe une unique mesure, dite \textbf{de Lebesgue sur $(\mathbb{R}, \mathcal{B}{\mathbb{R}})$, notée $\lambda$}, telle que $$\lambda(]a, b[)=b-a$$ (c'est-à-dire, elle coïncide avec la longueur sur les intervalle). Elle est invariante par translation.
+      \item Il existe une unique mesure, dite  \textbf{de Lebesgue sur $(\mathbb{R}^2, \mathcal{B}(\mathbb{R}^2)$, notée $\lambda_2$}, telle que $$\lambda_2(]a, b[ \times ]c, d[)=(b-a) \times (d-c)$$ (c'est-à-dire, elle coïncide avec l'aire du rectangle). Elle est invariante par translation.
+      \item De manière générale, il existe une unique mesure, dite \textbf{de Lebesgue sur $(\mathbb{R}^d, \mathcal{B}{\mathbb{R}^d})$, notée $\lambda_d$}, telle que $$\lambda(\prod_{i=1}^d]a_i, b_i[)=\prod_{i=1}^d (b_i-a_i)$$
+    \end{itemize}
+  }
+  \vocabulary{
+    L'\textbf{espace canonique} correspond à l'espace $(\Omega, \mathcal{F}, \mu)$ avec  $\Omega=\mathbb{R}$, $\mathcal{F}=\mathcal{B}(\mathbb{R})$ et $\mu=\lambda$.
   }
 \end{question}
 
 \begin{question}
   {\textbf{Fonction mesurable, variable aléatoire, loi}\\
   Fonction à valeurs réelles étagée}
+  \definition{Fonction mesurable}{
+    Soit $(E, \mathcal{E})$ et $(F, \mathcal{F})$ deux espaces mesurable.\\
+    On dit qu'une \textbf{application $f : E \to F$ est mesurable}\\
+    et on note $f : (E, \mathcal{E}) \xrightarrow{\textcircled{\tiny m}} (F, \mathcal{F})$ (ou $f \circ \mu$) si pour tout $B \in \mathcal{F}, f^{-1}(B)\in \mathcal{E}$. 
+  }
+  \definition{Fonction étagée}{
+    Soit $(\alpha_1, ..., \alpha_n) \in \mathbb{R}^n$ et $(A_1, ..., A_n) \in \mathcal{E}^n$.\\
+    Une \textbf{application $f$ est dite étagée si} $$f=\sum_(i=1)^n \alpha_i \ind{A_i}$$
+  }
+  \definition{Variable aléatoire et Loi}{
+    Soit $(\Omega, \mathcal{F}, \mu)$ un espace de probabilité. Soit $E$ muni de la tribu $\mathcal{E}$.\\
+    Toute application mesurable $X : \Omega \xrightarrow{\textcircled{\tiny m}} E$ est une \textbf{variable aléatoire} à valeurs dans E.\\
+    La \textbf{loi} de $X$, notée $\mathbb{P}_X$ est la mesure-image de $\mathbb{P}$ par $X$. On a $F_X:=F_{\mathbb{P}_X}$.
+  }
 \end{question}
 
 \begin{question}
@@ -339,7 +370,7 @@ Ci-dessous, soient $a<b$, $\lambda>0$, $a>0$, $\mu \in \mathbb{R}$ et$\sigma>0$
 
 \subsection{Vecteurs gaussienne}
 
-\proposition{
+\proposition{}{
   Soit $\mu \in \mathbb{R}^d$, $\Sigma$ une matrice symétrique positive, et $X~\mathcal{N}(\mu, \Sigma)$. 
   Pour $t \in \mathbb{R}^d$, $$\Psi_X(t)=\mathbb{E}[\exp(-t^TX)]=\exp(-t^T\mu+\frac{1}{2}t^T\Sigma t)$$
   et si $\Sigma$ est inversible, $X$ admet la densité 
