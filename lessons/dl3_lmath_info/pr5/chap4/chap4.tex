@@ -1,0 +1,209 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+
+\usepackage{../../../../components/mathtex}
+\usepackage{pgfplots}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{ccicons}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{subcaption}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{DL3 Math-Info PR5}
+\fancyhead[C]{Intégration et probabilités}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Chapitre 4 : Lois jointes}
+
+\section{Introduction}
+
+\example{
+    On considère une roulette de casino, version européenne : 37 cases numérotées de 0 à 36, 18 rouges (les cases $1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36$), 18 noires, 1 verte (le 0). On notera que seules 8 cases rouges, et donc 10 cases noires, portent des numéros pairs. On suppose la roulette non truquée, de sorte qu'un lancer produit un résultat uniforme. L'espace probabilisé le plus naturel pour décrire un lancer de roulette est donc
+\[
+\Omega = \{0, 1, 2, \dots, 36\}, \quad \mathcal{F} = \mathcal{P}(\Omega), \quad \mathbb{P}(\{k\}) = \frac{1}{37}, \quad k \in \Omega
+\]
+
+Sur cet espace, on peut introduire --- par exemple --- les variables aléatoires réelles suivantes
+\[
+R = \indic{\{\text{rouge}\}}, \quad D = \indic{\{\text{entre 1 et 12}\}}, \quad I = \indic{\{\text{impair}\}}, \quad V = \indic{\{\text{vert}\}}
+\]
+
+Clairement, $R, D, I$ et $V$ sont des variables de Bernoulli, de paramètres respectifs $18/37, 12/37, 18/37, 1/37$. De même $1 - I - V$, et $1 - R - V \sim \mathrm{Ber}(18/37)$. Les produits de Bernoulli sont encore des variables de Bernoulli puisqu'à valeurs dans $\{0, 1\}$, par exemple $RD \sim \mathrm{Ber}(6/37)$, et $RI \sim \mathrm{Ber}(10/37)$
+
+On peut également considérer des couples de variables, e.g.
+\begin{align*}
+X &= (R, 1 - R - V), \quad Y = (R, I), \quad Z = (R, R), \\
+S &= (D, R), \quad T &= (D, I)
+\end{align*}
+
+Chacune de ces variables est à valeurs dans $\{0, 1\}^2$. Pour décrire la loi d'une telle variable, e.g. $X$, il faut donner $\mathbb{P}(X = x), \, x \in \{0, 1\}^2$.
+Rappelons que $X = (R, 1 - R - V) = (X_1, X_2)$
+
+\begin{center}
+\begin{tabular}{c|cc|c}
+\hline
+$X_1 \backslash X_2$ & $0$ & $1$ & $\mathbf{P(X_1 = x_1)}$ \\
+\hline
+$0$ & $\frac{1}{37}$ & $\frac{18}{37}$ & $\frac{19}{37}$ \\
+$1$ & $\frac{18}{37}$ & $0$ & $\frac{18}{37}$ \\
+\hline
+$\mathbf{P(X_2 = x_2)}$ & $\frac{19}{37}$ & $\frac{18}{37}$ & $\mathbf{1}$ \\
+\hline
+\end{tabular}
+\end{center}
+
+Mais par exemple pour $Y = (R, I)$, on a
+\begin{center}
+\begin{tabular}{c|cc|c}
+\hline
+$Y_1 \backslash Y_2$ & $0$ & $1$ & $\mathbf{P(Y_1 = y_1)}$ \\
+\hline
+$0$ & $\frac{11}{37}$ & $\frac{8}{37}$ & $\frac{19}{37}$ \\
+$1$ & $\frac{8}{37}$ & $\frac{10}{37}$ & $\frac{18}{37}$ \\
+\hline
+$\mathbf{P(Y_2 = y_2)}$ & $\frac{19}{37}$ & $\frac{18}{37}$ & $\mathbf{1}$ \\    
+\hline
+\end{tabular}
+\end{center}
+
+Pour récupérer, à partir de $X$, la loi de $X_1$ ou de $X_2$, il suffit de sommer les probabilités sur les lignes ou les colonnes du tableau. On dit que la loi de $X_1$ est la \textbf{loi marginale} de $X_1$, et que la loi de $X_2$ est la \textbf{loi marginale} de $X_2$.\\
+Attention, on peut avoir les mêmes lois marginales pour des couples de variables différentes, e.g. $X$ et $Y$ ont exactement les mêmes lois marginales pour la première et la deuxième composante, mais n'ont pas du tout la même loi conjointe. Dans tous les cas, les lois marginales ne suffisent pas à caractériser la loi du couple.\\\\
+Comment, à partir de ce tableau, peut-on savoir si les deux variables sont indépendantes ? On dit que $X_1$ et $X_2$ sont \textbf{indépendantes} si et seulement si pour tout couple $(x_1, x_2) \in \{0, 1\}^2$, on a
+\[
+\mathbb{P}(X_1 = x_1, X_2 = x_2) = \mathbb{P}(X_1 = x_1) \cdot \mathbb{P}(X_2 = x_2)
+\]
+}
+
+\section{Variables aléatoires à valeurs dans $\mathbb{R}^2$}
+
+\definition{
+    Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace probabilisé.\\
+    Une \textbf{v.a $X$ à valeurs dans $\mathbb{R}^2$} est une application mesurable de $\Omega$ muni de $\mathcal{F}$ dans $\mathbb{R}^2$ muni de $\mathcal{B}(\mathbb{R}^2)$.\\\\
+    Cela implique aussi qu'on peut transporter la mesure $\mathbb{P}$ sur $(\Omega, \mathcal{F})$, par $X$, vers sa \textbf{mesure-image} $\mathbb{P}_X$ sur $(\mathbb{R}^2, \mathcal{B}(\mathbb{R}^2))$. La mesure $\mathbb{P}_X$ est telle que
+    \[
+        \mathbb{P}_X(B) = \mathbb{P}(X \in B), \quad B \in \mathcal{B}(\mathbb{R}^2)
+    \]
+}
+
+\theorem{Théorème}{}{false}{
+    Soit $X : \Omega \to \mathbb{R}^2$, on a $X(\omega) = (X_1(\omega), X_2(\omega))$.
+
+    $X$ est une v.a. à valeurs dans $\mathbb{R}^2$ ssi $X_1$ et $X_2$ sont des v.a.r.
+}
+
+\remark{
+    Si $X$ est une v.a. à valeurs dans $\mathbb{R}^2$ et $\phi : \mathbb{R}^2 \to \mathbb{R}$ est borélienne, alors $\phi(X)$ est une v.a.r.
+}
+
+\example{
+    Sur l'espace canonique $\Omega = (0, 1)$, on peut par exemple considérer la v.a. $X$ telle que
+    \[
+    X(u) := (X_1(u), X_2(u)) = (-\ln(1 - u), u), \quad u \in (0, 1).
+    \]
+    De plus, la remarque précédente permet de définir des v.a.r. à partir de $X$, par exemple
+    \[
+    Y(u) := X_1(u) + X_2(u) = -\ln(1 - u) + u, \quad u \in (0, 1).
+    \]
+}
+
+\vocabulary{On dit que $\mathbb{P}_{X_1}$ est la première marginale de $\mathbb{P}_X$, $\mathbb{P}_{X_2}$ sa deuxième marginale.}
+
+\attention{Connaître les marginales de $\mathbb{P}_X$ ne suffit pas à caractériser $\mathbb{P}_X$.}
+
+\method{Récupérer les lois marginales dans $\mathbb{N}^2$}{
+    Si $X$ est à valeurs dans $D = \mathbb{N}^2$, il suffit de connaître $\mathbb{P}(X_1 = n_1, X_2 = n_2)$ pour caractériser sa loi. Les marginales de $X$ restent discrètes, et on peut facilement exprimer
+\begin{align*}
+    \mathbb{P}(X_1 = n_1) &= \sum_{n_2 \in \mathbb{N}} \mathbb{P}(X_1 = n_1, X_2 = n_2), \quad n_1 \in \mathbb{N} \\
+    \mathbb{P}(X_2 = n_2) &= \sum_{n_1 \in \mathbb{N}} \mathbb{P}(X_1 = n_1, X_2 = n_2), \quad n_2 \in \mathbb{N}.
+\end{align*}
+}
+\example{
+    Soient $X = (X_1, X_2)$ à valeurs dans $\mathbb{N}^2$ telle que pour une constante $C$, on a pour $(k, \ell) \in \mathbb{N}^2$ :
+    \[
+    \mathbb{P}(X_1 = k, X_2 = \ell) = \begin{cases}
+        \frac{C}{\ell! (k - \ell)!} \left(\frac{3}{2}\right)^k & \text{si } 0 \le \ell \le k \\
+        0 & \text{sinon.}
+    \end{cases}
+    \]
+    On peut déterminer $C$ en sommant sur $\mathbb{N}^2$ :
+    \begin{align*}
+        1 &= \sum_{k = 0}^{\infty} \sum_{\ell = 0}^{k} \frac{C}{\ell! (k - \ell)!} \left(\frac{3}{2}\right)^k = C \sum_{k = 0}^{\infty} \frac{1}{k!} \left(\frac{3}{2}\right)^k \sum_{\ell = 0}^{k} \binom{k}{\ell} = C \sum_{k = 0}^{\infty} \frac{1}{k!} \left(\frac{3}{2}\right)^k 2^k = C \sum_{k = 0}^{\infty} \frac{1}{k!} 3^k = C e^3 \\
+        &\implies C = e^{-3}.
+    \end{align*}
+}
+
+\subsection{Espérance}
+\theorem{Théorème de transfert}{}{false}{
+    Lorsque $X$ est une v.a. à valeurs dans $\mathbb{R}^2$, et $\phi : \mathbb{R}^2 \to \mathbb{R}$ est borélienne positive, ou t.q $\mathbb{E}[|\phi(X)|] < \infty$, on a :
+    \[
+    \mathbb{E}[\phi(X)] := \int_\Omega \phi(X(\omega)) \, d\mathbb{P}(\omega) = \int_{\mathbb{R}^2} \phi(x) \, d\mathbb{P}_X(x)
+    \]
+}
+
+\subsection{Fonction de répartition conjointe}
+\definition{
+    Soit $X = (X_1, X_2)$ une v.a. à valeurs dans $\mathbb{R}^2$. On appelle \textbf{fonction de répartition} (conjointe) de $X$ l'application $F_X : \mathbb{R}^2 \to [0, 1]$ définie pour tous $(a, b) \in \mathbb{R}^2$ par :
+    \[
+    F_X(a, b) := \mathbb{P}\big(X \in (-\infty, a] \times (-\infty, b]\big) = \mathbb{P}(X_1 \le a, X_2 \le b).
+    \]
+}
+
+\subsection{Variables aléatoires à densité}
+\definition{
+    La v.a. $X$ à valeurs dans $\mathbb{R}^2$ est à densité par rapport à la mesure de Lebesgue sur $\mathbb{R}^2$ ssi il existe $f_X : \mathbb{R}^2 \to \mathbb{R}_+$ borélienne positive t.q. $\int_{\mathbb{R}^2} f_X(x_1, x_2) \, dx_1 \, dx_2 = 1$ et pour tous $a \in \mathbb{R}, b \in \mathbb{R}$,
+    \[
+    F_X(a, b) = \mathbb{P}\big(X \in (-\infty, a] \times (-\infty, b]\big) = \int_{-\infty}^a \int_{-\infty}^b f_X(x_1, x_2) \, dx_1 \, dx_2
+    \]
+    ou de manière équivalente (d'après le théorème de transfert), t.q. pour tout $\phi : \mathbb{R}^2 \to \mathbb{R}_+$ borélienne
+    \[
+    \mathbb{E}[\phi(X)] = \int_{\mathbb{R}^2} \phi(x_1, x_2) f_X(x_1, x_2) \, dx_1 \, dx_2
+    \]
+}
+
+\theorem{Proposition}{Variable aléatoire à densité et lois marginales}{false}{
+    Soit $X = (X_1, X_2)$ une v.a. à densité de densité conjointe $f_X$. Alors $X_1$ et $X_2$ sont des v.a. à densité, et leurs densités marginales sont données par :
+    \[
+    f_{X_1}(x_1) = \int_{\mathbb{R}} f_X(x_1, x_2) \, dx_2, \quad f_{X_2}(x_2) = \int_{\mathbb{R}} f_X(x_1, x_2) \, dx_1
+    \]
+}
+\attention{Même si les deux lois marginales sont à densité, la loi conjointe peut ne pas être à densité.}
+\cexample{
+    Soit $X_1 \sim \mathcal{N}(0, 1)$ une v.a.r., et posons $X = (X_1, X_1)$. Les deux lois marginales de $X$ admettent bien une densité par rapport à la mesure de Lebesgue sur $\mathbb{R}$ (celle de $\mathcal{N}(0, 1)$). Pourtant, le couple $X$ n'est pas à densité par rapport à la mesure de Lebesgue sur $\mathbb{R}^2$, car il est concentré sur la droite $\{(x_1, x_2) \in \mathbb{R}^2 \mid x_1 = x_2\}$, qui est de mesure de Lebesgue nulle dans $\mathbb{R}^2$.
+}
+
+\section{Indépendance de deux variables aléatoires}
+\definition{
+    On dit que les v.a.r $X_1$ et $X_2$ sont indépendantes ssi pour tous $B_1 \in \mathcal{B}(\mathbb{R}), B_2 \in \mathcal{B}(\mathbb{R})$
+    \[
+    \mathbb{P}(X_1 \in B_1, X_2 \in B_2) = \mathbb{P}(X_1 \in B_1) \mathbb{P}(X_2 \in B_2)
+    \]
+}
+
+\theorem{Théorème}{Caractérisation de l'indépendance}{true}{
+    Les variables $X_1$ et $X_2$ sont indépendantes ssi pour toutes $\phi_1 : \mathbb{R} \to \mathbb{R}, \phi_2 : \mathbb{R} \to \mathbb{R}$ boréliennes positives
+    \[
+    \mathbb{E}[\phi_1(X_1)\phi_2(X_2)] = \mathbb{E}[\phi_1(X_1)]\mathbb{E}[\phi_2(X_2)].
+    \]
+}
+
+
+
+\newpage
+\tableofcontents
+\section*{Crédits}
+Ce cours est inspiré du cours de l'Université Paris Cité réalisé par Mathieu Merle. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
+Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+\end{document}
