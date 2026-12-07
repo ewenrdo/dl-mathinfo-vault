@@ -427,11 +427,25 @@ On obtient ainsi une caractérisation de la loi de $X$ par ce polynôme.
 
 \subsubsection{Transformée de Laplace}
 
+Il faut une définition plus générale de la fonction génératrice pour les variables aléatoires réelles. On définit ainsi la transformée de Laplace, qui est une généralisation de celle-ci et qui permet de caractériser la loi et de calculer les moments de la variable aléatoire.
+
 \definition{
     Soit $X$ une variable aléatoire réelle. On définit la \textbf{transformée de Laplace} de $X$ (notée $\psi_X$) pour tout $t \in \mathbb{R}$ tel que $\mathbb{E}[e^{-tX}] < \infty$ par :
     $$\psi_X(t) = \mathbb{E}[e^{-tX}]$$
     En particulier, si $X \ge 0$ presque sûrement, $\psi_X(t)$ est toujours bien définie et finie pour tout $t \in \mathbb{R}_+$.
 }
+
+\remark{Pour les variables aléatoires à valeurs dans $\mathbb{N}$, on retrouve la fonction génératrice à partir de la transformée de Laplace et réciproquement.}
+
+\theorem{Proposition}{Lien entre fonction génératrice et transformée de Laplace}{false}{
+    Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}$. Alors pour tout $t \in \mathbb{R}$ tel que $\psi_X(t) < \infty$ :
+    $$\psi_X(t) = G_X(e^{-t})$$
+}
+\noindent{\textbf{Preuve :} Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}$. Alors pour tout $t \in \mathbb{R}$ tel que $\psi_X(t) < \infty$ : 
+$$\psi_X(t) = \mathbb{E}[e^{-tX}] = \sum_{k=0}^{+\infty} e^{-tk} \mathbb{P}(X = k) = G_X(e^{-t})$$
+}
+
+\remark{Enfin, la transformée de Laplace est un outil permettant de caractériser la loi d'une variable aléatoire réelle et de calculer ses moments, et est utile pour le calcul de la loi d'une somme de variables aléatoires indépendantes.}
 
 \theorem{Proposition}{Propriétés de la transformée de Laplace}{false}{
     \begin{enumerate}
@@ -443,13 +457,6 @@ On obtient ainsi une caractérisation de la loi de $X$ par ce polynôme.
         \item \textbf{Somme de variables indépendantes :} Si $X$ et $Y$ sont indépendantes, alors $\psi_{X+Y}(t) = \psi_X(t)\,\psi_Y(t)$ là où les transformées sont finies.
     \end{enumerate}
 }
-
-\theorem{Proposition}{Lien entre fonction génératrice et transformée de Laplace}{false}{
-    Soit $X$ une variable aléatoire à valeurs dans $\mathbb{N}$. Alors pour tout $t \in \mathbb{R}$ tel que $\psi_X(t) < \infty$ :
-    $$\psi_X(t) = G_X(e^{-t})$$
-}
-
-
 
 \subsubsection{Tableau récapitulatif pour les lois usuelles}
 
@@ -480,7 +487,7 @@ $\Gamma(a, \lambda)$ & --- & $\left(\dfrac{\lambda}{\lambda + t}\right)^a \quad 
 \end{tabularx}
 \end{center}
 
-\remark{Poser $s = e^{-t}$ permet de retrouver la fonction génératrice à partir de la transformée de Laplace et réciproquement, pour les lois à valeurs dans $\mathbb{N}$.}
+\reminder{Poser $s = e^{-t}$ permet de retrouver la fonction génératrice à partir de la transformée de Laplace et réciproquement, pour les lois à valeurs dans $\mathbb{N}$.}
 
 \iffalse
 \section{Indépendance de variables aléatoires}
