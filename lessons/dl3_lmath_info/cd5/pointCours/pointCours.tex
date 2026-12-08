@@ -2,8 +2,8 @@
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 
 % Charger le fichier style (choisir entre les deux)
-\usepackage{../../../../components/fichesmaths}
-%\usepackage[sansreponse]{../../../../components/fichesmaths}
+%\usepackage{../../../../components/fichesmaths}
+\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 
@@ -24,8 +24,116 @@
 
 \section{Espace vectoriel normé}
 
+On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
+
 \subsection{Question de cours}
 
+\begin{question}
+    {   Enoncer le théorème de Cauchy Schwarz. }
+    \theorem{Théorème}{Inégalité de Cauchy-Schwarz}{
+        Soit $(E, \langle \cdot, \cdot \rangle)$ un espace préhilbertien. 
+        Alors, pour tout $u, v \in E$, on a 
+        $$|\langle u, v\rangle| \le \|u\| \cdot \|v\|$$
+    }
+    \demo{
+        \begin{itemize}
+        \item Si $\langle u, v\rangle=0$, alors on a $|\langle u, v| \rangle\le \|u\|\cdot\|v\|$ de façon triviale.
+        \item Supposons que $\langle u, v\rangle=0$ et donc en particulier $u$ et $v$ sont non nuls.\\
+        Pour tout $z\in \mathbb{C}$, on a $0\le\|u+zv\|^2=\|u\|^2+2\Re(z\langle u, v\rangle)+|z|^2\|v\|^2$.\\
+        Pour tout $t\in \mathbb{R}$, posons $z_t=t\cdot\frac{|\langle u, v\rangle|}{\langle u, v\rangle}$. Ainsi, on a $0\le \|u+z_tv\|^2\le \|u\|^2+2t|\langle u, v\rangle|+t^2\|v\|^2$.\\
+        Le membre de droite est un tronôme positif en $t$. Comme $\|v\|\ne 0$, alors le discriminant est négatif ou nul, où encore $|\langle u, v\rangle|-\|u\|^2\|v\|^2\le 0$ qui n'est rien d'autre que l'inégalité de Cauchy-Schwarz.
+        \item  De plus, si $|\langle u, v\rangle|^2-\|u\|^2\|v\|^2=0$, alors il existe $z_t$ tel que $u+z_t v=0$. \\
+        Réciproquement, si $u=\lambda v$, alors $|\langle u, v\rangle|=\|u\|\cdot\|v\|$.
+    \end{itemize}
+    }
+\end{question}
+
+\subsection{Petit exercices}
+
+\begin{question}
+    {   Pour $x=(x_1, x_2) \in \mathbb{R}^2$, montrer que ces applications suivantes sont des normes : 
+        \begin{itemize}
+            \item $\|x\|_1 := |x_1|+|x_2|$;
+            \item $\|x\|_2 := \sqrt{x_1^2+x_2^2}$;
+            \item $\|x\|_\infty := \max{|x_1|, |x_2|}$;
+        \end{itemize}
+    }
+    \definition{Norme}{
+        Soit $E$ un $\mathbb{K}$-espace vectoriel. Une norme $N$ sur $E$ est une application $E \to \mathbb{R}_+$ qui vérifie :
+        \begin{enumerate}
+            \item Homogénéité : $\forall u \in E, \forall \lambda \in \mathbb{K}, N(\lambda x) = |\lambda|N(x)$;
+            \item Inégalité triangulaire : $\forall x, y \in E, N(x+y) \le N(x)+N(y)$; 
+            \item Séparation : $\forall x \in E \text{ tel que } N(x)=0 \Rightarrow x=0$.
+        \end{enumerate}
+    }
+    Pour $\|\cdot\|_1$ : 
+    \begin{enumerate}
+        \item Pour tout $\lambda \in \mathbb{R}, x\in \mathbb{R}^2$, on a 
+            \begin{align*}
+                \|\lambda x\|_1 &= \|\lambda(x_1, x_2)\|_1 = \|(\lambda x_1, \lambda x_2)\|_1\\
+                &=|\lambda x_1|+|\lambda x_2|=|\lambda||x_1|+|\lambda||x_2|=|\lambda|(|x_1|+|x_2|)\\
+                &=|\lambda|\|x\|_1
+            \end{align*}
+        \item Pour tout $x, y \in \mathbb{R}^2$ tel que $x=(x_1, x_2), y=(y_1, y_2)$,
+            \begin{align*}
+                \|x+y\|_1&=|x_1+y_1|+|x_2+y_2|\\
+                &\le |x_1|+|y_1|+|x_2|+|y_2| = \|x\|_1+\|y\|_1
+            \end{align*}
+        \item Pour tout $x \in \mathbb{R}^2$ tel que $\|x\|_1=0$.\\
+                On a $\|x\|_1=0 \iff |x_1|+|x_2|=0 \iff |x_1|=|x_2|=0$. Donc $x=0$.
+    \end{enumerate}
+    Pour $\|\cdot\|_2$ : 
+    \begin{enumerate}
+        \item Pour tout $\lambda \in \mathbb{R}, x \in \mathbb{R}^2$, on a 
+            \begin{align*}
+                \|\lambda x\|_2 &= \sqrt{(\lambda x_1)^2+(\lambda x_2)^2}=\sqrt{\lambda^2(x_1^2+x_2^2)}\\
+                &= |\lambda|\sqrt{x_1^2+x_2^2} = |\lambda|\|x\|_2
+            \end{align*}
+        \item Pour tout $x, y \in \mathbb{R}^2$ tel que $x=(x_1, x_2), y=(y_1, y_2)$,
+            \begin{align*}
+                \|x+y\|_2^2=\|x\|_2^2+2\langle x, y\rangle+\|y\|_2^2
+                &\le \|x\|_2^2+2\|x\|_2\|y\|_2+\|y\|_2^2 \text{ Par inégalité de Cauchy-Schwarz}\\
+                &=(\|x\|_2+\|y\|_2)^2
+            \end{align*}
+            D'où $\|x+y\|_2 \le \|x\|_2+\|y\|_2$
+        \item Pour tout $x \in \mathbb{R}^2$ tel que $\|x\|_2=0$.\\
+            On a $\|x\|_2=0 \iff \sqrt{x_1^2+x_2^2}=0 \iff x_1^2+x_2^2=0 \iff x_1=x_2=0$. Donc $x=0$.
+    \end{enumerate}
+    Pour $\|\cdot\|_\infty$ : 
+    \begin{enumerate}
+        \item Pour tout $\lambda \in \mathbb{R}, x \in \mathbb{R}^2$, on a : 
+            $\|\lambda x\|_\infty = \max(|\lambda x_1|, |\lambda x_2|)=|\lambda|\max(|x_1|, |x_2|)=|\lambda|\|x\|_\infty$.
+        \item Pour tout $x, y \in \mathbb{R}^2$ tel que $x=(x_1, x_2), y=(y_1, y_2)$,\\
+            On a $\|x+y\|_\infty = \max(|x_1+y_1|, |x_2+y_2|)$\\
+            Or, $|x_1+y_1| \le |x_1|+|y_1| \le \max(|x_1|, |x_2|) + \max(|y_1|, |y_2|) = \|x\|_\infty + \|y\|_\infty$.\\
+            De même, $|x_2+y_2| \le \|x\|_\infty+\|y\|_\infty$\\
+            Ainsi, $\|x+y\|_\infty \le \|x\|_\infty +\|y\|_\infty$.
+        \item Pour tout $x \in \mathbb{R}^2$ tel que $\|x\|_\infty=0$.\\
+            On a $\|x\|_\infty=0 \iff \max(|x_1|, |x_2|)=0 \iff |x_1|=|x_2|=0$. Donc $x=0$.
+    \end{enumerate}
+\end{question}
+
+\begin{question}
+    {Montrer que , pour tout $x \in \mathbb{R}^2$ les normes $\|\cdot\|_1$, $\|\cdot\|_2$ et $\|\cdot\|_\infty$ sont équivalentes.
+    Et donner un exemple d'égalité.}
+\end{question}
+\idea{Montrer que pour tout $x \in \mathbb{R}^2$
+    \begin{align*}
+        & \|x\|_\infty \le \|x\|_1 \le 2\|x\|_\infty \\
+        & \|x\|_2 \le \|x\|_1 \le \sqrt{2}\|x\|_2 \\
+        & \|x\|_\infty \le \|x\|_2 \le \sqrt{2}\|x\|_\infty \\
+    \end{align*}    
+}
+
+\begin{question}
+    {   Soit $N : \mathbb{R}^2 \to \mathbb{R}$ donnée par $N(x, y)=|2x-y|+|3x+2y|$
+        \begin{enumerate}
+            \item Montrer que $N$ est une norme sur $\mathbb{R}^2$.
+            \item Montrer que les normes $N$ et $\|\cdot\|_1$ sont équivalentes. 
+        \end{enumerate}
+    }
+\end{question}
+\idea{ Montrer qu'on a ces inégalités : $N(u) \le 5\|u\|_1$ \indent $\|u\|_1 \le \frac{5}{7}N(u)$.}
 
 
 \end{document}
