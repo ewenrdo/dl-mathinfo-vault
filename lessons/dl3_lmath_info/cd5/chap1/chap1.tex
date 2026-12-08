@@ -80,7 +80,7 @@ Elles sont bien définies car $f$ est continue \textit{(il faut le dire en exame
 \noindent{\textbf{Preuve :}
     \begin{itemize}
         \item Si $\langle u, v\rangle=0$, alors on a $|\langle u, v| \rangle\le \|u\|\cdot\|v\|$ de façon triviale.
-        \item Supposons que $\langle u, v\rangle=0$ et donc en particulier $u$ et $v$ sont non nuls.\\
+        \item Supposons que $\langle u, v\rangle\neq 0$ et donc en particulier $u$ et $v$ sont non nuls.\\
         Pour tout $z\in \mathbb{C}$, on a $0\le\|u+zv\|^2=\|u\|^2+2\Re(z\langle u, v\rangle)+|z|^2\|v\|^2$.\\
         Pour tout $t\in \mathbb{R}$, posons $z_t=t\cdot\frac{|\langle u, v\rangle|}{\langle u, v\rangle}$. Ainsi, on a $0\le \|u+z_tv\|^2\le \|u\|^2+2t|\langle u, v\rangle|+t^2\|v\|^2$.\\
         Le membre de droite est un tronôme positif en $t$. Comme $\|v\|\ne 0$, alors le discriminant est négatif ou nul, où encore $|\langle u, v\rangle|-\|u\|^2\|v\|^2\le 0$ qui n'est rien d'autre que l'inégalité de Cauchy-Schwarz.
@@ -178,7 +178,7 @@ En prenant la racine carrée, on obtient l'inégalité triangulaire. $\hfill \sq
 \attention{Ce théorème n'est pas vrai en dimension infinie.}
 
 \cexample{
-    Sur $\mathcal{C}([0,1], \mathbb{R})$, les normes $\| \cdot \|_1$, $\| \cdot \|_2$ et $\| \cdot \|_\infty$ sont équivalentes deux-à-deux, mais on a :
+    Sur $\mathcal{C}([0,1], \mathbb{R})$, les normes $\| \cdot \|_1$, $\| \cdot \|_2$ et $\| \cdot \|_\infty$ ne sont pas équivalentes, mais on a :
     \[
         \|f\|_1 \leq \|f\|_2 \leq \|f\|_\infty
     \]
@@ -605,7 +605,7 @@ ce qui implique que $x_{\varphi(k)} \to x$. \hfill $\square$
     $$\exists \varepsilon > 0, B(a,\varepsilon) \subset A.$$
 }
 
-\example{Tout point de $]0,1[$ est un point intérieur à $]0,1[$. Aucun point de $[0,1]$ n'est un point intérieur à $[0,1]$.}
+\example{Tout point de $]0,1[$ est un point intérieur à $]0,1[$. Aucun point de $\{0,1\}$ n'est un point intérieur à $[0,1]$.}
 
 \definition{
     Soit $A \subset E$. On appelle \textbf{intérieur} de $A$ et on note $\overset{\circ}{A}$ l'union de tous les ouverts contenus dans $A$. On a :
@@ -961,6 +961,7 @@ Dans section section, $(E, \|\cdot\|)$ et $(F, \|\cdot\|_F)$ sont deux espaces v
 \tableofcontents
 \section*{Crédits}
 Ce cours provient du polycopié de cours de l'Université Paris Cité réalisé par Alessandro Zilio enrichi et modifié par mes soins à des fins pédagogiques. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Merci à Laurent Cai à son aide dans la rédaction des démonstrations, ainsi qu'à Lorenzo Moscardi pour ses retours sur des erreurs du cours.\\\\
 Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
 Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
 
