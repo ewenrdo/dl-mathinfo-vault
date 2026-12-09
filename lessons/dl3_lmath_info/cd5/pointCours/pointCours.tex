@@ -2,8 +2,8 @@
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 
 % Charger le fichier style (choisir entre les deux)
-\usepackage{../../../../components/fichesmaths}
-%\usepackage[sansreponse]{../../../../components/fichesmaths}
+%\usepackage{../../../../components/fichesmaths}
+\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 
@@ -29,6 +29,54 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 \subsection{Question de cours}
 
 \begin{question}
+    {Rappeler la définition d'une norme.}
+    \definition{Norme}{
+        Soit $E$ un $\mathbb{K}$-espace vectoriel. Une norme $N$ sur $E$ est une application $E \to \mathbb{R}_+$ qui vérifie :
+        \begin{enumerate}
+            \item Homogénéité : $\forall u \in E, \forall \lambda \in \mathbb{K}, N(\lambda x) = |\lambda|N(x)$;
+            \item Inégalité triangulaire : $\forall x, y \in E, N(x+y) \le N(x)+N(y)$; 
+            \item Séparation : $\forall x \in E \text{ tel que } N(x)=0 \Rightarrow x=0$.
+        \end{enumerate}
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition d'une distance.\\ Quelle est la distance associée à une norme.}
+\end{question}
+
+\begin{question}
+    {Donner la définition de l'équivalence d'une norme.}
+    
+\end{question}
+
+\begin{question}
+    {Donner la définition de boule ouverte, boule fermée et sphère.\\ Donner la définition d'un voisinage.}
+    \definition{Boule}{
+        
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition d'une partie bornée.}
+\end{question}
+
+\begin{question}
+    {Donner la définition d'un ouvert, d'un fermé.}
+\end{question}
+
+\begin{question}
+    {Donner la définition de point d'adhérence, de point intérieur.\\
+    En déduire la définition d'adhérence, d'intérieur et de frontière.}
+\end{question}
+
+\begin{question}
+    {Donner la définition de limite d'une fonction.\\
+    Donner la définition de continuité de fonction.}
+\end{question}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{question}
     {   Enoncer le théorème de Cauchy Schwarz. }
     \theorem{Théorème}{Inégalité de Cauchy-Schwarz}{
         Soit $(E, \langle \cdot, \cdot \rangle)$ un espace préhilbertien. 
@@ -48,17 +96,6 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
     }
 \end{question}
 
-\begin{question}
-    {Donner la définition de boule ouverte, boule fermée et sphère.}
-    \definition{Boule}{
-        
-    }
-\end{question}
-
-\begin{question}
-    {Donner la définition d'un voisinage.}
-\end{question}  
-
 \subsection{Petit exercices}
 
 \begin{question}
@@ -68,14 +105,6 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item $\|x\|_2 := \sqrt{x_1^2+x_2^2}$;
             \item $\|x\|_\infty := \max{|x_1|, |x_2|}$;
         \end{itemize}
-    }
-    \definition{Norme}{
-        Soit $E$ un $\mathbb{K}$-espace vectoriel. Une norme $N$ sur $E$ est une application $E \to \mathbb{R}_+$ qui vérifie :
-        \begin{enumerate}
-            \item Homogénéité : $\forall u \in E, \forall \lambda \in \mathbb{K}, N(\lambda x) = |\lambda|N(x)$;
-            \item Inégalité triangulaire : $\forall x, y \in E, N(x+y) \le N(x)+N(y)$; 
-            \item Séparation : $\forall x \in E \text{ tel que } N(x)=0 \Rightarrow x=0$.
-        \end{enumerate}
     }
     Pour $\|\cdot\|_1$ : 
     \begin{enumerate}
@@ -146,19 +175,6 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 \end{question}
 \idea{ Montrer qu'on a ces inégalités : $N(u) \le 5\|u\|_1$ \indent $\|u\|_1 \le \frac{5}{7}N(u)$.}
 
-
-\begin{question}
-    {   Les ensembles suivants sont-ils des ouverts $\mathbb{R}^2$ ? Sont-ils fermés ?
-        \begin{itemize}
-            \item $A=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
-            \item $B=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
-            \item $C=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
-            \item $D=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
-            \item $E=\{(e^t, e^t \cos(e^t)) | t \in \mathbb{R}\}$
-        \end{itemize}
-    }
-\end{question}
-
 \begin{question}
     {   Calculer l'adhérence et l'intérieur et la frontière des ensembles suivants.
         \begin{itemize}
@@ -193,6 +209,45 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
                         0 & \text{sinon}
         \end{cases}$
     }
+\end{question}
+
+\begin{question}
+    {Pour $f : \mathbb{R}^2 \to \mathbb{R}$, trouver les limites en $(0, 0)$, si elles existent, tel que $f(x, y)=\frac{x-y}{(x^2+y^2)^\alpha}$, où $\alpha \in ]0, +\infty[$. Peut-on prolonger cette fonction par continuité ?}
+\end{question}
+
+\begin{question}
+    {   Soient $\alpha \in ]0,1[$ et $f : \mathbb{R}_+ \to \mathbb{R}_+$ donnée par $f(x) = x^\alpha$.
+        \begin{enumerate}
+            \item Montrer que $f$ est uniformément continue sur $[0,+\infty[$ pour $\alpha = 1/2$.
+            \item Montrer que $f$ est lipschitzienne sur $[a,+\infty[$ pour tout $a > 0$ et calculer la constante de Lipschitz.
+            \item Montrer que $f$ n'est pas lipschitzienne sur $[0,+\infty[$, pour tout $a > 0$.
+        \end{enumerate}
+}
+\end{question}
+
+\begin{question}
+    {   Les ensembles suivants sont-ils des ouverts $\mathbb{R}^n$ ? Sont-ils fermés ?
+        \begin{itemize}
+            \item $A =\{(x,y) \in \mathbb{R}^2 : -1 < x < 1,-1 < y < 1\}$
+            \item $B =\{(x,y,z) \in \mathbb{R}^3 | z \ge 1, \ln(z) \le y^2+x^2\}$
+            \item $C =\{(x,y) \in \mathbb{R}^2 : 2 < x^2+y^2 \le 4\}$
+            \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y2-x < 0\}$
+            \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
+            \item $F=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
+            \item $G=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
+            \item $H=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
+        \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {   On munit $\mathbb{R}^n$ de sa topologie usuelle (induite par n'importe quelle norme). Déterminer si les parties suivantes sont compactes :
+    \begin{enumerate}
+        \item $A=[0, 1]\times \{2\}$
+        \item $B=\{(x,y) \in \mathbb{R}^2 | x^2+y^4 \le 3\}$. Existe-t-il une plus grande valeur de $\sin(xy)+e^{x-y}$ sur $B$?
+        \item $C=\{(x,y) \in \mathbb{R}^2 | \max{|x|,|y|} = 2\}$
+    \end{enumerate}     }
+    
 \end{question}
 
 \end{document}
