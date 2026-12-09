@@ -2,8 +2,8 @@
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 
 % Charger le fichier style (choisir entre les deux)
-%\usepackage{../../../../components/fichesmaths}
-\usepackage[sansreponse]{../../../../components/fichesmaths}
+\usepackage{../../../../components/fichesmaths}
+%\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 
@@ -50,7 +50,14 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 
 \begin{question}
     {Donner la définition de boule ouverte, boule fermée et sphère.}
+    \definition{Boule}{
+        
+    }
 \end{question}
+
+\begin{question}
+    {Donner la définition d'un voisinage.}
+\end{question}  
 
 \subsection{Petit exercices}
 
@@ -162,6 +169,29 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item $E=\bigcup_{n \in \mathbb{N}^*}\{1/n\}$
             \item $F=\mathbb{Q}$
         \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {   Montrer que les fonctions suivantes sont continues
+        \begin{enumerate}
+            \item $f : (\mathbb{R}^n, \|\cdot\|_1) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, ..., x_n)=x_i$ pour $i \in \{1, ..., n\}$ fixé.
+            \item $f : (\mathbb{R}^2, \|\cdot\|_infty) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, x_2)=x_1x_2$.
+            \item $f : (\mathbb{R}^n, \|\cdot\|_1) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, ..., x_n)=\sum_{k=1}^n x_k$.
+            \item $f : (\mathbb{R}, |\cdot|) \to (\mathbb{R}^n, \|\cdot\|_1)$ donnée par $f(t)=(t, 0, ..., 0)$.
+            \item $f : (\mathbb{R}^2, \|\cdot\|_2) \to (\mathbb{R}^2, \|\cdot\|_2)$ donnée par $f(x_1, x_2)=(x^2y, \frac{y+x^3}{1+x^2})$
+            \item $f : (\mathbb{R}^2, \|\cdot\|_2) \to (\mathbb{R}^2, \|\cdot\|_2)$ donnée par $f(x)=Ax$ avec $A = 
+            \begin{pmatrix}     2 & 1 \\ 1 & 2
+            \end{pmatrix}$
+        \end{enumerate}
+    }
+\end{question}
+
+\begin{question}
+    {   Montrer que la fonction $f : \mathbb{R}^2 \to \mathbb{R}$ est discontinue en $(0, 0)$ où $f(x, y)=
+        \begin{cases}   \frac{xy}{x^2+y^2} & \text{si } (x, y)\ne (0, 0)\\
+                        0 & \text{sinon}
+        \end{cases}$
     }
 \end{question}
 
