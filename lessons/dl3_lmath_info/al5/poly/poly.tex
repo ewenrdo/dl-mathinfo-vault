@@ -25,9 +25,6 @@
 \fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
 \fancyfoot[R]{\thepage}
 
-% ---------------------------------------------------------------------------
-% Compléments de préambule (algorithmes en français, styles TikZ, preuves)
-% ---------------------------------------------------------------------------
 \floatname{algorithm}{Algorithme}
 \algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
 \algrenewcommand\algorithmicensure{\textbf{Sorties :}}
@@ -1532,83 +1529,6 @@ Une \textbf{implémentation naïve} (à chaque itération, chercher un sommet de
         \item \textbf{Calcul des composantes fortement connexes} d'un graphe orienté : on fait un DFS sur le graphe inverse $G^R$ et on trie les sommets selon l'ordre décroissant de nombre $\mathit{post}$ ; ensuite on fait un DFS sur $G$ en utilisant l'ordre trouvé dans la première étape.
     \end{enumerate}
 }
-
-\section{Plus courts chemins}
-
-\subsection{Chemins pondérés et distance}
-
-\reminder{Soit $G = (V, E)$ un graphe orienté pondéré (avec pondération $\omega$) et $P$ un chemin de $G$. La \textbf{longueur} (ou poids) du chemin $P$ est $\omega(P) = \sum_{e \in E(P)} \omega(e)$, et la \textbf{distance} de $u$ à $v$ est $\operatorname{dist}(u, v) = \min\{\omega(P) : P \text{ est un chemin de } u \text{ à } v\}$.}
-
-\example{Dans le graphe pondéré suivant, $\operatorname{dist}(u, v) = 6$.
-\begin{center}
-\begin{tikzpicture}[scale=1.3]
-    \node[bigv] (u) at (0,0) {$u$};
-    \node[bigv] (a) at (1.6,1) {};
-    \node[bigv] (b) at (1.6,-1) {};
-    \node[bigv] (c) at (3.2,0) {};
-    \node[bigv] (v) at (4.8,0) {$v$};
-    \draw[darc] (u)--node[above left, font=\small] {$4$}(a);
-    \draw[darc] (u)--node[below left, font=\small] {$4$}(b);
-    \draw[darc] (a)--node[above right, font=\small] {$1$}(c);
-    \draw[darc] (b)--node[below right, font=\small] {$3$}(c);
-    \draw[darc] (c)--node[above, font=\small] {$1$}(v);
-\end{tikzpicture}
-\end{center}
-Les deux chemins de $u$ à $v$ ont pour poids $4 + 1 + 1 = 6$ et $4 + 3 + 1 = 8$ ; le plus court est de poids $6$.}
-
-\problem{\textbf{Problème du plus court chemin.} Étant donné un graphe orienté $G = (V, E)$ pondéré (avec pondération $\omega$) et deux sommets $u \neq v$ dans $V$, trouver un plus court chemin (« chaîne orientée ») de $u$ vers $v$.}
-
-\remark{Il peut ne pas exister de plus court chemin de $u$ à $v$ :
-\begin{itemize}
-    \item s'il n'y a aucun chemin de $u$ à $v$ : $\operatorname{dist}(u, v) = +\infty$ ;
-    \item s'il y a un circuit négatif sur le chemin de $u$ à $v$ : $\operatorname{dist}(u, v) = -\infty$.
-\end{itemize}}
-
-\subsection{Poids entiers positifs : peut-on utiliser BFS ?}
-
-\reminder{Dans un graphe non pondéré, un BFS depuis $s$ calcule pour chaque sommet $v$ atteignable la distance $d(s, v)$ : le nombre minimal d'arêtes d'un chemin de $s$ à $v$. Peut-on adapter BFS pour trouver, depuis $s$, des chemins de poids total minimal ?}
-
-Supposons que tous les poids soient des entiers strictement positifs. On remplace chaque arc $e$ de poids $\omega(e)$ par un chemin de $\omega(e)$ arcs (en ajoutant $\omega(e) - 1$ sommets intermédiaires) : un chemin de poids $L$ devient un chemin de $L$ arêtes, et BFS peut donc trouver les plus courts chemins dans le graphe transformé $G^*$. Mais,
-$$|V^*| = n + \sum_{e \in E}(\omega(e) - 1), \qquad |E^*| = \sum_{e \in E}\omega(e),$$
-donc BFS prend un temps $O\bigl(n + \sum_{e \in E} \omega(e)\bigr)$.
-
-\attention{Une seule arête de poids $10^9$ crée $10^9 - 1$ nouveaux sommets : cette méthode n'est pas efficace en général.}
-
-\subsection{Algorithme de Dijkstra}
-
-\problem{\textbf{Poids positifs : pour quel sommet connaît-on la distance ?} Soit $S$ l'ensemble des sommets dont la distance minimale depuis $s$ est désormais connue. Pour choisir le prochain sommet, on doit comparer les coûts complets $D[u] + \omega(u, v)$ pour $u \in S$ et $v \notin S$ (avec $(u,v) \in E$), puis retenir le plus petit.}
-
-\begin{algorithm}[h]
-\caption{Algorithme de Dijkstra}
-\begin{algorithmic}[1]
-\Require graphe orienté $G = (V, E)$ avec pondération $\omega : E \to \mathbb{R}^+$, un sommet $s \in V$
-\Ensure distances de $s$ aux autres sommets
-\State $S \gets \emptyset$ \Comment{les sommets marqués}
-\State $D[s] \gets 0$ \Comment{distances provisoires}
-\ForAll{$u \in V \setminus \{s\}$}
-    \State $D[u] \gets +\infty$
-\EndFor
-\While{$S \neq V$}
-    \State trouver $u \in V \setminus S$ tel que $D[u]$ est minimum
-    \State $S \gets S \cup \{u\}$
-    \ForAll{$v \in V \setminus S$ tels que $(u, v) \in E$}
-        \State $D[v] \gets \min(D[v],\, D[u] + \omega(u, v))$
-    \EndFor
-\EndWhile
-\State \Return $D$
-\end{algorithmic}
-\end{algorithm}
-
-\theorem{Théorème}{Justification de l'algorithme de Dijkstra}{true}{
-    On suppose les poids positifs ou nuls. Alors :
-    \begin{enumerate}
-        \item la mise à jour $D[v] \gets \min(D[v], D[u] + \omega(u, v))$ maintient $D[v]$ comme borne supérieure de la distance réelle ;
-        \item \textbf{Lemme :} le sommet $u \in V \setminus S$ avec $D[u]$ minimum a sa distance finale ;
-        \item pour tout $u \in S$, $D[u]$ est la distance minimale de $s$ à $u$ ;
-        \item quand $S = V$, toutes les distances minimales sont calculées.
-    \end{enumerate}
-}
-\remark{La preuve détaillée de ce théorème est reportée au cours suivant (elle repose sur la positivité des poids : c'est elle qui rend le choix du minimum sûr). À titre indicatif, avec un simple tableau pour $D$ (recherche linéaire du minimum), l'algorithme effectue $n$ recherches de minimum en $O(n)$ et examine chaque arc une fois, soit une complexité $O(n^2 + m) = O(n^2)$.}
 
 \section{Compléments : modélisations et énigmes}
 
