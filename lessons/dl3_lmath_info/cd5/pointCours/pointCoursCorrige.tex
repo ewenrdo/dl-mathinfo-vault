@@ -95,24 +95,99 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 
 \begin{question}
     {Donner la définition d'une partie bornée.}
-    
+    \definition{Partie bornée}{
+        On dit qu'une partie $A$ de $(E, \|\cdot\|)$ est bornée s'il existe $r > 0$ tel que $A \subset B(0, r)$.
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition de point adhérent, de point intérieur.\\
+    En déduire la définition d'adhérence, d'intérieur et de frontière.}
+    \definition{Adhérence}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Soit $A \subset E$.
+        \begin{itemize}
+            \item Soit $a \in A$. On dit que $a$ est un \textbf{point adhérent} à $A$ si on a : $\forall r > 0, A \cap B(a, r) \ne \emptyset$.
+            \item On appelle \textbf{adhérence ou fermeture} de $A$ l'ensemble des points adhérents à $A$. On la note $\overline{A}$.
+        \end{itemize}
+    }
+    \definition{Intérieur}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Soit $A \subset E$.
+        \begin{itemize}
+            \item Soit $a \in A$. On dit que $a$ est un \textbf{point intérieur} de $A$ s'il existe $r > 0$ tel que $B(a, r) \subset A$.
+            \item On appelle \textbf{intérieur} de $A$ l'ensemble des points intérieurs à $A$. On le note $int(A)$ ou $\overset{\circ}{A}$.\\
+            Dit autrement, $x \in \overset{\circ}{A}$ si et seulement si $A$ est un voisinage de $x$.
+        \end{itemize}
+    }
+    \definition{Frontière}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Soit $A \subset E$.\\
+        On appelle le \textbf{bord} ou la \textbf{frontière} de $A$ l'ensemble $\partial A = \overline{A} \setminus \overset{\circ}{A}$.
+    }
+    \proposition{Propriété sur l'intérieur et l'adhérence}{ Soit $A \subset E$ et $a \in E$.
+        \begin{itemize}
+            \item $\overset{\circ}{A} \subset A \subset \overline{A}$.
+            \item Si $A \subset B$, alors $\overline{A} \subset \overline{B}$ 
+                                    et $\overset{\circ}{A} \subset \overset{\circ}{B}$
+            \item $E \setminus \overline{A} = int(E \setminus A)$.\\
+            Autrement dit, $a$ n'est pas un point adhérent de $A$ $\iff$ $a$ est un point intérieur de $E \setminus A$.
+            \item $E \setminus \overset{\circ}{A} = \overline{E \setminus A}$.\\
+            Autrement dit, $a$ n'est pas un point intérieur de $A$ $\iff$ $a$ est un point adhérent de $E \setminus A$.
+        \end{itemize}
+    }
 \end{question}
 
 \begin{question}
     {Donner la définition d'un ouvert, d'un fermé.}
-\end{question}
-
-\begin{question}
-    {Donner la définition de point d'adhérence, de point intérieur.\\
-    En déduire la définition d'adhérence, d'intérieur et de frontière.}
+    \definition{Ouvert}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé.\\
+        On dit qu'une partie $U$ est \textbf{ouverte} si $U=\overset{\circ}{U}$.\\
+        Autrement dit, $U$ est ouvert si $\forall x \in A$, $\exists r > 0$ tel que $B(x, r) \subset A$.
+    }
+    \proposition{Propriétés sur les ouverts}{ Soit $\|\cdot\|$ une norme sur $E$. Soit $A \subset E$. Alors 
+        \begin{itemize}
+            \item Toute boule ouverte est un ouvert de $E$.
+            \item   La réunion d'une famille d'ouverts est un ouvert. \\
+                    L'intersection d'une famille \textbf{finie} d'ouverts est un ouvert.
+            \item $\overset{\circ}{A}$ est le plus grand des ouverts de $E$ contenu dans $A$\\
+            En particulier, $\overset{\circ}{A}$ est la réunion de tous les ouverts de $E$ contenues dans $A$.
+            \item En dimension finie, la notion d'ouvert ne dépend pas du choix de la norme.
+        \end{itemize}
+    }
+    \definition{Fermé}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé.\\
+        On dit qu'une partie $F$ de $E$ est \textbf{fermé} si son complémentaire $U=F^C$ est un ouvert de $E$. 
+    }
+    \proposition{Propriétés sur les fermés}{ Soit $\|\cdot\|$ une norme sur $E$. Soit $A \subset E$. Alors : 
+        \begin{itemize}
+            \item Toute boule fermée est un fermé de $E$.
+            \item Soit $a \in E$. Le singleton $\{a\}$ est un fermé.
+            \item   L'intersection d'une famille de fermé est un fermé.\\
+                    La réunion d'une famille \textbf{finie} de fermé est un fermé.
+            \item $\overline{A}$ est le plus petit fermée de $E$ qui contient $A$.\\
+            En particulier, $\overline{A}$ est l'intersection de tous les fermés de $E$ contenues dans $A$.
+            \item $F$ est fermé si et seulement si on a $F=\overline{F}$.
+        \end{itemize}
+    }
 \end{question}
 
 \begin{question}
     {   Donner la définition de limite d'une fonction.  \\
         Donner la définition de continuité de fonction. }
+    Soit $(E, \|\cdot\|_E)$ et $(F, \|\cdot\|_F)$ deux espaces vectoriels normés.
+    \definition{Limite de fonction}{ 
+        Soit $a$ un point adhérent à une partie non vide $A$ de $E$ et $f : A \to F$ une application\\
+        On dit que \textbf{$f$ tend vers $\ell \in F$} quand $x$ tend vers $a$ si pour tout $(x_n)_{n \ge 1}$ une suite d'éléments de $A$, on a 
+        $$x_n \xrightarrow[n \to +\infty]{\|\cdot\|_E} a \implies f(x_n) \xrightarrow[n \to +\infty]{\|\cdot\|_F} \ell$$
+        Dans ce cas, cet élément $\ell$ est unique, s'appelle la \textbf{limite} de la fonction $f$ quand $x$ tend vers $a$ et on écrit 
+        $$f(x) \xrightarrow[x \to a] \ell \quad \text{ ou } \quad \lim_{x \to a}f(x)=\ell$$
+    }
+    \definition{Continuité de fonction.}{ Soit $A \subset E$ et $f : A \to F$ une application.\\
+        \begin{enumerate}
+            \item Soit $a \in A$. On dit que $f$ est \textbf{continue en $a$} si $\lim_{x \to a} f(x)=f(a)$.
+            \item On dit que $f$ est \textbf{continue sur $A$} si elle est continue en tout point de $A$.
+        \end{enumerate}
+        Plus explicitement, $f$ est continue en $a$ si et seulement si 
+        $$\forall \varepsilon>0, \exists \eta>0 \quad \forall x \in A, \|x-a\|_E \le \eta \implies \|f(x)-f(a)\| \le \varepsilon$$
+        Ceci équivaut, en termes de suites que : pour toute suite $(x_n)_{n \ge 1}$ d'éléments de $A$, on a $$x_n \xrightarrow[n \to +\infty]{\|\cdot\|_E} a \implies f(x_n) \xrightarrow[n \to +\infty]{\|\cdot\|_F} f(a)$$
+    }
 \end{question}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% TO-DO : Ajouter toutes les propriétés importantes sur les fonctions (continuité et limite)
 
 \begin{question}
     {   Enoncer le théorème de Cauchy Schwarz. }
