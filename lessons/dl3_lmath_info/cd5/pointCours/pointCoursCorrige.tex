@@ -2,8 +2,8 @@
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 
 % Charger le fichier style (choisir entre les deux)
-%\usepackage{../../../../components/fichesmaths}
-\usepackage[sansreponse]{../../../../components/fichesmaths}
+\usepackage{../../../../components/fichesmaths}
+%\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 
@@ -30,8 +30,8 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 
 \begin{question}
     {Rappeler la définition d'une norme.}
-    \definition{Norme}{
-        Soit $E$ un $\mathbb{K}$-espace vectoriel. Une norme $N$ sur $E$ est une application $E \to \mathbb{R}_+$ qui vérifie :
+    \definition{Norme}{ Soit $E$ un $\mathbb{K}$-espace vectoriel. \\
+    Une \textbf{norme} $N$ sur $E$ est une application $E \to \mathbb{R}_+$ qui vérifie :
         \begin{enumerate}
             \item Homogénéité : $\forall u \in E, \forall \lambda \in \mathbb{K}, N(\lambda x) = |\lambda|N(x)$;
             \item Inégalité triangulaire : $\forall x, y \in E, N(x+y) \le N(x)+N(y)$; 
@@ -41,23 +41,61 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 \end{question}
 
 \begin{question}
-    {Donner la définition d'une distance.\\ Quelle est la distance associée à une norme.}
+    {   Donner la définition d'une distance.    \\ 
+        Quelle est la distance associée à une norme. }
+    \definition{Distance}{ Soit $E$ un espace vectoriel normé. \\
+        Une \textbf{distance} est une application $d : E \times E \to \mathbb{R}_+$ qui vérifie :
+        \begin{enumerate}
+            \item Symétrie : $\forall (x, y) \in E^2$, $d(x, y) = d(y, x)$.
+            \item Inégalité triangulaire : $\forall (x, y, z) \in E^3$, $d(x, z) \le d(x, y) + d(y, z)$.
+            \item Séparation : $\forall (x, y) \in E^2$, $d(x, y)=0 \Rightarrow x=y$.
+        \end{enumerate}
+    }
+    \proposition{Distance associée à une norme}{ Soit $(E, \|\cdot\|)$ un espace  normé. \\
+        Alors l'application $d : E \times E \to \mathbb{R}_+$ définie par $\forall (x, y) \in E \times E, d(x, y) =\|x-y\|$ est une distance sur $E$, appelée \textbf{distance associée à la norme} $\|\cdot\|$.
+    }
+    La démonstration suit directement des axiomes de la distance et de la norme.
 \end{question}
 
 \begin{question}
     {Donner la définition de l'équivalence d'une norme.}
-    
+    \definition{Normes équivalentes}{ Soit $\|\cdot\|$ et $\|\cdot\|'$ deux normes sur $E$.\\
+        On dit que ces deux normes sont \textbf{équivalentes} s'il existe des constantes $c, C > 0$ telles que : 
+        $$\forall x \in E, \quad c\|x\| \le \|x\|' \le C\|x\|$$ 
+    }
+    \theorem{Théorème}{Equivalence des normes en dimension finie}{
+        Sur un espace vectoriel sur $\mathbb{K}$ en dimension finie, toutes les normes sont équivalentes.
+    }
 \end{question}
 
 \begin{question}
     {Donner la définition de boule ouverte, boule fermée et sphère.\\ Donner la définition d'un voisinage.}
-    \definition{Boule}{
-        
+    \definition{Boule}{ 
+        Soit $(E, \|\cdot\|)$ un espace vectoriel normé et $d$ la distance associée à $\|\cdot\|$. Soit $a \in E$ et $r > 0$.
+        \begin{itemize}
+            \item On appelle \textbf{boule ouverte de centre $x$ et de rayon $r$} la partie de $E$ donnée par $B(x, r) = \{y \in E | \|y-x\| < r\}$.
+            \item On appelle \textbf{boule fermée de centre $x$ et de rayon $r$} la partie de $E$ donnée par $D(x, r) = \{y \in E | \|y-x\| \le r\}$.
+            \item On appelle \textbf{sphère de centre $x$ et de rayon $r$} la partie de $E$ donnée par $B(x, r) = \{y \in E | \|y-x\| = r\}$.
+        \end{itemize}
+        On remarque que $B(a, r) \subset D(a, r)$ et $S(a, r) = D(a, r) \setminus B(a, r)$.
+    }
+    \definition{Voisinage}{
+        On dit qu'une partie $V$ est un \textbf{voisinage de $a \in E$} s'il existe un réel $r > 0$ tel que la boule ouverte de centre $a$ et de rayon $r$ soit contenue dans $V$. 
+    }
+    \proposition{Propriété sur les voisinages}{
+        \begin{itemize}
+            \item Toute boule ouverte est voisinage de son origine.
+            \item Une sphère ne peut être le voisinage d'aucun point de $E$.
+            \item Toute partie contenant un voisinage de $a$ est elle-même voisinage de $a$.
+            \item L'intersection de deux voisinages de $a$ est un voisinage de $a$.
+            \item Tout voisinage de $a$ contient $a$. L'intersection de tous les voisinages de $a$ se réduit à $\{a\}$.
+        \end{itemize}
     }
 \end{question}
 
 \begin{question}
     {Donner la définition d'une partie bornée.}
+    
 \end{question}
 
 \begin{question}
@@ -70,8 +108,8 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 \end{question}
 
 \begin{question}
-    {Donner la définition de limite d'une fonction.\\
-    Donner la définition de continuité de fonction.}
+    {   Donner la définition de limite d'une fonction.  \\
+        Donner la définition de continuité de fonction. }
 \end{question}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
