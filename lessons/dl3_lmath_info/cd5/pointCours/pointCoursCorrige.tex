@@ -6,6 +6,7 @@
 %\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
+\usepackage{href-ul}
 
 % Configuration des en-têtes et pieds de page
 \pagestyle{fancy}
@@ -54,7 +55,6 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
     \proposition{Distance associée à une norme}{ Soit $(E, \|\cdot\|)$ un espace  normé. \\
         Alors l'application $d : E \times E \to \mathbb{R}_+$ définie par $\forall (x, y) \in E \times E, d(x, y) =\|x-y\|$ est une distance sur $E$, appelée \textbf{distance associée à la norme} $\|\cdot\|$.
     }
-    La démonstration suit directement des axiomes de la distance et de la norme.
 \end{question}
 
 \begin{question}
@@ -173,7 +173,25 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
         On dit que \textbf{$f$ tend vers $\ell \in F$} quand $x$ tend vers $a$ si pour tout $(x_n)_{n \ge 1}$ une suite d'éléments de $A$, on a 
         $$x_n \xrightarrow[n \to +\infty]{\|\cdot\|_E} a \implies f(x_n) \xrightarrow[n \to +\infty]{\|\cdot\|_F} \ell$$
         Dans ce cas, cet élément $\ell$ est unique, s'appelle la \textbf{limite} de la fonction $f$ quand $x$ tend vers $a$ et on écrit 
-        $$f(x) \xrightarrow[x \to a] \ell \quad \text{ ou } \quad \lim_{x \to a}f(x)=\ell$$
+        $$f(x) \xrightarrow[x \to a]{} \ell \quad \text{ ou } \quad \lim_{x \to a}f(x)=\ell$$\\
+        Autrement dit, $\forall \varepsilon > 0, \exists \eta > 0 \quad \|x-a\|_E \le \eta \implies \|f(x)-\ell\|_F \le \varepsilon$.
+    }
+    Supposons que $E$ et $F$ est de dimension finie. La notion de limite ne dépendra donc pas de la norme choisie.
+    \proposition{Propriété sur les limites}{ 
+        \begin{itemize}
+            \item \underline{Linéarité} : Soit $A \subset E$ non vide et $a \in \overline{A}$. Soit $f, g : A \to F$  deux applications. \\
+            Supposons que $f(x) \xrightarrow[x \to a]{} \ell$ et $g(x) \xrightarrow[x \to a]{} \ell'$. \\
+            On a, $\forall \alpha, \beta \in \mathbb{R}, \quad \alpha f(x) + \beta g(x) \xrightarrow[x \to a]{} \alpha \ell +\beta \ell'$.
+            \item \underline{Produit} : Supposons que $F = \mathbb{K}$. Soit $A \subset E$ non vide et $a \in \overline{A}$. Soit $f, g : A \to F$  deux applications. \\
+            Supposons que $f(x) \xrightarrow[x \to a]{} \ell$ et $g(x) \xrightarrow[x \to a]{} \ell'$. \\
+            On a, $f(x)g(x) \xrightarrow[x \to a]{} \ell\ell'$.
+            \item \underline{Composition} : Soit $G$ un espace vectoriel normé.
+                    Soit $A \subset E$, $B \subset F$ et $a \in \overline{A}$, $b \in \overline{B}$. \\
+                    Supposons que l'on a $\begin{cases}
+                        f : A \to F \text{ telle que } f(A) \subset B \text{ et } f(x) \xrightarrow[x \to a]{} b\\
+                        g : B \to G \text{ telle que } f(A) \subset B \text{ et } g(y) \xrightarrow[y \to b] \ell \in G\\ \end{cases}$.\\
+                    Alors $g(f(x)) \xrightarrow[x \to a]{} \ell$.
+        \end{itemize}
     }
     \definition{Continuité de fonction.}{ Soit $A \subset E$ et $f : A \to F$ une application.\\
         \begin{enumerate}
@@ -183,6 +201,14 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
         Plus explicitement, $f$ est continue en $a$ si et seulement si 
         $$\forall \varepsilon>0, \exists \eta>0 \quad \forall x \in A, \|x-a\|_E \le \eta \implies \|f(x)-f(a)\| \le \varepsilon$$
         Ceci équivaut, en termes de suites que : pour toute suite $(x_n)_{n \ge 1}$ d'éléments de $A$, on a $$x_n \xrightarrow[n \to +\infty]{\|\cdot\|_E} a \implies f(x_n) \xrightarrow[n \to +\infty]{\|\cdot\|_F} f(a)$$
+    }
+    \proposition{Propriété sur la continuité}{ Soit $E, F, G$ des espaces vectoriels normés et $A \subset E$, $B \subset F$.
+        \begin{itemize}
+            \item \underline{Linéarité} : Soit $f, g : A \to F$ deux applications et $\lambda \in \mathbb{K}$. On a $f, g$ continue $\implies \lambda f+g$ continue.
+            \item \underline{Produit} : Soit $f : A \to \mathbb{K}$ et $g : A \to F$ deux applications. On a $fg$ est continue.
+            \item \underline{Inverse} : Soit $f : A \to \mathbb{K}$ une applications ne s'annulant en aucun point de $A$. Alors $1/f$ est continue.
+            \item \underline{Composition} : Soit $f : A \to F$ et $g : B \to G$ telle que $f(A) \subset B$. Alors $g \circ f$ est continue. 
+        \end{itemize}
     }
 \end{question}
 
@@ -209,6 +235,9 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
     }
 \end{question}
 
+\remark{
+    Pour les démonstration de ces propriétés, elles sont rédigées dans ce document \href{https://www.ewenrdo.fr/ressources?slug=calcul-differentiel-5-chapitre-1-topologie-des-espaces-vectoriels-normes}{Chapitre 1 -- Topologie} ou \href{https://www.ewenrdo.fr/ressources?slug=calcul-differentiel-5-chapitre-2-continuite}{Chapitre 2 -- Continuité}
+}
 \subsection{Petit exercices}
 
 \begin{question}
