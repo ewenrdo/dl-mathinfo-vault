@@ -85,7 +85,8 @@ est continue en $a$. On appelle $\tilde{f}$ le prolongement par continuité de $
 }
 
 \method{Étudier la continuité en $(0,0)$}{
-    Pour étudier la limite en $(0,0)$ d'une fonction $f(x,y)$, on exprime $f(r\cos(\theta), r\sin(\theta))$. Si l'expression tend vers une constante indépendante de $\theta$ lorsque $r \to 0^+$, la fonction est continue.
+    Pour étudier la continuité en $(0,0)$ d'une fonction $f(x,y)$ définie en $(0,0)$, on exprime $|f(r\cos(\theta), r\sin(\theta)) - f(0,0)|$. Si l'on parvient à majorer cette quantité par une expression $\varphi(r)$ indépendante de $\theta$ qui tend vers $0$ lorsque $r \to 0^+$, alors $f$ est continue en $(0,0)$.\\\\
+    La majoration doit être indépendante de $\theta$ car la continuité doit être vérifiée pour tout $\theta \in [0, 2\pi]$.
 }
 
 \example{
@@ -104,6 +105,14 @@ est continue en $a$. On appelle $\tilde{f}$ le prolongement par continuité de $
         \item $\iff$ pour tout ouverte $\mathcal{O}$ de $\mathbb{R}^p$, l'image réciproque $f^{-1}(\mathcal{O})$ est un ouvert de $\mathcal{U}$.
         \item $\iff$ pour tout fermé $\mathcal{F}$ de $\mathbb{R}^p$, l'image réciproque $f^{-1}(\mathcal{F})$ est un fermé de $\mathcal{U}$.
     \end{itemize}
+}
+\remark{
+    Dans l'énoncé ci-dessus, les notions d'ouvert et de fermé de $\mathcal{U}$ s'entendent au sens de la \textbf{topologie induite} sur $\mathcal{U} \subset \mathbb{R}^n$ :
+    \begin{itemize}
+        \item $A \subset \mathcal{U}$ est un \textbf{ouvert de $\mathcal{U}$} s'il existe un ouvert $\Omega$ de $\mathbb{R}^n$ tel que $A = \mathcal{U} \cap \Omega$.
+        \item $B \subset \mathcal{U}$ est un \textbf{fermé de $\mathcal{U}$} s'il existe un fermé $F$ de $\mathbb{R}^n$ tel que $B = \mathcal{U} \cap F$.
+    \end{itemize}
+    En particulier, si $\mathcal{U}$ est lui-même un ouvert (resp. un fermé) de $\mathbb{R}^n$, les ouverts (resp. fermés) de $\mathcal{U}$ coïncident directement avec ceux de $\mathbb{R}^n$.
 }
 
 \training{Pour chacun des ensembles suivants, déterminer s'il est ouvert, fermé, ouvert-fermé ou ni l'un, ni l'autre.
@@ -510,6 +519,7 @@ Soit $(E, \|\cdot\|)$ un espace vectoriel normé complet et $(u_n)_{n \in \mathb
 \tableofcontents
 \section*{Crédits}
 Ce cours provient du polycopié de cours de l'Université Paris Cité réalisé par Alessandro Zilio enrichi et modifié par mes soins à des fins pédagogiques. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Merci à Laurent Cai à son aide dans la rédaction des démonstrations, ainsi qu'à Lorenzo Moscardi pour ses retours sur des erreurs du cours.\\\\
 Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
 Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
 

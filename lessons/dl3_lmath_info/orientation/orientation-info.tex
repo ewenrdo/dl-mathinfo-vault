@@ -1,0 +1,404 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{ccicons}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tabto}
+
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{UFR Informatique}
+\fancyhead[C]{Réunion Info S6}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{CAI Laurent}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\begin{center}
+    \vspace{2em}
+    {\huge\textbf{Réunion pour les options du S6 en info}}
+    \vspace{1em}
+\end{center}
+
+\section{Introduction}
+
+\subsection{Calendrier pédagogiques du S6}
+
+\begin{itemize}
+    \item Début des CM (et certaines options) : Semaine du 18 janvier.
+    \item Début des TD/TP et (la plupart des) options : Semaine du 25 janvier.
+    \item Semaine de pause : 15 au 19 février.
+    \item Vacances de printemps : du 3 au 18 avril.
+    \item 1re session d'examens : 10 au 28 mai.
+    \item Jurys : semaine du 7 au 11 juin.
+    \item 2e session d'examens : du 14 au 30 juin .
+\end{itemize}
+
+\subsection{Liste des options du S6}
+
+\noindent Option à 3 ECTS
+\begin{itemize}
+    \item Initiation au langage GO (GO6).
+    \item Initiation au langage Rust (RU6).
+    \item Programmation Python avancée (PY6).
+    \item Programmation efficace (PE6).
+    \item Introduction au génie logiciel (IGL6)
+    \item Machines virtuelles (MV6).
+    \item Cryptographie (CR6).
+    \item Sécurité informatique (SI6).
+    \item Introduction à la calculabilité et à la complexité (ICC6).
+    \item Linguistique (LI6).
+    \item Initiation à la médiation scientifique (IMS6).
+    \item Initiation à la recherche (IR6).
+\end{itemize}
+\noindent Option à 6 ECTS
+\begin{itemize}
+    \item Probabilités.
+    \item Stage long.
+\end{itemize}
+
+\section{Enseignement du S6}
+\subsection{Info simple}
+\noindent
+\begin{tabular}{@{} p{9.5cm} r @{}}
+    Bloc fondamental : & 18 ECTS \\
+    \quad \textbullet\ Base de données (BD6) & 6 ECTS \\
+    \quad \textbullet\ Grammaire et Analyse Syntaxique (GAS6) & 6 ECTS \\
+    \quad \textbullet\ Programmation Réseaux (PR6) & 6 ECTS \\
+    Bloc Complémentaire (Options avec 3+3+3 ou 3+6) & 9 ECTS \\
+    Bloc transverse : Anglais & 3 ECTS
+\end{tabular}
+
+\subsection{Bio-info}
+
+\noindent
+\begin{tabular}{@{} p{9.5cm} r @{}}
+    Bloc fondamental informatique : & 18 ECTS \\
+    \quad \textbullet\ Base de données (BD6) & 6 ECTS \\
+    \quad \textbullet\ Programmation Réseaux (PR6) & 6 ECTS \\
+    \quad \textbullet\ GAS6 ou 2 options à 3 ECTS & 6 ECTS \\
+    Bloc fondammental biologie & 9 ECTS \\
+    \quad \textbullet\ UE de biologie & (18 ECTS réels)\\
+    Bloc transverse : Stage en laboratoire & 3 ECTS
+\end{tabular}
+
+\subsection{Maths-info}
+\noindent Trois parcours : Cryptographie / Données / Libre\\
+
+\noindent \textbf{Itinéraire Cryptographie} :\\
+\hspace*{0.8cm}
+\begin{tabular}{@{} p{9.5cm} r @{}}
+    Bloc fondamental informatique : & 18 ECTS \\
+    \quad \textbullet\ Programmation Réseaux (PR6) & 6 ECTS \\
+    \quad \textbullet\ Cryptographie (CR6) & 3 ECTS \\
+    \quad \textbullet\ Sécurité informatique (SI6) & 3 ECTS \\
+    \quad \textbullet\ BD6 ou GAS6 ou options à 3 ECTS & 6 ECTS \\
+    Bloc fondammental mathématique & 12 ECTS \\
+    \quad \textbullet\ Logique & (6 ECTS réels) \\
+    \quad \textbullet\ Anneaux et corps & (6 ECTS réels) \\
+    \quad \textbullet\ Option & (6 ECTS réels)
+\end{tabular}\\
+
+\noindent \textbf{Itinéraire Données} :\\
+\hspace*{0.8cm}
+\begin{tabular}{@{} p{9.5cm} r @{}}
+    Bloc fondamental informatique : & 18 ECTS \\
+    \quad \textbullet\ Base de données (BD6) & 6 ECTS \\
+    \quad \textbullet\ PR6 et/ou GAS6 et/ou options à 3 ECTS & 6 à 12 ECTS \\
+    Bloc fondammental mathématique & 12 ECTS \\
+    \quad \textbullet\ Logique & (6 ECTS réels) \\
+    \quad \textbullet\ Optimisation & (6 ECTS réels) \\
+    \quad \textbullet\ Statistiques et simulation probabilistes & (6 ECTS réels) \\
+    \quad \textbullet\ Option & (6 ECTS réels)
+\end{tabular}\\
+
+\noindent \textbf{Itinéraire Libre} :\\
+\hspace*{0.8cm}
+\begin{tabular}{@{} p{9.5cm} r @{}}
+    Bloc fondamental informatique : & 12 à 18 ECTS \\
+    \quad \textbullet\ Grammaire et Analyse Syntaxique (GAS6) & 6 ECTS \\
+    \quad \textbullet\ PR6 et/ou BD6 et/ou options à 3 ECTS & 6 à 12 ECTS \\
+    Bloc fondammental mathématique & 12 ECTS \\
+    \quad \textbullet\ Logique & (6 ECTS réels) \\
+    \quad \textbullet\ Anneaux et corps & (6 ECTS réels) \\
+    \quad \textbullet\ Option & (6 ECTS réels)
+\end{tabular}\\
+Pour des master monodisciplinaire, ou "recherche" pour viser un master type MPRI, ou LMFI.
+
+\subsection{Procédure de choix}
+Contraites : 
+\begin{itemize}
+    \item Capcité des options : Sondage pour redimensionner;
+    \item Compatilibité horaire
+\end{itemize}
+Emploi du temps en cours de finalisation
+
+\subsection{Inscriptions pédagogiques}
+
+Les DL avant puis les L3 info (pour que tout rentre avec les edt chargés des DL)
+
+\newpage
+\section{Options}
+
+\subsection{Stage long}
+
+Pendant 2 mois, hors période d'enseignements. Donc commence vers fin mai/début juin. \\
+Moralité : Pas la soutenance avant le jury et licence obtenue en septembre. Et déconseillé pour ceux qui veulent faire un master.
+
+\noindent NB : Possibité de faire un stage hors cursus (donc aucun ECTS).
+
+\subsection{Cryptographie}
+\noindent Responsable : Cristina Boura (christina.boura@irif.fr)\\
+
+\noindent Contenu : 
+\begin{itemize}
+    \item Crypto historique;
+    \item Confidentialité parfaite, one time pad et ses limites;
+    \item Cryptographie symétrique, notamment des chiffrements par blocs (e.g. AES)
+    \item Cryptographie à clé publique : chiffrement RSA, protocole d'échange de clé Diffie-Hellman
+    \item Signatures et certificats numériques
+\end{itemize}
+
+\subsection{Machines virtuelles}
+\noindent Responsable : Peter Habermehl \\
+
+\noindent Introduction : 
+\begin{itemize}
+    \item Ce n'est pas un cours de machines virtuelles systèmes (OS/SY5)
+    \item On parlera de machines virtuelles pour les programmes
+    \item La MV éxécute du code octet: instructions simples (mais encore compréhensibles)
+    \item Comment fonctionne une telle machine ?
+    \item Comment produire du code octet (Compilation) ?
+\end{itemize}
+\noindent Déroulé :
+\begin{itemize}
+    \item Cours/TP,
+    \item Prérequis : OCaml et Java
+    \item Deux contrôles sur machine et un examen sur papier;
+    \item Utile pour le master LP
+\end{itemize}
+
+\newpage
+\subsection{Python avancé}
+\noindent Responsable : Enrica DUCHI et Arturo DE FAVERI\\
+
+\noindent Introduction de Python :
+\begin{itemize}
+    \item Avantages : 
+        \begin{itemize}
+            \item Simplicité et lisibilité
+            \item Typage dynamique et flexibilité
+            \item Facilité d'utilisation
+        \end{itemize}
+    \item Inconvénients : 
+        \begin{itemize}
+            \item Performances plus faibles
+            \item Risque d'erreurs à l'exécution
+            \item Moins de contrôle sur les ressources
+        \end{itemize}
+\end{itemize}
+\noindent Programme :
+\begin{itemize}
+    \item Structure de base du langage
+    \item Classe
+    \item Expressions régulière
+    \item Gestion des exceptions
+    \item Modules systèmes et Pathlib
+    \item Bibliothèques spécialisées
+\end{itemize}
+\noindent MCC : 
+\begin{itemize}
+    \item Session 1 = 0.6*Exam+0.4*CC et Session2 = Exam2
+    \item Session 2 = Exam2
+\end{itemize}
+
+\subsection{Sécurité informatique}
+\noindent Responsable : Guillaume Geoffroy \\
+
+\noindent Apprentissage théorique : 
+\begin{itemize}
+    \item Notion de propriété de sécurité;
+    \item Représentation machine des programmes;
+    \item Pile d'appel et flot de controle;
+    \item Attaques sur le Web
+\end{itemize}
+\noindent Apprentissage pratique :
+\begin{enumerate}
+    \item Analyse de protocoles;
+    \item Analyse de programmes compilés;
+    \item Exploitation de dépassements de tampon;
+    \item Exploitation de vulnérabilités réseau et web.
+\end{enumerate}
+
+\newpage
+\noindent Prérequis : 
+\begin{itemize}
+    \item Cours de Langage C (LC4)
+        \begin{itemize}
+            \item Utilisation du compilateur C
+            \item Modèle mémoire C (pointeurs)
+            \item Convention d'appel de fonctions
+        \end{itemize}
+    \item Cours de SY5
+        \begin{itemize}
+            \item Rôle du système d'exploitation
+            \item Maîtrise du shell et terminal Linux
+            \item Notion de processus
+            \item Notion d'appel système
+        \end{itemize}
+\end{itemize}
+
+\subsection{Linguistique}
+\noindent Responsable : Damien Nouvel\\
+Equivalent : Introduction au TAL\\
+
+\noindent Contenu du cours :
+\begin{enumerate}
+    \item Introduction
+    \item Reconnaissance de l'écriture et de la parole
+    \item Extraction d'information et indexation de documents 
+    \item Analyse et représentation de la langue;
+    \item Traduction automatique et assistée
+    \item Agent dialogiques
+\end{enumerate}
+
+\noindent Prérequis : 
+\begin{itemize}
+    \item Intérêt pour les langues;
+    \item Traitements orientée données
+    \item Niveau minimal en programmation
+\end{itemize}
+\noindent Quelques perspectives : 
+\begin{itemize}
+    \item Fondements des logiciels de TAL (NLP)
+    \item Mécanismes d'apprentissage automatique
+    \item Analyse et compréhension de la langue naturelle
+    \item Sciences des données
+    \item Multilinguisme et langues peu dotées
+    \item Poursuite en master TAL (Paris-Cité LI, Inalco PluriTAL, etc.)
+\end{itemize}
+
+\subsection{Introduction au génie logiciel}
+\noindent Responsable : Lucie Guillou\\
+
+\noindent Objectifs de ce cours : 
+\begin{itemize}
+    \item Formaliser les grandes phases du dévelopement logiciel
+    \item Etre initié à l'écriture de tests unitaires et d'intégration
+\end{itemize}
+\noindent Contenu : Modélisation UML, Qualité logiciel, Test, Gestion de projet.\\
+\noindent Prérequis : Java, Dévelopement logiciel.\\
+
+\noindent Evaluation : 2 TP noté avec (60\%) et Contrôle final avec (40\%)
+
+\subsection{Programmation efficace}
+\noindent Responsable : June Roupin \\
+
+\noindent Objectif : Coder rapidement des programmes efficaces en groupes.\\
+\noindent Axes :
+\begin{itemize}
+    \item Algorithmique : comprendre et décomposer les problème, faire le lien avec des algo vues en cours, évaluer la complexité. \\
+    Faire des algorithmes efficaces.
+    \item Programmation : Tester son code, déboguer, écrire du code lisible, manipuler les entrées/sorties, dans un langage au choix. \\
+    Coder rapidement, car en temps limité.
+    \item En équipe : Discuter des problèmes, des algos, se répartir le code, tester les idées, déboguer le code des autres membres de l'équipe, travailler sur git.\\
+    Apprendre à travailler en groupe.
+\end{itemize}
+\noindent Format : 
+\begin{itemize}
+    \item Equipe fixes de 4-5 étudiants;
+    \item Un Cours-TP par semaine de 2h
+\end{itemize}
+
+\noindent Evaluation = 50\%*CC+50\%*Examen\\
+CC : participation aux séances et qualités du rendu\\
+Exam : Problème à résoudre en demi-groupe (2-3 personne) en temps limité\\
+Session2 = 50\%*CC+50\% Exam rattrapage.
+
+\subsection{Introduction à la calculabilité et à la complexité}
+\noindent Responsable : François Laroussinie\\
+
+\noindent Programme : 
+\begin{itemize}
+    \item Calculabilité :
+    \begin{itemize}
+        \item Que peut-on calculer ?
+        \item Les problèmes sans solution algorithmique : les problèmes indécidable
+    \end{itemize}
+    Machine de Turing.
+    \item Complexité :  \\
+    Au lieu de comparer l'efficacité des algorithmes, on va comparer des problèmes : Que signifie que le problème A est plus difficile que le problème B ? \\
+    Des problèmes: de graphes, de logique, de jeux, d'automates...\\
+    Les problèmes NP-complets… et au delà !
+\end{itemize}
+Organisation : Travail de groupes
+
+\subsection{Introduction à la médiation scientifique}
+\noindent Responsable : David Saulpic\\
+
+\noindent Modalité de contrôle : Projet sur un thème (donné) scientifique\\
+Exemple de projet effectué : Expérience en ligne, Conception d'un jeu, Intervention auprès d'une classe.
+
+
+\subsection{Initiation à RUST}
+\noindent Responable : Aldric Degorre (adegorre@irif.fr)
+
+\noindent Introduction de RUST : 
+\begin{itemize}
+    \item Langage de programmation système aux performances comparables au C.
+    \item Sûreté de la mémoire sans ramasse-miettes.
+    \item Écosystème moderne et interopérable
+    \item Elimination d'érreurs courantes :
+        \begin{itemize}
+            \item Les déréférencements de pointeurs nuls;
+            \item Les fuites mémoire;
+            \item Les accès concurrentiels non sécurisés.
+        \end{itemize} 
+        ... et ce à la compilation, sans besoin d'un garbage collector.
+\end{itemize}
+\noindent Utilisation de RUST : Mozilla, Facebook/Meta, Amazon Web Service, Discord, Microsoft, Linux, Android, Bevy, ...
+\noindent Programme : 
+\begin{itemize}
+    \item L'écosystème Rust 
+    \item La syntaxe de base, les contrôles de flux, les types primitifs et les fonctions
+    \item La possession, les emprunts, les durées de vie
+    \item Les types de données complexes : slices, structs et enums, collections
+    \item La gestion des erreurs
+    \item Le polymorphisme (traits) et la généricité
+    \item Comment tester et documenter son code
+    \item Un peu de concurrence
+\end{itemize}
+\noindent Déroulé du cours : Classe inversée, donc que en TP et le cours envoyé avant\\
+MCC = 30\%*TP noté + 30\%*Projet+40\%*Examen écrit. Projet en binôme (surement)
+
+\subsection{Initiation à Go}
+\noindent Responsable : Juliusz\\
+
+\noindent Introduction :
+\begin{itemize}
+    \item La partie raisonnable du C;
+    \item garbage collector (pas de free!);
+    \item tableaux bien faits, dictionnaires, etc.;
+    \item concurrence dans le langage (modèle CSP).
+\end{itemize}
+Peut être un projet
+
+\subsection{Initiation à la recherche}
+Responsable : Picantin\\
+Particulier car pas d'exam (CC, Exam etc)\\
+UE d'encadrement (proche du domaine), collaboratif (en binome, avec les stagiaires de l'IRIF, etc...) et régulier (période de mi-janvier à mi-mars)
+Modalité : Rapport en mi-mai et soutenance en fin mai
+
+
+\end{document}
