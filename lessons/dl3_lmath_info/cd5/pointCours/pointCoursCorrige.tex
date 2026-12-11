@@ -298,7 +298,47 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 
 \begin{question}
     {Montrer que , pour tout $x \in \mathbb{R}^2$ les normes $\|\cdot\|_1$, $\|\cdot\|_2$ et $\|\cdot\|_\infty$ sont équivalentes.
-    Et donner un exemple d'égalité.}
+    Et un cas d'égalité ou 2 normes sont égaux.}
+    Soit $x \in \mathbb{R}^2$ tel que $x=(x_1, x_2)$.\\
+    Pour $\|\cdot\|_1$ et $\|\cdot\|_\infty$ : 
+    \begin{itemize}
+        \item On a $\|x\|_\infty=\max(|x_1|, |x_2|) = 
+                \begin{cases}   |x_1| \text{ si } x_1 \ge x_2 \\
+                                |x_2| \text{ sinon} \end{cases}$.
+            Or, $\begin{matrix}  |x_1| \le |x_1|+|x_2|\\
+                                |x_2| \le |x_1|+|x_2| \end{matrix}$. \\
+            Donc $\max(|x_1|, |x_2|) \le |x_1|+|x_2|$, c'est-à-dire $\|x\|_\infty \le \|x\|_1$. \\
+        \underline{Cas d'égalité} : Si $x=(1, 0)$
+        \item On a $\|x\|_1 = |x_1|+|x_2| \le \max(|x_1|, |x_2|) + \max(|x_1|, |x_2|) = 2\max(|x_1|, |x_2|)=2\|x\|_\infty$.\\
+            Donc on a $\|x\|_1 \le 2\|x\|_\infty$.\\
+        \underline{Cas d'égalité} : Si $x=(1, 1)$.
+    \end{itemize}
+    On a donc $\|x\|_\infty \le \|x\|_1 \le 2\|x\|_\infty$.\\
+    Pour $\|x\|_1$ et $\|x\|_2$ : 
+    \begin{itemize}
+        \item On a $\|x\|_2^2 = x_1^2+x_2^2 \le x_1^2+x_2^2+2|x_1||x_2| = (|x_1|+|x_2|)^2=\|x\|_1^2$. \\
+            Donc $\|x\|_2 \le \|x\|_1$. \\
+        \underline{Cas d'égalité} : Si $x=(1, 0)$.
+        \item On a $\|x\|_1^2 = (|x_1|+|x_2|)^2 = x_1^2 + x_2^2 + 2|x_1||x_2| = 2(x_1^2 + x_2^2)-(|x_1|-|x_2|)^2 \le 2(x_1^2 + x_2^2) = 2\|x\|_2^2$.\\
+            Donc $\|x\|_1^2 \le 2 \|x\|_2^2$. Ainsi, $\|x\|_1 \le \sqrt{2}\|x\|_2$.\\
+        \underline{Cas d'égalité} : Si $x=(1, 1)$.
+    \end{itemize}
+    On a donc $\|x\|_2 \le \|x\|_1 \le \sqrt{2}\|x\|_2$. \\
+    Pour $\|x\|_2$ et $\|x\|_\infty$ :
+    \begin{itemize}
+        \item On a $\|x\|_\infty^2=\max(x_1^2, x_2^2)= 
+                \begin{cases}   x_1^2 \text{ si } x_1^2 \ge x_2^2   \\
+                                x_2^2 \text{ sinon}                 \end{cases}$.
+                Or on a, $\begin{cases} x_1^2 \le x_1^2 + x_2^2 \\
+                                        x_2^2 \le x_1^2 + x_2^2 \end{cases}$.\\
+                Donc on a $\max(x_1^2, x_2^2) \le x_1^2 + x_2^2$, c'est-à-dire $\|x\|_\infty^2 \le \|x\|_2^2$. \\
+                Ainsi $\|x\|_\infty \le \|x\|_2$. \\
+            \underline{Cas d'égalité} : Si $x=(1, 0)$.
+        \item On a $\|x\|_2^2 = x_1^2 + x_2^2 \le \max(x_1^2, x_2^2) + \max(x_1^2, x_2^2) = 2 \max(x_1^2, x_2^2) = 2\|x\|_\infty$.  \\
+                Donc $\|x\|_2^2 \le 2\|x\|_\infty^2$. Ainsi $\|x\|_2 \le \sqrt{2}\|x\|_\infty$.\\
+            \underline{Cas d'égalité} : Si $x=(1, 1)$.
+    \end{itemize}
+    On a donc, $\|x\|_\infty \le \|x\|_2 \le \sqrt{2}\|x\|_\infty$.
 \end{question}
 \idea{Montrer que pour tout $x \in \mathbb{R}^2$
     \begin{align*}
@@ -315,6 +355,42 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item Montrer que les normes $N$ et $\|\cdot\|_1$ sont équivalentes. 
         \end{enumerate}
     }
+    \method{Montrer qu'une application est une norme}{
+        Pour qu'une application soit une norme, il faut qu'elle soit composée de deux applications dont une qui doit être une norme usuelle.\\
+        Posons par exemple : $N = \|x\|_1 \circ f$. Pour que $N$ soit une norme, il faut que $f$ soit injectif.
+    }
+    \begin{enumerate}
+        \item  Posons $N = \|x\|_1 \circ \theta$ avec $\theta : 
+                \begin{pmatrix} x \\ y \end{pmatrix} \mapsto 
+                \begin{pmatrix} 2x-y \\ 3x+2y \end{pmatrix}$.\\
+                On a donc la matrice $\theta = M \times \begin{pmatrix} x \\ y \end{pmatrix}$ avec $M=\begin{pmatrix} 2 & -1 \\ 3 & 2 \end{pmatrix}$
+                On a $\det(M)=\begin{vmatrix} 2 & -1 \\ 3 & 2\end{vmatrix}=7 \ne 0$. \\
+                Donc $M$ est bijective, donc $\theta$ est bijective. \\
+                Ainsi, $N$ est une norme.
+        \item Pour $u=(x, y) \in \mathbb{R}^2$, on a : 
+            \begin{itemize}
+                \item On a 
+                    \begin{align*}
+                        N(u)    & = |2x-y|+|3x+2y| \\
+                                & \le 2|x|+|y|+3|x|+2|y| = 5|x|+3|y|\\
+                                & \le 5|x|+5|y| = 5(|x|+|y|) = 5\|u\|_1
+                    \end{align*}
+                    Donc $N(u) \le 5\|u\|_1$.
+                \item On a $N=\|\cdot\| \circ \theta$, donc on a $\|\cdot\| = N \circ \theta^{-1}$ tel que 
+                    $\theta = \begin{pmatrix} 2 & -1 \\ 3 & 2 \end{pmatrix} \times \begin{pmatrix} x \\ y \end{pmatrix}$. \\
+                    On a donc $M^{-1} = \frac{1}{7}\begin{pmatrix} 2 & 1 \\ -3 & 2 \end{pmatrix}$. Si on pose 
+                    $\begin{cases}  x' = 2x - y    \\
+                                    y' = 3x + 2y   \end{cases}$. On a donc 
+                    $\begin{cases}  x =  \frac{2}{7}x' + \frac{1}{7}y'  \\
+                                    y = -\frac{3}{7}x' + \frac{2}{7}y'  \end{cases}$.\\
+                    Ainsi, \begin{align*}
+                        \|u\|_1 & = |x|+|y| = |\frac{2}{7}x'+\frac{1}{7}y'|+|-\frac{-3}{7}x'+\frac{2}{7}y'| \\
+                                & \le \frac{1}{7}(2|x'|+|y'|+3|x'|+2|y'|) = \frac{1}{7}(5|x'|+4|y'|)\\
+                                & \le \frac{5}{7}(|x'|+|y'|) = \frac{5}{7}N(u)
+                    \end{align*}
+                    Donc $\|u\|_1 \le \frac{5}{7}N(u)$.
+            \end{itemize} 
+    \end{enumerate}
 \end{question}
 \idea{ Montrer qu'on a ces inégalités : $N(u) \le 5\|u\|_1$ \indent $\|u\|_1 \le \frac{5}{7}N(u)$.}
 
@@ -329,6 +405,31 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item $F=\mathbb{Q}$
         \end{itemize}
     }
+\end{question}
+
+\begin{question}
+    {   Les ensembles suivants sont-ils des ouverts $\mathbb{R}^n$ ? Sont-ils fermés ?
+        \begin{itemize}
+            \item $A =\{(x,y) \in \mathbb{R}^2 : -1 < x < 1,-1 < y < 1\}$
+            \item $B =\{(x,y,z) \in \mathbb{R}^3 | z \ge 1, \ln(z) \le y^2+x^2\}$
+            \item $C =\{(x,y) \in \mathbb{R}^2 : 2 < x^2+y^2 \le 4\}$
+            \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y2-x < 0\}$
+            \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
+            \item $F=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
+            \item $G=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
+            \item $H=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
+        \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {   On munit $\mathbb{R}^n$ de sa topologie usuelle (induite par n'importe quelle norme). Déterminer si les parties suivantes sont compactes :
+    \begin{enumerate}
+        \item $A=[0, 1]\times \{2\}$
+        \item $B=\{(x,y) \in \mathbb{R}^2 | x^2+y^4 \le 3\}$. Existe-t-il une plus grande valeur de $\sin(xy)+e^{x-y}$ sur $B$?
+        \item $C=\{(x,y) \in \mathbb{R}^2 | \max{|x|,|y|} = 2\}$
+    \end{enumerate}     }
+    
 \end{question}
 
 \begin{question}
@@ -366,31 +467,6 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item Montrer que $f$ n'est pas lipschitzienne sur $[0,+\infty[$, pour tout $a > 0$.
         \end{enumerate}
 }
-\end{question}
-
-\begin{question}
-    {   Les ensembles suivants sont-ils des ouverts $\mathbb{R}^n$ ? Sont-ils fermés ?
-        \begin{itemize}
-            \item $A =\{(x,y) \in \mathbb{R}^2 : -1 < x < 1,-1 < y < 1\}$
-            \item $B =\{(x,y,z) \in \mathbb{R}^3 | z \ge 1, \ln(z) \le y^2+x^2\}$
-            \item $C =\{(x,y) \in \mathbb{R}^2 : 2 < x^2+y^2 \le 4\}$
-            \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y2-x < 0\}$
-            \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
-            \item $F=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
-            \item $G=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
-            \item $H=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
-        \end{itemize}
-    }
-\end{question}
-
-\begin{question}
-    {   On munit $\mathbb{R}^n$ de sa topologie usuelle (induite par n'importe quelle norme). Déterminer si les parties suivantes sont compactes :
-    \begin{enumerate}
-        \item $A=[0, 1]\times \{2\}$
-        \item $B=\{(x,y) \in \mathbb{R}^2 | x^2+y^4 \le 3\}$. Existe-t-il une plus grande valeur de $\sin(xy)+e^{x-y}$ sur $B$?
-        \item $C=\{(x,y) \in \mathbb{R}^2 | \max{|x|,|y|} = 2\}$
-    \end{enumerate}     }
-    
 \end{question}
 
 \end{document}
