@@ -1,9 +1,8 @@
 \documentclass{article}
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
-%TO-DO : Remettre le style en place
 % Charger le fichier style (choisir entre les deux)
-\usepackage{../../../../components/fichesmaths}
-%\usepackage[sansreponse]{../../../../components/fichesmaths}
+%\usepackage{../../../../components/fichesmaths}
+\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 \usepackage{href-ul}
@@ -568,7 +567,7 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item $A =\{(x,y) \in \mathbb{R}^2 : -1 < x < 1,-1 < y < 1\}$
             \item $B =\{(x,y,z) \in \mathbb{R}^3 | z \ge 1, \ln(z) \le y^2+x^2\}$
             \item $C =\{(x,y) \in \mathbb{R}^2 : 2 < x^2+y^2 \le 4\}$
-            \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y2-x < 0\}$
+            \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y^2-x < 0\}$
             \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
             \item $F=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
             \item $G=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
@@ -592,18 +591,25 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
         \item $A = ]-1, 1[^2$ qui est ouvert. Donc $A$ n'est pas fermé.
         \item On a $B=f^{-1}(\mathbb{R}^2_+)$ avec $f(x, y, z) = (z-1, \exp(x^2+y^2)-z)$. \\
         Or, $\mathbb{R}^2_+$ est un fermé de $\mathbb{R}^2$ et $f$ est continue par somme, produit et composition de fonction continue.
-        \item 
+        \item Pour $C$ : 
+            \begin{itemize}
+                \item Montrons que $C$ n'est pas ouvert : \quad 
+                    Soit $(x_0 ,y_0)=(2,0)$. Soit $\varepsilon > 0$. \\
+                    Le point $(2 + \varepsilon/2,0)$ est dans $B((x_0,y_0),\varepsilon)$ mais n'est pas dans $C$ car $(2 + \varepsilon/2)^2+0^2>4$.\\
+                    Donc, $(2,0)$ appartient à $C$ mais n’est pas dans $\overset{\circ}{C}$.
+                \item Montrons que $C$ n'est pas fermé : \quad 
+                    Posons $u_n=(x_n,y_n)=(1 + 1/n,1 + 1/n)$. \\
+                    On a bien $x_n^2 + y_n^2 > 1^2 + 1^2 = 2$. De plus, $x_n^2 + y_n^2 = 2+4/n+2/n^2 \xrightarrow[n \to +\infty]{} 2$, donc est $\le 4$ \\ 
+                    pour $n$ assez grand, disons $n \ge n_0$ pour un certain $n_0$ (on peut prendre $n_0=3$).\\
+                    Pour $n \ge n_0$, on a $u_n \in C$. La suite $u_n=(1 + 1/n,1 + 1/n)$ tend vers $u_\infty=(1,1) \notin C$. Donc $C$ n'est pas fermé.
+                \item Autre preuve que $C$ n'est pas un ouvert : Montrer que $\mathbb{R}^2 \setminus C$ n'est pas un fermé car \\
+                $(2 + 1/n, 0) \xrightarrow[n \to +\infty]{} (2, 0)$.
+            \end{itemize}
+        \item $D=\{(x,y) \in \mathbb{R}^2 | y^2-x < 0\}$ car $y^2<x \implies x \ge y^2 \ge 0$. \\
+            $D = f^{-1}(\mathbb{R}_{< 0})$ où $f : (x,y) \mapsto y^2-x$ qui est continue car polynomiale. On a $\mathbb{R}_{< 0}$ qui est un ouvert.\\
+            Ainsi $D$ est un ouvert.\\
+            Mais $D$ n'est pas un fermé : on prend $u_n = (1/n, 0) \in D$ et $u_\infty = (0, 0) \notin D$.
     \end{itemize}
-\end{question}
-
-\begin{question}
-    {   On munit $\mathbb{R}^n$ de sa topologie usuelle (induite par n'importe quelle norme). Déterminer si les parties suivantes sont compactes :
-    \begin{enumerate}
-        \item $A=[0, 1]\times \{2\}$
-        \item $B=\{(x,y) \in \mathbb{R}^2 | x^2+y^4 \le 3\}$. Existe-t-il une plus grande valeur de $\sin(xy)+e^{x-y}$ sur $B$?
-        \item $C=\{(x,y) \in \mathbb{R}^2 | \max{|x|,|y|} = 2\}$
-    \end{enumerate}     }
-    
 \end{question}
 
 \end{document}
