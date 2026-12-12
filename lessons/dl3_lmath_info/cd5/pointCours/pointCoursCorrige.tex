@@ -1,8 +1,8 @@
 \documentclass{article}
 \usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
 % Charger le fichier style (choisir entre les deux)
-%\usepackage{../../../../components/fichesmaths}
-\usepackage[sansreponse]{../../../../components/fichesmaths}
+\usepackage{../../../../components/fichesmaths}
+%\usepackage[sansreponse]{../../../../components/fichesmaths}
 
 \usepackage{fancyhdr}
 \usepackage{href-ul}
@@ -568,7 +568,7 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item $B =\{(x,y,z) \in \mathbb{R}^3 | z \ge 1, \ln(z) \le y^2+x^2\}$
             \item $C =\{(x,y) \in \mathbb{R}^2 : 2 < x^2+y^2 \le 4\}$
             \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y^2-x < 0\}$
-            \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
+            \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x > y\}$
             \item $F=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
             \item $G=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
             \item $H=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
@@ -584,9 +584,10 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item L'image réciproque de tout fermé de $F$ est un fermé de $E$. 
         \end{itemize}
     }
-    \method{Comment montrer qu'un ensemble n'est pas ouvert/fermé}{
-        On prend une suite qui est dans l'ensemble mais sa limite ne converge pas dans l'ensemble.
+    \theorem{Théorème}{Caractérisation séquentielle d'un fermé}{
+        Un ensemble $A$ est fermé si et seulement si pour toute suite $(u_n)$ d'élément de $A$, $u_n \to \ell \implies \ell \in A$.
     }
+
     \begin{itemize}
         \item $A = ]-1, 1[^2$ qui est ouvert. Donc $A$ n'est pas fermé.
         \item On a $B=f^{-1}(\mathbb{R}^2_+)$ avec $f(x, y, z) = (z-1, \exp(x^2+y^2)-z)$. \\
@@ -609,6 +610,55 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             $D = f^{-1}(\mathbb{R}_{< 0})$ où $f : (x,y) \mapsto y^2-x$ qui est continue car polynomiale. On a $\mathbb{R}_{< 0}$ qui est un ouvert.\\
             Ainsi $D$ est un ouvert.\\
             Mais $D$ n'est pas un fermé : on prend $u_n = (1/n, 0) \in D$ et $u_\infty = (0, 0) \notin D$.
+        \item Pour $E$ : 
+            \begin{itemize}
+                \item Montrons que $E$ n'est pas fermé : \\
+                    Posons $u_n:=(1/n,0)$. Pour $n \ge 1$, $(1/n)^2 + 0^2 \le 1^2 + 0^2 = 1$, donc $u_n \in E$, avec $1/n > 0$.\\
+                    Or $0 \to 0$ et $1/n \xrightarrow[n \to +\infty]{} 0$. Donc $u_n \xrightarrow[n \to +\infty]{} (0, 0)$. Or, $(0,0) \notin E$ car $0>0$ absurde.\\
+                    Donc par la caractérisation séquentielle d'un fermé, $E$ n'est pas un fermé. 
+                \item Montrons que $E$ n'est pas fermé, c'est-à-dire que $E^C$ n'est pas fermé : \\
+                    Posons $v_n:=(1+1/n,0)$. Pour $n \ge 1$, $(1+1/n)^2 + 0^2 \ge 1^2 + 0^2 = 1$, donc $v_n \in E^C$.\\
+                    Or $0 \to 0$ et $1+1/n \xrightarrow[n \to +\infty]{} 1$. Donc $v_n \xrightarrow[n \to +\infty]{} (1, 0)$. Mais $(1,0) \in E$ car $1^2+0^2=1$ et $1 > 0$. \\
+                    Donc, $(1,0) \in E^C$. Donc $A^C$ n'est pas fermé, autrement dit $E$ n'est pas ouvert.
+            \end{itemize}
+        \item Pour $F$ : 
+            \begin{itemize}
+                \item Montrons que $F$ est ouvert, c'est-à-dire que $F^C=\{(x,y)\in \mathbb{R}^2|xy \le 1\}$ est fermé. \\
+                    Soient $(u_n)=(x_n,y_n)$ des éléments de F, on suppose que $u_n \to u_\infty=(x_\infty,y_\infty)$ avec $x_n \to x_\infty$ et $y_n \to y_\infty$. Il faut montrer que $u_\infty \in F^C$. \\
+                    On sait que $\forall n, x_n y_n \le 1$ et $x_n y_n \to x_\infty y_\infty$. A la limite, on obtient $x_\infty y_\infty \in 1$, i.e. $u_\infty \in F^C$. \\
+                    Donc $F^C$ est fermé et $F$ est ouvert.
+                \item Montrons que $F$ n'est pas fermé. \\
+                    Posons $u_n=(1+1/n,1)$. On a $(1+1/n) \cdot 1 = 1 + 1/n > 1 \quad \forall n$, donc $u_n \in F$. \\
+                    Or, $1 \to 1$ et $1+1/n\xrightarrow[n \to +\infty]{} 1$, donc $u_n \to (1,1)$. Mais $(1,1) \notin B$ puisque $1\cdot1>1$ absurde, donc $F$ n'est pas fermé.
+                \item Contre-exemple = Essayons de montrer que B est fermé : \\
+                    Posons $F \ni u_n=(x_n,y_n)→u_\infty=(x_\infty,y_\infty)$. \\
+                    On peut avoir $x_n y_n>1$ mais on ne peut pas déduire que $x_\infty y_\infty>1$, seulement $x_\infty y_\infty \ge 1$ fonctionne par passage à la limite. Comme $1+1/n>1$ mais on a pas $1+0>1$ avec $1/n \to 0$. 
+            \end{itemize}
+        \item Pour G : 
+            \begin{itemize}
+                \item Montrons que $G$ est fermé : \\
+                    Soit $u_n=(x_n,y_n)$ des éléments de $G$ (donc $y_n=\sin(x_n)$) et supposons que $u_n \to u_\infty=(x_\infty,y_\infty) \iff \begin{cases}
+                        x_n \to x_\infty \\ y_n \to y_\infty
+                    \end{cases}$. Il faut montrer que $u_\infty \in G \iff y_\infty=\sin(x_\infty)$.	\\
+                    Or, $y_n \to y_\infty$ et $y_n=\sin(x_n) \to \sin(x_\infty)$, donc à la limite, $\sin(x_\infty)=y_\infty$ et $u_\infty \in G$.\\
+                    Donc, $G$ est fermé.
+                \item Montrons que $G$ n'est pas ouvert, c'est-à-dire que $G^C$ n'est pas fermé : \\
+                    On pose $u_n=(0,1/n)$. On a $u_n \in G^C$ car $1/n \ne 0=\sin(0)$. \\
+                    Or, $0 \to 0$ et $1/n\xrightarrow[n \to +\infty]{}0$, donc $u_\infty \xrightarrow[n \to +\infty]{} (0,0)$ et $(0,0) \in G$ car $0=\sin(0)$. \\
+                    Donc, $G^C$ n'est pas fermé. Donc $G$ n'est pas ouvert.
+                \item Autre méthode : $G \ne \mathbb{R}$ et $G \ne \emptyset$, donc il ne peut pas être à la fois ouvert et fermé.			Comme il est fermé, il n'est pas ouvert.
+            \end{itemize}
+        \item Pour H : 
+            \begin{itemize}
+                \item Montrons que $H$ n'est pas fermé : \\
+                    On pose $u_n=(1/n,\sin(1/n))$. On a bien $u_n \in H$ car $\sin(1/n)=\sin(1/n)$ et $1/n>0$. \\
+                    Or, $1/n \to 0$ et $\sin(1/n) \to \sin(0)=0$, donc $u_n \to (0,0)$. Mais $(0,0) \notin D$ car $0>0$ absurde.\\
+                    Donc $H$ n'est pas fermé.
+                \item 	Montrons que $D$ n'est pas ouvert, c'est-à-dire que $H^C$ n'est pas fermé : \\ 
+                    On pose $u_n=(\pi/2,1-1/n)$. On a $u_n \in H^C$ car $\sin(\pi/2) = 1 \ne 1-1/n \forall n$. \\
+                    Mais $\pi/2 \to \pi/2$ et $1-1/n\xrightarrow[n \to +\infty]{}1$, donc $u_n \to (\pi/2,1)$ et $(\pi/2,1) \in H$ car $\pi/2>0$ et $\sin(\pi/2)=1$.\\
+                    Donc $H^C$ n'est pas fermé, donc $H$ n'est pas ouvert.
+            \end{itemize}
     \end{itemize}
 \end{question}
 
