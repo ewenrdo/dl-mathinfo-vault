@@ -234,6 +234,18 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
     }
 \end{question}
 
+\begin{question}
+    {Donner la définition d'une fonction lipschitzienne.}
+    \definition{Fonction lipschitzienne}{ Soit $E$ et $F$ deux espaces vectoriels normés, $A \subset E$ et $f : A \to F$ une application \\
+        On dit que $f$ est une \textbf{fonction lipschitzienne} si il existe $K > 0$ tel que $$\forall x, y \in A, \quad \|f(x)-f(y)\|_F \le K \|x-y\|_E$$
+        On appelle $K$ la \textbf{constante de lipschitz}.
+    }
+    \proposition{Lien avec la continuité}{
+        Si $f$ est lipschitzienne sur $A$, alors $f$ est continue sur $A$.\\
+        Si de plus $f$ est linéaire, alors l'implication devient une équivalence.
+    }
+\end{question}
+
 \remark{
     Pour les démonstration de ces propriétés, elles sont rédigées dans ce document \href{https://www.ewenrdo.fr/ressources?slug=calcul-differentiel-5-chapitre-1-topologie-des-espaces-vectoriels-normes}{Chapitre 1 -- Topologie} ou \href{https://www.ewenrdo.fr/ressources?slug=calcul-differentiel-5-chapitre-2-continuite}{Chapitre 2 -- Continuité}
 }
@@ -452,7 +464,7 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
     {   Montrer que les fonctions suivantes sont continues
         \begin{enumerate}
             \item $f : (\mathbb{R}^n, \|\cdot\|_1) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, ..., x_n)=x_i$ pour $i \in \{1, ..., n\}$ fixé.
-            \item $f : (\mathbb{R}^2, \|\cdot\|_infty) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, x_2)=x_1x_2$.
+            \item $f : (\mathbb{R}^2, \|\cdot\|_\infty) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, x_2)=x_1x_2$.
             \item $f : (\mathbb{R}^n, \|\cdot\|_1) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, ..., x_n)=\sum_{k=1}^n x_k$.
             \item $f : (\mathbb{R}, |\cdot|) \to (\mathbb{R}^n, \|\cdot\|_1)$ donnée par $f(t)=(t, 0, ..., 0)$.
             \item $f : (\mathbb{R}^2, \|\cdot\|_2) \to (\mathbb{R}^2, \|\cdot\|_2)$ donnée par $f(x_1, x_2)=(x^2y, \frac{y+x^3}{1+x^2})$
@@ -462,6 +474,30 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
         \end{enumerate}
     }
     \begin{enumerate}
+        \item Pour $x=(x_1, ..., x_n)$ et $y=(y_1, ..., y_n)$, on a \\
+            $$|f(x)-f(y)| = |x_i-y_i| \le \sum_{k=1}^n |x_k-y_k| = \|x-y\|_1$$
+            Donc on a $\forall x \in \mathbb{R}^n, \forall \varepsilon > 0, \forall y \in \mathbb{R}^n, \quad \|x-y\|_1 \le \varepsilon \implies |f(x)-f(y)| \le \varepsilon$.
+        \item Soit $x=(x_1, x_2) \in \mathbb{R}^2$, et soit $\varepsilon > 0$. Soit $\delta >0 $ et $y=(y_1, y_2) \in \mathbb{R}^2$ tel que $\|x-y\|_\infty \le \delta$. On a,
+            \begin{align*}
+                |f(x)-f(y)| &= |x_1x_2-y_1y_2| = |x_1(x_2-y_2)+y_2(x_1-y_1)| \\
+                        & \le |x_1||x_2-y_2| + |y_2||x_1-y_1| \\
+                        & \le |x_1|\|x-y\|_\infty + |y_2|\|x-y\|_\infty = (|x_1|+|y_2|)\|x-y\|_\infty \\
+                        & \le (|x_1|+|x_2|+\delta)\|x-y\|_\infty \quad \text{car } |y_2| = |y_2-x_2+x_2| \le |x_2| +|y_2-x_2| \le |x_2|+ \delta \\
+                        & \le (|x_1|+|x_2|+\delta)\delta \\
+                        & \le \varepsilon \text{ si } \delta > 0 \text{ assez petit car } \lim_{\delta \to 0} (|x_1|+|x_2|+\delta)\delta = 0
+            \end{align*}
+        \item Si on pose $f_i$ comme les fonctions de la question 1, alors  $f=\sum_{i=1}^n f_i$ est linéaire continue comme somme (finie) de fonctions linéaire continue. On a : 
+            $$|f(x)-f(y)| = |\sum_i x_i - \sum_i y_i| = \sum_i |x_i-y_i| \le \sum_i |x_i-y_i| = \|x-y\|_1$$
+            $f$ est donc lipschitzienne. Ainsi, $f$ est continue.
+        \item $f$ est linéaire donc continue.
+        \item Décomposons $f=(f_1, f_2)$ avec $f_2 = g/h$.
+            \begin{itemize}
+                \item La fonction $f_1 : (x, y) \mapsto x^2y$ est polynomiale donc continue.
+                \item La fonction $g : (x, y) \mapsto y+x^3$ est polynomiale donc continue.
+                \item La fonction $h : (x, y) \mapsto 1+x^2$ est polynomiale donc continue et ne s'annule en aucun point de $\mathbb{R}^2$. Donc son inverse $1/h$ est continue également. \\
+                Ainsi $f_2 = g/h$ est continue.
+            \end{itemize}
+            Puisque $f_1$ et $f_2$ sont continue, $f=(f_1, f_2)$ est donc continue.
         \item 
     \end{enumerate}
 \end{question}
