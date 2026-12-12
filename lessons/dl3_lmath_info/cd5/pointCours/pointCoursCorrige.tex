@@ -235,6 +235,14 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
 \end{question}
 
 \begin{question}
+    {Donner la définition d'une fonction uniformément continue}
+    \definition{Fonction uniformément continue}{ Soit $E$ et $F$ deux espaces vectoriel normé, $A \subset E$ et $f : A \to F$ une application continue.\\
+        On dit que $f$ est \textbf{uniformément continue} si 
+        $$ \forall \varepsilon > 0, \exists \eta > 0, \quad \forall x, y \in A, \quad \|x-y\|_E \le \eta \implies \|f(x)-f(y)\|_F \le \varepsilon$$
+    }
+\end{question}
+
+\begin{question}
     {Donner la définition d'une fonction lipschitzienne.}
     \definition{Fonction lipschitzienne}{ Soit $E$ et $F$ deux espaces vectoriels normés, $A \subset E$ et $f : A \to F$ une application \\
         On dit que $f$ est une \textbf{fonction lipschitzienne} si il existe $K > 0$ tel que $$\forall x, y \in A, \quad \|f(x)-f(y)\|_F \le K \|x-y\|_E$$
@@ -498,19 +506,36 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
                 Ainsi $f_2 = g/h$ est continue.
             \end{itemize}
             Puisque $f_1$ et $f_2$ sont continue, $f=(f_1, f_2)$ est donc continue.
-        \item 
+        \item Pour $u=(x, y) \in \mathbb{R}^2$, on a $f(u) = Au = (2x+y, x+2y)$ qui est linéaire donc continue.
     \end{enumerate}
 \end{question}
 
 \begin{question}
     {   Montrer que la fonction $f : \mathbb{R}^2 \to \mathbb{R}$ est discontinue en $(0, 0)$ où $f(x, y)=
-        \begin{cases}   \frac{xy}{x^2+y^2} & \text{si } (x, y)\ne (0, 0)\\
-                        0 & \text{sinon}    \end{cases}$
+        \begin{cases}   \frac{xy}{x^2+y^2} & \text{si } (x, y)\ne (0, 0)    \\
+                        0 & \text{sinon}    \end{cases}$                    }
+    \method{Montrer qu'une application n'est pas continue à un point}{
+        Pour montrer que $f$ n'est pas continue en un point, il faut trouver une suite $u_n$ qui converge vers ce point mais que sont image $f(u_n)$ ne converge pas vers ce point. 
     }
+    Considérons $u_n = (x_n, y_n) = (1/n , 1/n)$. On a bien $1/n \xrightarrow[n \to +\infty]{} 0$. Donc $u_n \xrightarrow[n \to +\infty]{} 0$. \\
+    On a $f(u_n)=f(1/n, 1/n) = \frac{(1/n)(1/n)}{(1/n)^2+(1/n)^2} = \frac{1/n^2}{2/n^2} = 1/2 \xrightarrow[n \to +\infty]{} 1/2 \ne 0$.
 \end{question}
 
 \begin{question}
     {Pour $f : \mathbb{R}^2 \to \mathbb{R}$, trouver les limites en $(0, 0)$, si elles existent, tel que $f(x, y)=\frac{x-y}{(x^2+y^2)^\alpha}$, où $\alpha \in ]0, +\infty[$. Peut-on prolonger cette fonction par continuité ?}
+    Prenons la valeur absolue et la norme 2. On a, 
+    \begin{align*}
+        |x-y|  \le |x|+|y| &\le \sqrt{2}\sqrt{x^2 + y^2} \le \sqrt{2} \|(x, y)\|_2 \\
+        & \text{car } (|x|+|y|)^2 =x^2 + y^2 + 2|x||y| = 2(x^2 + y^2)-(|x|-|y|)^2 \le 2(x^2 + y^2)
+    \end{align*}
+    Donc on a $0 \le f(x, y)=\frac{x-y}{(x^2+y^2)^\alpha} \le \sqrt{2}\frac{\|(x, y)\|_2}{\|(x, y)\|_2^{2\alpha}}=\sqrt{2}\|(x, y)\|_2^{1-2\alpha}$. On a ainsi différent cas de $\alpha $.
+    \begin{itemize}
+        \item Si $\alpha<1/2$ : Alors $1-2\alpha > 0$, donc $\|(x, y)\|_2^{1-2\alpha} \xrightarrow[(x, y) \to (0, 0)]{} 0$. Donc $f$ est prolongeable par continuité.
+        \item Si $\alpha>1/2$ : Alors $1-2\alpha < 0$. En posant $u_n = (1/n, 0)$, on a $f(u_n)=\frac{1/n}{1/n^{2\alpha}} = n^{2\alpha-1} \xrightarrow[n \to +\infty]{} +\infty$.\\
+            Donc $f$ n'est pas prolongeable par continuité.
+        \item Si $\alpha = 1/2$ : On a $1-2\alpha =0$. On a $f(1/n, 0)=1$ et $f(0, 1/n)=-1$. Donc $f$ n'admet pas de prolongement par continuité.
+    \end{itemize}
+    Conclusion : $f$ est prolongeable par continuité si et seulement si $\alpha > 1/2$.
 \end{question}
 
 \begin{question}
@@ -519,8 +544,22 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item Montrer que $f$ est uniformément continue sur $[0,+\infty[$ pour $\alpha = 1/2$.
             \item Montrer que $f$ est lipschitzienne sur $[a,+\infty[$ pour tout $a > 0$ et calculer la constante de Lipschitz.
             \item Montrer que $f$ n'est pas lipschitzienne sur $[0,+\infty[$, pour tout $a > 0$.
-        \end{enumerate}
-}
+        \end{enumerate}     }
+    \begin{enumerate}
+        \item On a $f(y)-f(x) = \sqrt{y} - \sqrt{x}$. Soit $\varepsilon > 0$. Posons $\delta > 0$ tels que $|y-x| \le \delta$.
+            \begin{itemize}
+                \item Si $x, y \le \varepsilon^2/4$, on a $|f(y)-f(x)| = |\sqrt{y}-\sqrt{x}| \le \sqrt{y} + \sqrt{x} \le \varepsilon/2 + \varepsilon/2 = \varepsilon$.
+                \item Si $x$ ou $y > \varepsilon^2/4$, on a $|f(y)-f(x)| = \frac{|y-x|}{\sqrt{y}+\sqrt{x}} \le \frac{2}{\varepsilon}|y-x|$ (par quantité conjuguée).
+            \end{itemize}
+            Dans tous les cas, on a $|f(y)-f(x)| \le \varepsilon$. \\
+            Donc $f$ est uniformément continue, avec un module de continuité $\delta(\varepsilon) \le \varepsilon^2/4$.
+        \item La fonction $f$ est continue sur $[a, +\infty[$, on a $|f'(x)| = |\alpha x^{\alpha-1}| \le \alpha a^{\alpha-1}$ car $0 \le \alpha \le 1$. \\
+            $$\forall x, y \in [a, +\infty[, |f(y)-f(x)| \le C|y-x| \quad \text{avec } C=\alpha a^{\alpha-1}$$
+            Cette constante est optimale : pour $x=a$ et $y=a + \varepsilon$, on a $C \ge |\frac{f(y)-f(x)}{y-x}|=\frac{f(a+\varepsilon)-f(a)}{\varepsilon} \xrightarrow[\varepsilon \to 0]{} f'(a)$.
+        \item On cherche des suites $x_n \ne y_n$ à valeurs dans $\mathbb{R}_+$ telles que $|\frac{f(y_n)-f(x_n)}{y_n-x_n}| \xrightarrow[n \to +\infty]{} +\infty$. ?\\
+            Essayons $x_n=1/n$ et $y_n=2/n$. On a $|\frac{f(y_n)-f(x_n)}{y_n-x_n}|=\frac{(2^\alpha-1)/n}{1/n} = (2^\alpha-1) \times n^{1-\alpha} \xrightarrow[n \to +\infty]{} +\infty$ \\
+            car $2^\alpha-1 > 0$ et $n^{1-\alpha} \xrightarrow[n \to +\infty]{} +\infty$. Donc $f$ n'est pas lipschitzienne sur $[0, +\infty[$.
+    \end{enumerate}
 \end{question}
 
 \begin{question}
@@ -536,6 +575,7 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item $H=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
         \end{itemize}
     }
+    Plusieurs méthodes : 
     \theorem{Théorème}{Lien entre les fonctions continues et la topologie}{ 
         Soit $E$ et $F$ deux espaces vectoriels normés et $f : E \to F$ une application.\\
         On a alors équivalence : 
@@ -545,10 +585,14 @@ On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
             \item L'image réciproque de tout fermé de $F$ est un fermé de $E$. 
         \end{itemize}
     }
+    \method{Comment montrer qu'un ensemble n'est pas ouvert/fermé}{
+        On prend une suite qui est dans l'ensemble mais sa limite ne converge pas dans l'ensemble.
+    }
     \begin{itemize}
         \item $A = ]-1, 1[^2$ qui est ouvert. Donc $A$ n'est pas fermé.
         \item On a $B=f^{-1}(\mathbb{R}^2_+)$ avec $f(x, y, z) = (z-1, \exp(x^2+y^2)-z)$. \\
         Or, $\mathbb{R}^2_+$ est un fermé de $\mathbb{R}^2$ et $f$ est continue par somme, produit et composition de fonction continue.
+        \item 
     \end{itemize}
 \end{question}
 
