@@ -1,0 +1,423 @@
+\documentclass{article}
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+
+% Charger le fichier style (choisir entre les deux)
+\usepackage{../../../../components/fichesmaths}
+%\usepackage[sansreponse]{../../../../components/fichesmaths}
+
+\usepackage{fancyhdr}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{DL3 Math-Info PR5}
+\fancyhead[C]{Intégration et probabilités}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{Laurent CAI\\}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Points de cours}
+
+\section{Définitions}
+
+\begin{question}
+  {\textbf{Tribu}, Tribu engendré, \textbf{Tribu borélienne}}
+  \definition{Tribu}{
+    Soit $\Omega$ un ensemble appelé univers. \\
+    Un ensemble $\mathcal{F} \subset \Omega$ est une \textbf{tribu} si :
+    \begin{itemize}
+      \item $\Omega \in \mathcal{F}$;
+      \item Si $A \in \mathcal{F}$, alors $A^C \in \mathcal{F}$ (son complémentaire)
+      \item Si $(A_n)_{n \in \mathbb{N}} \in \mathcal{F}^\mathbb{N}$ dénombrable, alors $\bigcup_{n\in \mathbb{N}}A_n \in \mathcal{F}$. 
+    \end{itemize}  
+  }
+  \definition{Tribu engendré}{
+    Soit $A \subset \mathcal{P}(\Omega)$.\\
+    On appelle \textbf{tribu engendrée} par $A$, notée $\sigma(A)$, la plus petite tribu contenant $A$.\\
+    $$ \sigma(A)=\bigcap \{\mathcal{F} \subset \mathcal{P}(\Omega) : \mathcal{F} \text{ est  une tribu de } \Omega  \text{ et }  A \subset \mathcal{F}\}$$
+  }
+  \theorem{Théorème}{Tribu borélienne}{
+    Soit $d \in \mathbb{N}^*$. La \textbf{tribu borélienne} sur $\mathbb{R}^d$ est engendrée par : 
+    \begin{align*}
+      \mathcal{B}(\mathbb{R}^d) &= \sigma(\{\text{ouverts de } \mathbb{R}^d\})
+      \\&= \sigma(\{\text{pavés ouverts de } \mathbb{R}^d\})
+      \\&= \sigma(\{\text{pavés ouverts de } \mathbb{R}^d \text{ à coins rationnels}\})
+      \\&= \sigma\{ \prod_{i=1}^d ]-\infty, a_i[ : a_i \in \mathbb{Q} \}
+    \end{align*}
+  }
+\end{question}
+
+\begin{question}
+  {Espace mesurable, mesure, \textbf{probabilité}, espace mesuré, \textbf{espace probabilisé}}
+  \vocabulary{
+    Espace mesurable : Couple $(\Omega, \mathcal{F})$.
+  }
+  \definition{Mesure}{
+    Soit $(\Omega, \mathcal{F})$ un espace mesurable. Soit $\mu : \mathcal{F} \to \mathbb{R}_+ \cup \{+\infty\}$ une application. On dit que $\mu$ est une mesure positive si :
+    \begin{enumerate}
+      \item $\mu(\emptyset)=0$;
+      \item $\sigma$-Additivité : Si $(A_n)_{n \in \mathbb{N}} \in \mathcal{F}^\mathbb{N}$ sont deux-à-deux disjoints, alors $\mu(\bigcup_{n \in \mathbb{N}} A_n = \sum_{n\in \mathbb{N}}\mu(A_n)$. 
+    \end{enumerate} 
+  }
+  \vocabulary{
+    \begin{itemize}
+      \item Probabilité : Si $\mu(\Omega)=1$.
+      \item Espace mesuré : Trinôme $(\Omega, \mathcal{F}, \mu)$ si $\mu$ est une mesure positive sur $(\Omega, \mathcal{F})$.
+      \item Espace probabilisé : Espace mesuré avec $\mu$ une mesure de probabilité.
+    \end{itemize}
+  }
+\end{question}
+
+\begin{question}
+  {Mesure de Dirac, \textbf{Mesure de comptage, Mesure de Lebesgue}\\
+  Espace canonique}
+  \definition{Mesure de Dirac}{
+    Soit $(E, \mathcal{E})$ un espace mesurable. Soit $y \in E$ \\
+    La \textbf{mesure de Dirac} au point $y$, notée $\delta_y$, est telle que $\delta_y = \ind{y \in E}$.
+  }
+  \definition{Mesure atomique et mesure de comptage}{
+    Soit $(E, \mathcal{E})$ un espace mesurable. Supposons que $\mathcal{E}$ contient les singletons de $E$.\\
+    On dit que $\mu$ est \textbf{atomique} si et seulement si il existe $D \subset E$ dénombrable et $(m_x, x\in D)$ des réels strictement positifs tel que :
+    $$\mu=\sum_{x \in D} m_x\delta_x$$
+    Si $m_x=1$ pour tout $x \in D$, on dit que $\mu$ est une \textbf{mesure de comptage}.
+  }
+  \theorem{Théorème}{Mesure de Lebesgue}{
+    Soit $a \le b$, $c \le d$ des réels.
+    \begin{itemize}
+      \item Il existe une unique mesure, dite \textbf{de Lebesgue sur $(\mathbb{R}, \mathcal{B}{\mathbb{R}})$, notée $\lambda$}, telle que $$\lambda(]a, b[)=b-a$$ (c'est-à-dire, elle coïncide avec la longueur sur les intervalle). Elle est invariante par translation.
+      \item Il existe une unique mesure, dite  \textbf{de Lebesgue sur $(\mathbb{R}^2, \mathcal{B}(\mathbb{R}^2)$, notée $\lambda_2$}, telle que $$\lambda_2(]a, b[ \times ]c, d[)=(b-a) \times (d-c)$$ (c'est-à-dire, elle coïncide avec l'aire du rectangle). Elle est invariante par translation.
+      \item De manière générale, il existe une unique mesure, dite \textbf{de Lebesgue sur $(\mathbb{R}^d, \mathcal{B}{\mathbb{R}^d})$, notée $\lambda_d$}, telle que $$\lambda(\prod_{i=1}^d]a_i, b_i[)=\prod_{i=1}^d (b_i-a_i)$$
+    \end{itemize}
+  }
+  \vocabulary{
+    L'\textbf{espace canonique} correspond à l'espace $(\Omega, \mathcal{F}, \mu)$ avec  $\Omega=\mathbb{R}$, $\mathcal{F}=\mathcal{B}(\mathbb{R})$ et $\mu=\lambda$.
+  }
+\end{question}
+
+\begin{question}
+  {\textbf{Fonction mesurable, variable aléatoire, loi}\\
+  Fonction à valeurs réelles étagée}
+  \definition{Fonction mesurable}{
+    Soit $(E, \mathcal{E})$ et $(F, \mathcal{F})$ deux espaces mesurable.\\
+    On dit qu'une \textbf{application $f : E \to F$ est mesurable}\\
+    et on note $f : (E, \mathcal{E}) \xrightarrow{\textcircled{\tiny m}} (F, \mathcal{F})$ (ou $f \circ \mu$) si pour tout $B \in \mathcal{F}, f^{-1}(B)\in \mathcal{E}$. 
+  }
+  \definition{Fonction étagée}{
+    Soit $(\alpha_1, ..., \alpha_n) \in \mathbb{R}^n$ et $(A_1, ..., A_n) \in \mathcal{E}^n$.\\
+    Une \textbf{application $f$ est dite étagée si} $$f=\sum_(i=1)^n \alpha_i \ind{A_i}$$
+  }
+  \definition{Variable aléatoire et Loi}{
+    Soit $(\Omega, \mathcal{F}, \mu)$ un espace de probabilité. Soit $E$ muni de la tribu $\mathcal{E}$.\\
+    Toute application mesurable $X : \Omega \xrightarrow{\textcircled{\tiny m}} E$ est une \textbf{variable aléatoire} à valeurs dans E.\\
+    La \textbf{loi} de $X$, notée $\mathbb{P}_X$ est la mesure-image de $\mathbb{P}$ par $X$. On a $F_X:=F_{\mathbb{P}_X}$.
+  }
+\end{question}
+
+\begin{question}
+  {Intégrale d'une fonction mesurable vis-à-vis de la mesure $\mu$\\
+  Partie positive et négative d'une fonction mesurable, fonction intégrable sur $E$ vis-à-vis de $\mu$, intégrale de $f$ sur $E$ vis-à-vis de $\mu$}
+\end{question}
+
+\begin{question}
+  {\textbf{Variable aléatoire réelle, loi d'une v.a.r, fonction de répartition d'une v.a.r}}
+\end{question}
+
+\begin{question}
+  {V.a.r. étagée. Espérance d'une v.a.r positive. V.a.r intégrable, \textbf{espérance d'une v.a.r. intégrable}}
+\end{question}
+
+\begin{question}
+  {\textbf{Lois usuelles de variables entières (Bernoulli, Binômiale, Géométrique, Poisson, Uniforme discrète). Exprimer Binômiale, Géométrique à l'aide d'une suite de variables i.i.d suivant la loi de Bernoulli}}
+\end{question}
+
+\begin{question}
+  {\textbf{Variable aléatoire à densité}\\
+  \textbf{Variables aléatoires réelles usuelles à densité (Uniforme, Exponentielle, Gamma, Normale, Cauchy)}}
+\end{question}
+
+\begin{question}
+  {\textbf{Fonction génératrice d'une v.a à valeurs dans $\mathbb{N}$}}
+\end{question}
+
+\begin{question}
+  {Indépendance d'une famille d'événements. Indépendance d'une famille de tribus. Indépendance d'une famille de v.a}
+\end{question}
+
+% Question avec ???
+
+\begin{question}
+  {\textbf{Vecteur aléatoire réel. Loi jointe. Lois marginales. Vecteur des moyennes, matrice des covariances}}
+\end{question}
+
+\begin{question}
+  {Vecteur aléatoire réel à densité\\
+  \textbf{Vecteur gaussien}}
+\end{question}
+
+
+\section{Enoncés}
+
+\begin{question}
+  {$\{]-\infty,a], a \in \mathbb{R}\}$ engendre la tribu borélienne}
+\end{question}
+
+\begin{question}
+  {Formule des probabilités totales, formule de Bayes}
+\end{question}
+
+\begin{question}
+  {Continuité croissante d'une mesure, décroissante d'une mesure finie.}
+\end{question}
+
+\begin{question}
+  {Lemme d'unicité des mesures}
+\end{question}
+
+\begin{question}
+  {Critère de mesurabilité d'une fonction grâce à une partie qui engendre la tribu dont l'espace d'arrivée est muni. \textbf{Application aux fonctions à valeurs réelles}}
+\end{question}
+
+\begin{question}
+  {Les fonctions continues par morceaux sont boréliennes}
+\end{question}
+
+\begin{question}
+  {Si une suite de fonctions mesurables converge simplement, sa limite est mesurable}
+\end{question}
+
+\begin{question}
+  {\textbf{CNS pour qu'une fonction réelle de la variable réelle soit une fonction de répartition.}\\
+  Fonction quantile, construction d'une v.a.r quelconque de l'espace canonique}
+\end{question}
+
+\begin{question}
+  {\textbf{Théorème de convergence monotone}}
+\end{question}
+
+\begin{question}
+  {Positivité, linéarité de l'intégrale}
+\end{question}
+
+\begin{question}
+  {Inégalité de Markov, \textbf{Inégalité de Markov généralisée}, Inégalité de Bienaymé-Tchebychev}
+\end{question}
+
+\begin{question}
+  {\textbf{Théorème de transfert pour les variables aléatoires réelles.}\\
+  Application aux cas des variables discrètes, et au des variables à densité}
+\end{question}
+
+\begin{question}
+  {Condition d'existence et espérance d'une fonction d'une variable aléatoire discrètes}
+\end{question}
+
+\begin{question}
+  {\textbf{Espérances, variances, moments factoriels des lois usuelles discrètes, expression des fonctions génératrices}}
+\end{question}
+
+\begin{question}
+  {Condition d'existence et espérance d'une fonction d'une variable aléatoire à densité}
+\end{question}
+
+\begin{question}
+  {\textbf{Espérances, variances, moments factoriels des lois usuelles à densité}}
+\end{question}
+
+\begin{question}
+  {Expression des atomes d'une v.a à valeurs dans $\mathbb{N}$ à l'aide de la fonction géenératrice.}
+\end{question}
+
+\begin{question}
+  {\textbf{Fonctions génératrices des lois usuelles discrètes}}
+\end{question}
+
+\begin{question}
+  {\textbf{Transformée de Laplaces des lois usuelles à densité}}
+\end{question}
+
+\begin{question}
+  { Loi de la somme de v.a.r. de Poisson indépendantes.\\
+    Loi de la somme de v.a.r. normales indépendantes. \\
+    Loi de la somme de carrés de v.a.r. normales centrées réduites indépendantes.\\
+    Loi de la somme de v.a.r. exponentielles($\lambda$) indépendantes.\\
+    Loi de la somme de v.a.r. Gamma de même deuxième paramètre, indépendantes. }
+\end{question}
+
+\begin{question}
+  {Loi du minimum d'exponentielles indépendantes.}
+\end{question}
+
+\begin{question}
+  {\textbf{Caractériser la loi d'une v.a.r, d'un vecteur aléatoire réel}}
+\end{question}
+
+\begin{question}
+  {\textbf{CNS d'indépendances pour d variables aléatoires réelles.} \\
+  (Cas général : via $\mathbb{E}[\prod_{i=1}^n g_i(X_i)]$, via $\mathbb{P}(X_i \le t_i,1 \le i \le d)$, via transformée de Laplace le cas échéant).\\ 
+  CNS dans le cas discret. CNS dans le cas à densité.}
+\end{question}
+
+% Question avec ???
+
+\begin{question}
+  {\textbf{Transformée de Laplace d'un vecteur gaussien.} \\
+  La loi d'un vecteur gaussien est caractérisée par le vecteur des moyennes et la matrice des covariances}
+\end{question}
+
+\section{Exemples}
+
+\begin{question}
+  {Deux exemples d'espaces mesurés : un o`u la mesure est finie, l'autre o`u elle est infinie }
+\end{question}
+
+\begin{question}
+  { Un exemple d'événement presque sûr sur l'espace canonique (qui ne soit pas l'espace entier) }
+\end{question}
+
+\begin{question}
+  { Trois exemples de variables aléatoires définies sur l'espace canonique : une Bernoulli, une Uniforme, une exponentielle }
+\end{question}
+
+\begin{question}
+  { Deux exemples X et Y de variables aléatoires définies sur l'espace canonique, qui ont la même loi mais telles que $\mathbb{P}(X \ne Y)=1$.}
+\end{question}
+
+\begin{question}
+  { Un exemple de variable aléatoire n'admettant pas d'espérance              \\
+    Un exemple de variable aléatoire admettant un moment exponentiel          \\
+    Un exemple d'une variable aléatoire n'admettant pas de moment exponentiel \\ 
+  }
+\end{question}
+
+\begin{question}
+  {Un exemple d'application de l'inégalité de Markov }
+\end{question}
+
+\begin{question}
+  { Trois exemples de lois de v.a à valeurs dans $\mathbb{N}$ \\
+    Trois exemples de lois à densité par rapport à la mesure de Lebesgue sur $\mathbb{R}$ \\
+    Trois méthodes pour caractériser la loi d'une variable aléatoire réelle }
+\end{question}
+
+\begin{question}
+  {Trois manières de caractériser l'indépendance de $d$ variables aléatoires réelles }
+\end{question}
+
+\begin{question}
+  { Un exemple de vecteurs aléatoires ayant les mêmes marginales mais pas la même loi jointe }
+\end{question}
+
+% Question avec ???
+\begin{question}
+  { Un exemple de vecteur aléatoire qui n'admet pas de densité }
+\end{question}
+
+\begin{question}
+  { Un exemple de vecteur aléatoire qui n'admet pas de densité alors que toutes ses coordonnées sont des v.a.r à densité }
+\end{question}
+
+\section{Formulaire lois usuelles}
+\subsection{Variables usuelles discrètes}
+
+Ci-dessous, soient $n \in \mathbb{N}^*$, $\lambda > 0$.
+\begin{center}
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{c|c|c|c|c}
+    Variable                      & à valeurs dans  & Loi (atomes)                                            & Espérance       & Variance            \\  \hline
+    $Unif\{1, ..., n\}$           & $\{1, ..., n\}$ & $\mathbb{P}(X=k) = \frac{1}{n}$                         & $\frac{n+1}{2}$ & $\frac{n^2-1}{12}$  \\  \hline
+    $Ber(p)$ $(p \in p[0, 1])$    & $\{0,1\}$       & $\mathbb{P}(X=1) = p = 1-\mathbb{P}(X=0)$               & $p$             & $p(1-p)$            \\  \hline
+    $Bin(n,p)$  $(p \in p[0, 1])$ & $\{0, ..., n\}$ & $\mathbb{P}(X=k) = \binom{n}{k} p^k (1-p)^{n-k}$        & $np$            & $np(1-p)$           \\  \hline
+    $Geom(p)$ $(p \in ]0,1])$     & $\mathbb{N}^*$  & $\mathbb{P}(X=k) = p(1-p)^{k-1}$                        & $\frac{1}{p}$   & $\frac{1-p}{p^2}$   \\  \hline
+    $Poisson(\lambda)$            & $\mathbb{N}$    & $\mathbb{P}(X=k) = \frac{\lambda^k}{k!}\exp(-\lambda)$  & $\lambda$       & $\lambda$           \\  \hline \hline
+  \end{tabular}
+  \begin{tabular}{c|c|c}
+    Variable                    & $\mathbb{E}[X(X-1)...(X-k+1)]$                                                                                & $\mathbb{E}[t^X]$                                                                                \\  \hline
+    $Unif\{1, ..., n\}$         & $\frac{1}{n}\sum_{i=1}^n i(i-1) ...( i-k+1)$                                                                  & {\renewcommand{\arraystretch}{1.2}$\begin{cases} 1 & \text{si } t = 1                            \\ \frac{1}{n}\frac{t-t^{n+1}}{1-t} & \text{sinon} \end{cases}$} \\   \hline
+    $Ber(p)$                    & {\renewcommand{\arraystretch}{1.2}$\begin{cases} p & \text{si } k = 1 \\ 0 & \text{si } k \ge 2 \end{cases}$} & $(1-p) + pt$                                                                                     \\ \hline
+    $Bin(n,p)$                  & $n(n-1)...( n-k+1)p^k$                                                                                        & $((1-p)+pt)^n$                                                                                   \\ \hline
+    $Geom(p) \; (p \in ]0,1])$  & $\frac{k!(1-p)^{k-1}}{p^k}$                                                                                   & $\frac{pt}{1-(1-p)t} = \frac{p}{1-p}\left(\frac{1}{1-(1-p)t} - 1\right), \; |t| < \frac{1}{1-p}$ \\ \hline
+    $Poisson(\lambda)$          & $\lambda^k$                                                                                                   & $\exp(\lambda(t-1))$
+  \end{tabular}
+\end{center}
+
+\subsection{Variables usuelles à densité par rapport à la mesure Lebesgue}
+
+Ci-dessous, soient $a<b$, $\lambda>0$, $a>0$, $\mu \in \mathbb{R}$ et$\sigma>0$
+\begin{center}
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{c|c|c|c|c}
+    Variable                      & à valeurs dans  & Densité $f_X(x)$                                                & Espérance           & Variance              \\  \hline
+    $Unif([a, b])$                & $[a, b]$        & $\frac{\ind{[a, b]}(x)}{b-a}$                                   & $\frac{c+d}{2}$     & $\frac{(c+d)^2}{12}$  \\  \hline
+    $\exp(\lambda)$               & $\mathbb{R}_+$  & $\lambda\exp(-\lambda x)$                                       & $\frac{1}{\lambda}$ & $\frac{1}{\lambda^2}$ \\  \hline
+    $\Gamma(a, \lambda)$          & $\mathbb{R}_+$  & $\frac{\lambda^a}{\Gamma(a)}x^{a-1}\exp(-\lambda x)\ind{x > 0}$ & $\frac{a}{\lambda}$ & $\frac{a}{\lambda^2}$ \\  \hline
+    $\mathcal{N}(0, 1)$           & $\mathbb{R}$    & $\frac{1}{\sqrt{2\pi}}\exp(-x^2/2)$                             & $0$                 & $1$                   \\  \hline
+    $\mathcal{N}(\mu, \sigma^2)$  & $\mathbb{R}$    & $\frac{1}{\sigma\sqrt{2\pi}}\exp(-\frac{(x-\mu)^2}{2\sigma^2})$ & $\mu$               & $\sigma^2$            \\  \hline
+    $Cauchy(a)$                   & $\mathbb{R}$    & $\frac{a}{\pi(a^2+x^2)}$                                        & non définie         & non définie           \\  \hline \hline
+  \end{tabular}
+  \begin{tabular}{c|c|c|c}
+    Variable                      & $\mathbb{E}[X^k]$, $k \ge 1$                                                                                                                  & $I_X$                   & $\mathbb{E}[\exp(-tX)]$, $t \in I_X$                                                                                                    \\ \hline
+    $Unif([a, b])$                & $\frac{b^{k+1}-a^{k+1}}{(k+1)(b-a)}$                                                                                                          & $\mathbb{R}$            & {\renewcommand{\arraystretch}{1.2}$\begin{cases} 0 & \text{si } t=0 \\ \frac{\exp(-ta)-\exp(-tb)}{t(b-a)} & \text{sinon} \end{cases}$}  \\ \hline
+    $\exp(\lambda)$               & $\frac{k!}{\lambda^k}$                                                                                                                        & $]\lambda, +\infty[$    & $\frac{\lambda}{\lambda + t}$                                                                                                           \\ \hline
+    $\Gamma(a, \lambda)$          & $\frac{a(a-1)...(a-k+1)}{\lambda ^k}$                                                                                                         & $]\lambda, +\infty[$    & $(\frac{\lambda}{\lambda+t})^a$                                                                                                         \\ \hline
+    $\mathcal{N}(0, 1)$           & {\renewcommand{\arraystretch}{1.2}$\begin{cases} 0 & \text{si } k=2\ell+1 \\ \frac{(2\ell)!}{2^\ell \ell!} & \text{si } k=2\ell \end{cases}$} & $\mathbb{R}$            & $\exp(t^2/2)$                                                                                                                           \\ \hline
+    $\mathcal{N}(\mu, \sigma^2)$  & Pas de forme simple                                                                                                                           & $\mathbb{R}$            & $\exp(-t\mu+\frac{\sigma^2t^2}{2})$                                                                                                     \\ 
+  \end{tabular}
+\end{center}
+
+\subsection{Vecteurs gaussienne}
+
+\proposition{}{
+  Soit $\mu \in \mathbb{R}^d$, $\Sigma$ une matrice symétrique positive, et $X~\mathcal{N}(\mu, \Sigma)$. 
+  Pour $t \in \mathbb{R}^d$, $$\Psi_X(t)=\mathbb{E}[\exp(-t^TX)]=\exp(-t^T\mu+\frac{1}{2}t^T\Sigma t)$$
+  et si $\Sigma$ est inversible, $X$ admet la densité 
+  $$ f_X(x)=\frac{1}{(2\pi)^{d/2}\sqrt{\det(\Sigma)}}\exp(-\frac{1}{2}(x-\mu)^T\Sigma^{-1}(x-\mu))$$ 
+}
+\section{Pour aller plus loin}
+
+Cette section est pour les questions qui ont été supprimés par le prof car on n'a pas pu tout traiter dû aux conditions particulière.\\
+
+\subsection{Définition}
+
+\begin{itemize}
+  \item \textbf{Transformée de Laplace d'une v.a.r}
+  \item Transformée de Laplace d'un vecteur aléatoire réel
+  \item \textbf{Convergence p.s, en probabilité, dans $\mathbb{L}^p$, en loi, d'une suite de v.a.r}
+\end{itemize}
+
+\subsection{Enoncés}
+
+\begin{itemize}
+  \item Lemme de Fatou 
+  \item \textbf{Théorème de convergence dominée}  
+  \item Inégalité de Jensen
+  \item Existence et expression du $k$-ème moment factoriel à l'aide de la fonction génératrice
+  \item La transformée de Laplace caractérise la loi si elle est définie sur un intervalle de longueur non nulle. Existence et expression du $n$-ème moment à partir d'une telle transformée
+  \item \textbf{CNS d'indépendance pour les coordonnées d'un vecteur gaussien}
+  \item \textbf{CNS d'existence de densité pour un vecteur gaussien, expression de cette densité}
+  \item \textbf{Diagramme des liens entre différents modes de convergence.}
+  \item Lemme de Borel Cantelli I et II
+  \item \textbf{Loi forte des grands nombres}
+  \item \textbf{Théorème central limite}
+\end{itemize}
+
+\subsection{Exemples}
+
+\begin{itemize}
+  \item Un exemple d'utilisation de l'inégalité de Jensen
+  \item Un exemple d'un vecteur non gaussien ayant des marginales normales centrées réduites
+  \item Un exemple d'une suite de v.a.r convergeant en loi mais pas en probabilité
+  \item Un exemple d'une suite de v.a.r convergeant en probabilité mais ni dans $\mathbb{L}^1$, ni p.s
+  \item Un exemple d'une suite de v.a.r convergeant dans $\mathbb{L}^p$ mais pas p.s
+  \item Un exemple d'une suite de v.a.r convergeant p.s mais pas dans $\mathbb{L}^p$
+  \item Un exemple d'une suite de v.a.r convergeant dans $\mathbb{L}^p$ mais pas dans $\mathbb{L}^q$ ($q > p \ge 1$)
+  \item Un exemple d'utilisation de Borel-Cantelli 
+  \item Un exemple d'une suite de v.a.r i.i.d $(X_i, i \ge 1)$ telles que $\frac{1}{n}
+\sum_{i=1}^n X_i$ ne converge pas p.s 
+  \item Application de LFGN et TCL à $Bin(n,p)$, $Poisson(n\lambda)$, $Gamma(n,\lambda)$
+\end{itemize}
+
+\end{document}

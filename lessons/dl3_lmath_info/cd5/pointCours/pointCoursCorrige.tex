@@ -1,0 +1,615 @@
+\documentclass{article}
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+% Charger le fichier style (choisir entre les deux)
+%\usepackage{../../../../components/fichesmaths}
+\usepackage[sansreponse]{../../../../components/fichesmaths}
+
+\usepackage{fancyhdr}
+\usepackage{href-ul}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{DL3 Math-Info CD5}
+\fancyhead[C]{Calcul différentiel}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{Laurent CAI\\}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Point de cours}
+
+\section{Espace vectoriel normé}
+
+On pose $\mathbb{K}= \mathbb{R} \text{ ou } \mathbb{C}$.
+
+\subsection{Question de cours}
+
+\begin{question}
+    {Rappeler la définition d'une norme.}
+    \definition{Norme}{ Soit $E$ un $\mathbb{K}$-espace vectoriel. \\
+    Une \textbf{norme} $N$ sur $E$ est une application $E \to \mathbb{R}_+$ qui vérifie :
+        \begin{enumerate}
+            \item Homogénéité : $\forall u \in E, \forall \lambda \in \mathbb{K}, N(\lambda x) = |\lambda|N(x)$;
+            \item Inégalité triangulaire : $\forall x, y \in E, N(x+y) \le N(x)+N(y)$; 
+            \item Séparation : $\forall x \in E \text{ tel que } N(x)=0 \Rightarrow x=0$.
+        \end{enumerate}
+    }
+\end{question}
+
+\begin{question}
+    {   Donner la définition d'une distance.    \\ 
+        Quelle est la distance associée à une norme. }
+    \definition{Distance}{ Soit $E$ un espace vectoriel normé. \\
+        Une \textbf{distance} est une application $d : E \times E \to \mathbb{R}_+$ qui vérifie :
+        \begin{enumerate}
+            \item Symétrie : $\forall (x, y) \in E^2$, $d(x, y) = d(y, x)$.
+            \item Inégalité triangulaire : $\forall (x, y, z) \in E^3$, $d(x, z) \le d(x, y) + d(y, z)$.
+            \item Séparation : $\forall (x, y) \in E^2$, $d(x, y)=0 \Rightarrow x=y$.
+        \end{enumerate}
+    }
+    \proposition{Distance associée à une norme}{ Soit $(E, \|\cdot\|)$ un espace  normé. \\
+        Alors l'application $d : E \times E \to \mathbb{R}_+$ définie par $\forall (x, y) \in E \times E, d(x, y) =\|x-y\|$ est une distance sur $E$, appelée \textbf{distance associée à la norme} $\|\cdot\|$.
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition de l'équivalence d'une norme.}
+    \definition{Normes équivalentes}{ Soit $\|\cdot\|$ et $\|\cdot\|'$ deux normes sur $E$.\\
+        On dit que ces deux normes sont \textbf{équivalentes} s'il existe des constantes $c, C > 0$ telles que : 
+        $$\forall x \in E, \quad c\|x\| \le \|x\|' \le C\|x\|$$ 
+    }
+    \theorem{Théorème}{Equivalence des normes en dimension finie}{
+        Sur un espace vectoriel sur $\mathbb{K}$ en dimension finie, toutes les normes sont équivalentes.
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition de boule ouverte, boule fermée et sphère.\\ Donner la définition d'un voisinage.}
+    \definition{Boule}{ 
+        Soit $(E, \|\cdot\|)$ un espace vectoriel normé et $d$ la distance associée à $\|\cdot\|$. Soit $a \in E$ et $r > 0$.
+        \begin{itemize}
+            \item On appelle \textbf{boule ouverte de centre $x$ et de rayon $r$} la partie de $E$ donnée par $B(x, r) = \{y \in E | \|y-x\| < r\}$.
+            \item On appelle \textbf{boule fermée de centre $x$ et de rayon $r$} la partie de $E$ donnée par $D(x, r) = \{y \in E | \|y-x\| \le r\}$.
+            \item On appelle \textbf{sphère de centre $x$ et de rayon $r$} la partie de $E$ donnée par $B(x, r) = \{y \in E | \|y-x\| = r\}$.
+        \end{itemize}
+        On remarque que $B(a, r) \subset D(a, r)$ et $S(a, r) = D(a, r) \setminus B(a, r)$.
+    }
+    \definition{Voisinage}{
+        On dit qu'une partie $V$ est un \textbf{voisinage de $a \in E$} s'il existe un réel $r > 0$ tel que la boule ouverte de centre $a$ et de rayon $r$ soit contenue dans $V$. 
+    }
+    \proposition{Propriété sur les voisinages}{
+        \begin{itemize}
+            \item Toute boule ouverte est voisinage de son origine.
+            \item Une sphère ne peut être le voisinage d'aucun point de $E$.
+            \item Toute partie contenant un voisinage de $a$ est elle-même voisinage de $a$.
+            \item L'intersection de deux voisinages de $a$ est un voisinage de $a$.
+            \item Tout voisinage de $a$ contient $a$. L'intersection de tous les voisinages de $a$ se réduit à $\{a\}$.
+        \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition d'une partie bornée.}
+    \definition{Partie bornée}{
+        On dit qu'une partie $A$ de $(E, \|\cdot\|)$ est bornée s'il existe $r > 0$ tel que $A \subset B(0, r)$.
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition de point adhérent, de point intérieur.\\
+    En déduire la définition d'adhérence, d'intérieur et de frontière.}
+    \definition{Adhérence}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Soit $A \subset E$.
+        \begin{itemize}
+            \item Soit $a \in A$. On dit que $a$ est un \textbf{point adhérent} à $A$ si on a : $\forall r > 0, A \cap B(a, r) \ne \emptyset$.
+            \item On appelle \textbf{adhérence ou fermeture} de $A$ l'ensemble des points adhérents à $A$. On la note $\overline{A}$.
+        \end{itemize}
+    }
+    \definition{Intérieur}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Soit $A \subset E$.
+        \begin{itemize}
+            \item Soit $a \in A$. On dit que $a$ est un \textbf{point intérieur} de $A$ s'il existe $r > 0$ tel que $B(a, r) \subset A$.
+            \item On appelle \textbf{intérieur} de $A$ l'ensemble des points intérieurs à $A$. On le note $int(A)$ ou $\overset{\circ}{A}$.\\
+            Dit autrement, $x \in \overset{\circ}{A}$ si et seulement si $A$ est un voisinage de $x$.
+        \end{itemize}
+    }
+    \definition{Frontière}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Soit $A \subset E$.\\
+        On appelle le \textbf{bord} ou la \textbf{frontière} de $A$ l'ensemble $\partial A = \overline{A} \setminus \overset{\circ}{A}$.
+    }
+    \proposition{Propriété sur l'intérieur et l'adhérence}{ Soit $A \subset E$ et $a \in E$.
+        \begin{itemize}
+            \item $\overset{\circ}{A} \subset A \subset \overline{A}$.
+            \item Si $A \subset B$, alors $\overline{A} \subset \overline{B}$ 
+                                    et $\overset{\circ}{A} \subset \overset{\circ}{B}$
+            \item $E \setminus \overline{A} = int(E \setminus A)$.\\
+            Autrement dit, $a$ n'est pas un point adhérent de $A$ $\iff$ $a$ est un point intérieur de $E \setminus A$.
+            \item $E \setminus \overset{\circ}{A} = \overline{E \setminus A}$.\\
+            Autrement dit, $a$ n'est pas un point intérieur de $A$ $\iff$ $a$ est un point adhérent de $E \setminus A$.
+        \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition d'un ouvert, d'un fermé.}
+    \definition{Ouvert}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé.\\
+        On dit qu'une partie $U$ est \textbf{ouverte} si $U=\overset{\circ}{U}$.\\
+        Autrement dit, $U$ est ouvert si $\forall x \in A$, $\exists r > 0$ tel que $B(x, r) \subset A$.
+    }
+    \proposition{Propriétés sur les ouverts}{ Soit $\|\cdot\|$ une norme sur $E$. Soit $A \subset E$. Alors 
+        \begin{itemize}
+            \item Toute boule ouverte est un ouvert de $E$.
+            \item   La réunion d'une famille d'ouverts est un ouvert. \\
+                    L'intersection d'une famille \textbf{finie} d'ouverts est un ouvert.
+            \item $\overset{\circ}{A}$ est le plus grand des ouverts de $E$ contenu dans $A$\\
+            En particulier, $\overset{\circ}{A}$ est la réunion de tous les ouverts de $E$ contenues dans $A$.
+            \item En dimension finie, la notion d'ouvert ne dépend pas du choix de la norme.
+        \end{itemize}
+    }
+    \definition{Fermé}{ Soit $(E, \|\cdot\|)$ un espace vectoriel normé.\\
+        On dit qu'une partie $F$ de $E$ est \textbf{fermé} si son complémentaire $U=F^C$ est un ouvert de $E$. 
+    }
+    \proposition{Propriétés sur les fermés}{ Soit $\|\cdot\|$ une norme sur $E$. Soit $A \subset E$. Alors : 
+        \begin{itemize}
+            \item Toute boule fermée est un fermé de $E$.
+            \item Soit $a \in E$. Le singleton $\{a\}$ est un fermé.
+            \item   L'intersection d'une famille de fermé est un fermé.\\
+                    La réunion d'une famille \textbf{finie} de fermé est un fermé.
+            \item $\overline{A}$ est le plus petit fermée de $E$ qui contient $A$.\\
+            En particulier, $\overline{A}$ est l'intersection de tous les fermés de $E$ contenues dans $A$.
+            \item $F$ est fermé si et seulement si on a $F=\overline{F}$.
+        \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {   Donner la définition de limite d'une fonction.  \\
+        Donner la définition de continuité de fonction. }
+    Soit $(E, \|\cdot\|_E)$ et $(F, \|\cdot\|_F)$ deux espaces vectoriels normés.
+    \definition{Limite de fonction}{ 
+        Soit $a$ un point adhérent à une partie non vide $A$ de $E$ et $f : A \to F$ une application\\
+        On dit que \textbf{$f$ tend vers $\ell \in F$} quand $x$ tend vers $a$ si pour tout $(x_n)_{n \ge 1}$ une suite d'éléments de $A$, on a 
+        $$x_n \xrightarrow[n \to +\infty]{\|\cdot\|_E} a \implies f(x_n) \xrightarrow[n \to +\infty]{\|\cdot\|_F} \ell$$
+        Dans ce cas, cet élément $\ell$ est unique, s'appelle la \textbf{limite} de la fonction $f$ quand $x$ tend vers $a$ et on écrit 
+        $$f(x) \xrightarrow[x \to a]{} \ell \quad \text{ ou } \quad \lim_{x \to a}f(x)=\ell$$\\
+        Autrement dit, $\forall \varepsilon > 0, \exists \eta > 0 \quad \|x-a\|_E \le \eta \implies \|f(x)-\ell\|_F \le \varepsilon$.
+    }
+    Supposons que $E$ et $F$ est de dimension finie. La notion de limite ne dépendra donc pas de la norme choisie.
+    \proposition{Propriété sur les limites}{ 
+        \begin{itemize}
+            \item \underline{Linéarité} : Soit $A \subset E$ non vide et $a \in \overline{A}$. Soit $f, g : A \to F$  deux applications. \\
+            Supposons que $f(x) \xrightarrow[x \to a]{} \ell$ et $g(x) \xrightarrow[x \to a]{} \ell'$. \\
+            On a, $\forall \alpha, \beta \in \mathbb{R}, \quad \alpha f(x) + \beta g(x) \xrightarrow[x \to a]{} \alpha \ell +\beta \ell'$.
+            \item \underline{Produit} : Supposons que $F = \mathbb{K}$. Soit $A \subset E$ non vide et $a \in \overline{A}$. Soit $f, g : A \to F$  deux applications. \\
+            Supposons que $f(x) \xrightarrow[x \to a]{} \ell$ et $g(x) \xrightarrow[x \to a]{} \ell'$. \\
+            On a, $f(x)g(x) \xrightarrow[x \to a]{} \ell\ell'$.
+            \item \underline{Composition} : Soit $G$ un espace vectoriel normé.
+                    Soit $A \subset E$, $B \subset F$ et $a \in \overline{A}$, $b \in \overline{B}$. \\
+                    Supposons que l'on a $\begin{cases}
+                        f : A \to F \text{ telle que } f(A) \subset B \text{ et } f(x) \xrightarrow[x \to a]{} b\\
+                        g : B \to G \text{ telle que } f(A) \subset B \text{ et } g(y) \xrightarrow[y \to b] \ell \in G\\ \end{cases}$.\\
+                    Alors $g(f(x)) \xrightarrow[x \to a]{} \ell$.
+        \end{itemize}
+    }
+    \definition{Continuité de fonction.}{ Soit $A \subset E$ et $f : A \to F$ une application.\\
+        \begin{enumerate}
+            \item Soit $a \in A$. On dit que $f$ est \textbf{continue en $a$} si $\lim_{x \to a} f(x)=f(a)$.
+            \item On dit que $f$ est \textbf{continue sur $A$} si elle est continue en tout point de $A$.
+        \end{enumerate}
+        Plus explicitement, $f$ est continue en $a$ si et seulement si 
+        $$\forall \varepsilon>0, \exists \eta>0 \quad \forall x \in A, \|x-a\|_E \le \eta \implies \|f(x)-f(a)\| \le \varepsilon$$
+        Ceci équivaut, en termes de suites que : pour toute suite $(x_n)_{n \ge 1}$ d'éléments de $A$, on a $$x_n \xrightarrow[n \to +\infty]{\|\cdot\|_E} a \implies f(x_n) \xrightarrow[n \to +\infty]{\|\cdot\|_F} f(a)$$
+    }
+    \proposition{Propriété sur la continuité}{ Soit $E, F, G$ des espaces vectoriels normés et $A \subset E$, $B \subset F$.
+        \begin{itemize}
+            \item \underline{Linéarité} : Soit $f, g : A \to F$ deux applications et $\lambda \in \mathbb{K}$. On a $f, g$ continue $\implies \lambda f+g$ continue.
+            \item \underline{Produit} : Soit $f : A \to \mathbb{K}$ et $g : A \to F$ deux applications. On a $fg$ est continue.
+            \item \underline{Inverse} : Soit $f : A \to \mathbb{K}$ une applications ne s'annulant en aucun point de $A$. Alors $1/f$ est continue.
+            \item \underline{Composition} : Soit $f : A \to F$ et $g : B \to G$ telle que $f(A) \subset B$. Alors $g \circ f$ est continue. 
+        \end{itemize}
+    }
+\end{question}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{question}
+    {   Enoncer le théorème de Cauchy Schwarz. }
+    \theorem{Théorème}{Inégalité de Cauchy-Schwarz}{
+        Soit $(E, \langle \cdot, \cdot \rangle)$ un espace préhilbertien. 
+        Alors, pour tout $u, v \in E$, on a 
+        $$|\langle u, v\rangle| \le \|u\| \cdot \|v\|$$
+    }
+    \demo{
+        \begin{itemize}
+        \item Si $\langle u, v\rangle=0$, alors on a $|\langle u, v| \rangle\le \|u\|\cdot\|v\|$ de façon triviale.
+        \item Supposons que $\langle u, v\rangle=0$ et donc en particulier $u$ et $v$ sont non nuls.\\
+        Pour tout $z\in \mathbb{C}$, on a $0\le\|u+zv\|^2=\|u\|^2+2\Re(z\langle u, v\rangle)+|z|^2\|v\|^2$.\\
+        Pour tout $t\in \mathbb{R}$, posons $z_t=t\cdot\frac{|\langle u, v\rangle|}{\langle u, v\rangle}$. Ainsi, on a $0\le \|u+z_tv\|^2\le \|u\|^2+2t|\langle u, v\rangle|+t^2\|v\|^2$.\\
+        Le membre de droite est un tronôme positif en $t$. Comme $\|v\|\ne 0$, alors le discriminant est négatif ou nul, où encore $|\langle u, v\rangle|-\|u\|^2\|v\|^2\le 0$ qui n'est rien d'autre que l'inégalité de Cauchy-Schwarz.
+        \item  De plus, si $|\langle u, v\rangle|^2-\|u\|^2\|v\|^2=0$, alors il existe $z_t$ tel que $u+z_t v=0$. \\
+        Réciproquement, si $u=\lambda v$, alors $|\langle u, v\rangle|=\|u\|\cdot\|v\|$.
+    \end{itemize}
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition d'une fonction uniformément continue}
+    \definition{Fonction uniformément continue}{ Soit $E$ et $F$ deux espaces vectoriel normé, $A \subset E$ et $f : A \to F$ une application continue.\\
+        On dit que $f$ est \textbf{uniformément continue} si 
+        $$ \forall \varepsilon > 0, \exists \eta > 0, \quad \forall x, y \in A, \quad \|x-y\|_E \le \eta \implies \|f(x)-f(y)\|_F \le \varepsilon$$
+    }
+\end{question}
+
+\begin{question}
+    {Donner la définition d'une fonction lipschitzienne.}
+    \definition{Fonction lipschitzienne}{ Soit $E$ et $F$ deux espaces vectoriels normés, $A \subset E$ et $f : A \to F$ une application \\
+        On dit que $f$ est une \textbf{fonction lipschitzienne} si il existe $K > 0$ tel que $$\forall x, y \in A, \quad \|f(x)-f(y)\|_F \le K \|x-y\|_E$$
+        On appelle $K$ la \textbf{constante de lipschitz}.
+    }
+    \proposition{Lien avec la continuité}{
+        Si $f$ est lipschitzienne sur $A$, alors $f$ est continue sur $A$.\\
+        Si de plus $f$ est linéaire, alors l'implication devient une équivalence.
+    }
+\end{question}
+
+\remark{
+    Pour les démonstration de ces propriétés, elles sont rédigées dans ce document \href{https://www.ewenrdo.fr/ressources?slug=calcul-differentiel-5-chapitre-1-topologie-des-espaces-vectoriels-normes}{Chapitre 1 -- Topologie} ou \href{https://www.ewenrdo.fr/ressources?slug=calcul-differentiel-5-chapitre-2-continuite}{Chapitre 2 -- Continuité}
+}
+% TO-DO : Ajouter toutes les démonstration des propriétés  sur les fonctions
+
+\subsection{Petit exercices}
+
+\begin{question}
+    {   Pour $x=(x_1, x_2) \in \mathbb{R}^2$, montrer que ces applications suivantes sont des normes : 
+        \begin{itemize}
+            \item $\|x\|_1 := |x_1|+|x_2|$;
+            \item $\|x\|_2 := \sqrt{x_1^2+x_2^2}$;
+            \item $\|x\|_\infty := \max{|x_1|, |x_2|}$;
+        \end{itemize}
+    }
+    Pour $\|\cdot\|_1$ : 
+    \begin{enumerate}
+        \item Pour tout $\lambda \in \mathbb{R}, x\in \mathbb{R}^2$, on a 
+            \begin{align*}
+                \|\lambda x\|_1 &= \|\lambda(x_1, x_2)\|_1 = \|(\lambda x_1, \lambda x_2)\|_1\\
+                &=|\lambda x_1|+|\lambda x_2|=|\lambda||x_1|+|\lambda||x_2|=|\lambda|(|x_1|+|x_2|)\\
+                &=|\lambda|\|x\|_1
+            \end{align*}
+        \item Pour tout $x, y \in \mathbb{R}^2$ tel que $x=(x_1, x_2), y=(y_1, y_2)$,
+            \begin{align*}
+                \|x+y\|_1&=|x_1+y_1|+|x_2+y_2|\\
+                &\le |x_1|+|y_1|+|x_2|+|y_2| = \|x\|_1+\|y\|_1
+            \end{align*}
+        \item Pour tout $x \in \mathbb{R}^2$ tel que $\|x\|_1=0$.\\
+                On a $\|x\|_1=0 \iff |x_1|+|x_2|=0 \iff |x_1|=|x_2|=0$. Donc $x=0$.
+    \end{enumerate}
+    Pour $\|\cdot\|_2$ : 
+    \begin{enumerate}
+        \item Pour tout $\lambda \in \mathbb{R}, x \in \mathbb{R}^2$, on a 
+            \begin{align*}
+                \|\lambda x\|_2 &= \sqrt{(\lambda x_1)^2+(\lambda x_2)^2}=\sqrt{\lambda^2(x_1^2+x_2^2)}\\
+                &= |\lambda|\sqrt{x_1^2+x_2^2} = |\lambda|\|x\|_2
+            \end{align*}
+        \item Pour tout $x, y \in \mathbb{R}^2$ tel que $x=(x_1, x_2), y=(y_1, y_2)$,
+            \begin{align*}
+                \|x+y\|_2^2=\|x\|_2^2+2\langle x, y\rangle+\|y\|_2^2
+                &\le \|x\|_2^2+2\|x\|_2\|y\|_2+\|y\|_2^2 \text{ Par inégalité de Cauchy-Schwarz}\\
+                &=(\|x\|_2+\|y\|_2)^2
+            \end{align*}
+            D'où $\|x+y\|_2 \le \|x\|_2+\|y\|_2$
+        \item Pour tout $x \in \mathbb{R}^2$ tel que $\|x\|_2=0$.\\
+            On a $\|x\|_2=0 \iff \sqrt{x_1^2+x_2^2}=0 \iff x_1^2+x_2^2=0 \iff x_1=x_2=0$. Donc $x=0$.
+    \end{enumerate}
+    Pour $\|\cdot\|_\infty$ : 
+    \begin{enumerate}
+        \item Pour tout $\lambda \in \mathbb{R}, x \in \mathbb{R}^2$, on a : 
+            $\|\lambda x\|_\infty = \max(|\lambda x_1|, |\lambda x_2|)=|\lambda|\max(|x_1|, |x_2|)=|\lambda|\|x\|_\infty$.
+        \item Pour tout $x, y \in \mathbb{R}^2$ tel que $x=(x_1, x_2), y=(y_1, y_2)$,\\
+            On a $\|x+y\|_\infty = \max(|x_1+y_1|, |x_2+y_2|)$\\
+            Or, $|x_1+y_1| \le |x_1|+|y_1| \le \max(|x_1|, |x_2|) + \max(|y_1|, |y_2|) = \|x\|_\infty + \|y\|_\infty$.\\
+            De même, $|x_2+y_2| \le \|x\|_\infty+\|y\|_\infty$\\
+            Ainsi, $\|x+y\|_\infty \le \|x\|_\infty +\|y\|_\infty$.
+        \item Pour tout $x \in \mathbb{R}^2$ tel que $\|x\|_\infty=0$.\\
+            On a $\|x\|_\infty=0 \iff \max(|x_1|, |x_2|)=0 \iff |x_1|=|x_2|=0$. Donc $x=0$.
+    \end{enumerate}
+\end{question}
+
+\begin{question}
+    {Montrer que , pour tout $x \in \mathbb{R}^2$ les normes $\|\cdot\|_1$, $\|\cdot\|_2$ et $\|\cdot\|_\infty$ sont équivalentes.
+    Et un cas d'égalité ou 2 normes sont égaux.}
+    Soit $x \in \mathbb{R}^2$ tel que $x=(x_1, x_2)$.\\
+    Pour $\|\cdot\|_1$ et $\|\cdot\|_\infty$ : 
+    \begin{itemize}
+        \item On a $\|x\|_\infty=\max(|x_1|, |x_2|) = 
+                \begin{cases}   |x_1| \text{ si } x_1 \ge x_2 \\
+                                |x_2| \text{ sinon} \end{cases}$.
+            Or, $\begin{matrix}  |x_1| \le |x_1|+|x_2|\\
+                                |x_2| \le |x_1|+|x_2| \end{matrix}$. \\
+            Donc $\max(|x_1|, |x_2|) \le |x_1|+|x_2|$, c'est-à-dire $\|x\|_\infty \le \|x\|_1$. \\
+        \underline{Cas d'égalité} : Si $x=(1, 0)$
+        \item On a $\|x\|_1 = |x_1|+|x_2| \le \max(|x_1|, |x_2|) + \max(|x_1|, |x_2|) = 2\max(|x_1|, |x_2|)=2\|x\|_\infty$.\\
+            Donc on a $\|x\|_1 \le 2\|x\|_\infty$.\\
+        \underline{Cas d'égalité} : Si $x=(1, 1)$.
+    \end{itemize}
+    On a donc $\|x\|_\infty \le \|x\|_1 \le 2\|x\|_\infty$.\\
+    Pour $\|x\|_1$ et $\|x\|_2$ : 
+    \begin{itemize}
+        \item On a $\|x\|_2^2 = x_1^2+x_2^2 \le x_1^2+x_2^2+2|x_1||x_2| = (|x_1|+|x_2|)^2=\|x\|_1^2$. \\
+            Donc $\|x\|_2 \le \|x\|_1$. \\
+        \underline{Cas d'égalité} : Si $x=(1, 0)$.
+        \item On a $\|x\|_1^2 = (|x_1|+|x_2|)^2 = x_1^2 + x_2^2 + 2|x_1||x_2| = 2(x_1^2 + x_2^2)-(|x_1|-|x_2|)^2 \le 2(x_1^2 + x_2^2) = 2\|x\|_2^2$.\\
+            Donc $\|x\|_1^2 \le 2 \|x\|_2^2$. Ainsi, $\|x\|_1 \le \sqrt{2}\|x\|_2$.\\
+        \underline{Cas d'égalité} : Si $x=(1, 1)$.
+    \end{itemize}
+    On a donc $\|x\|_2 \le \|x\|_1 \le \sqrt{2}\|x\|_2$. \\
+    Pour $\|x\|_2$ et $\|x\|_\infty$ :
+    \begin{itemize}
+        \item On a $\|x\|_\infty^2=\max(x_1^2, x_2^2)= 
+                \begin{cases}   x_1^2 \text{ si } x_1^2 \ge x_2^2   \\
+                                x_2^2 \text{ sinon}                 \end{cases}$.
+                Or on a, $\begin{cases} x_1^2 \le x_1^2 + x_2^2 \\
+                                        x_2^2 \le x_1^2 + x_2^2 \end{cases}$.\\
+                Donc on a $\max(x_1^2, x_2^2) \le x_1^2 + x_2^2$, c'est-à-dire $\|x\|_\infty^2 \le \|x\|_2^2$. \\
+                Ainsi $\|x\|_\infty \le \|x\|_2$. \\
+            \underline{Cas d'égalité} : Si $x=(1, 0)$.
+        \item On a $\|x\|_2^2 = x_1^2 + x_2^2 \le \max(x_1^2, x_2^2) + \max(x_1^2, x_2^2) = 2 \max(x_1^2, x_2^2) = 2\|x\|_\infty$.  \\
+                Donc $\|x\|_2^2 \le 2\|x\|_\infty^2$. Ainsi $\|x\|_2 \le \sqrt{2}\|x\|_\infty$.\\
+            \underline{Cas d'égalité} : Si $x=(1, 1)$.
+    \end{itemize}
+    On a donc, $\|x\|_\infty \le \|x\|_2 \le \sqrt{2}\|x\|_\infty$.
+\end{question}
+\idea{Montrer que pour tout $x \in \mathbb{R}^2$
+    \begin{align*}
+        & \|x\|_\infty \le \|x\|_1 \le 2\|x\|_\infty \\
+        & \|x\|_2 \le \|x\|_1 \le \sqrt{2}\|x\|_2 \\
+        & \|x\|_\infty \le \|x\|_2 \le \sqrt{2}\|x\|_\infty \\
+    \end{align*}    
+}
+
+\begin{question}
+    {   Soit $N : \mathbb{R}^2 \to \mathbb{R}$ donnée par $N(x, y)=|2x-y|+|3x+2y|$
+        \begin{enumerate}
+            \item Montrer que $N$ est une norme sur $\mathbb{R}^2$.
+            \item Montrer que les normes $N$ et $\|\cdot\|_1$ sont équivalentes. 
+        \end{enumerate}
+    }
+    \method{Montrer qu'une application est une norme}{
+        Pour qu'une application soit une norme, il faut qu'elle soit composée de deux applications dont une qui doit être une norme usuelle.\\
+        Posons par exemple : $N = \|x\|_1 \circ f$. Pour que $N$ soit une norme, il faut que $f$ soit injectif.
+    }
+    \begin{enumerate}
+        \item  Posons $N = \|x\|_1 \circ \theta$ avec $\theta : 
+                \begin{pmatrix} x \\ y \end{pmatrix} \mapsto 
+                \begin{pmatrix} 2x-y \\ 3x+2y \end{pmatrix}$.\\
+                On a donc la matrice $\theta = M \times \begin{pmatrix} x \\ y \end{pmatrix}$ avec $M=\begin{pmatrix} 2 & -1 \\ 3 & 2 \end{pmatrix}$
+                On a $\det(M)=\begin{vmatrix} 2 & -1 \\ 3 & 2\end{vmatrix}=7 \ne 0$. \\
+                Donc $M$ est bijective, donc $\theta$ est bijective. \\
+                Ainsi, $N$ est une norme.
+        \item Pour $u=(x, y) \in \mathbb{R}^2$, on a : 
+            \begin{itemize}
+                \item On a 
+                    \begin{align*}
+                        N(u)    & = |2x-y|+|3x+2y| \\
+                                & \le 2|x|+|y|+3|x|+2|y| = 5|x|+3|y|\\
+                                & \le 5|x|+5|y| = 5(|x|+|y|) = 5\|u\|_1
+                    \end{align*}
+                    Donc $N(u) \le 5\|u\|_1$.
+                \item On a $N=\|\cdot\| \circ \theta$, donc on a $\|\cdot\| = N \circ \theta^{-1}$ tel que 
+                    $\theta = \begin{pmatrix} 2 & -1 \\ 3 & 2 \end{pmatrix} \times \begin{pmatrix} x \\ y \end{pmatrix}$. \\
+                    On a donc $M^{-1} = \frac{1}{7}\begin{pmatrix} 2 & 1 \\ -3 & 2 \end{pmatrix}$. Si on pose 
+                    $\begin{cases}  x' = 2x - y    \\
+                                    y' = 3x + 2y   \end{cases}$. On a donc 
+                    $\begin{cases}  x =  \frac{2}{7}x' + \frac{1}{7}y'  \\
+                                    y = -\frac{3}{7}x' + \frac{2}{7}y'  \end{cases}$.\\
+                    Ainsi, \begin{align*}
+                        \|u\|_1 & = |x|+|y| = |\frac{2}{7}x'+\frac{1}{7}y'|+|-\frac{-3}{7}x'+\frac{2}{7}y'| \\
+                                & \le \frac{1}{7}(2|x'|+|y'|+3|x'|+2|y'|) = \frac{1}{7}(5|x'|+4|y'|)\\
+                                & \le \frac{5}{7}(|x'|+|y'|) = \frac{5}{7}N(u)
+                    \end{align*}
+                    Donc $\|u\|_1 \le \frac{5}{7}N(u)$.
+            \end{itemize} 
+    \end{enumerate}
+\end{question}
+\idea{ Montrer qu'on a ces inégalités : $N(u) \le 5\|u\|_1$ \indent $\|u\|_1 \le \frac{5}{7}N(u)$.}
+
+\begin{question}
+    {   Calculer l'adhérence et l'intérieur et la frontière des ensembles suivants.
+        \begin{itemize}
+            \item $A=\{2, 4, 5\}$
+            \item $B=[1, 3]\cup\{\pi\}$
+            \item $C=[-1, 1[\cup\{3\}$
+            \item $D=\mathbb{Z}$
+            \item $E=\bigcup_{n \in \mathbb{N}^*}\{1/n\}$
+            \item $F=\mathbb{Q}$
+        \end{itemize}
+    }
+    \method{Méthode pour les ensembles simples}{
+        \begin{itemize}
+            \item L'adhérence correpond aux intervalles fermés. \\
+                  Un singleton est un fermé et est donc dans l'adhérence si il est dans l'ensemble au départ.
+            \item L'intérieur correspond aux intervalles ouverts.
+            \item La frontière correspond aux points des extrémités des intervalles et aux singletons.
+        \end{itemize}
+    }
+    \begin{itemize}
+        \item $\overline{A} = \{2, 4, 5\}=A$ ; $\overset{\circ}{A} = \emptyset$ et $\partial A = A$.
+        \item $\overline{B} = B$ ; $\overset{\circ}{B} = ]1, 3[$ et $\partial B = \{1, 3, \pi\}$.
+        \item $\overline{C} = [-1, 1] \cup \{3\}$ ; $\overset{\circ}{C} = ]-1, 1[$ et $\partial C = \{-1, 1, 3\}$.
+        \item Pour $D$ : 
+            \begin{itemize}
+                \item \underline{Intérieur} $=\emptyset$ : \quad Soit $A \subseteq \mathbb{R}$ une partie dénombrable. \\
+                    Puisque toute boule ouverte non vide de $\mathbb{R}$ est non-dénombrable, la partie ne peut contenir une telle boule. Ainsi, $\overset{\circ}{D} = \emptyset$. \\
+                Autre raisonnement : $\mathbb{Z}$ est une réunion de singletons. Or l'intérieur d'un singleton est vide.
+                \item \underline{Adhérence} $=\mathbb{Z}$ : \quad Montrons que $\mathbb{Z}$ est un fermé de $\mathbb{R}$.\\
+                    Soit $(u_n)_n$ une suite dans $\mathbb{Z}$ qui converge vers $\ell$ dans $\mathbb{R}$. Pour $n$ assez grand, on a $|u_n - u_{n+1}| < 1$ et donc $u_n - u_{n+1} = 0$ puisque $u_n -u_{n+1} \in \mathbb{Z}$. \\
+                    Soit $n_0$ tel que $u_n =u_{n_0}$ pour un $n \ge n_0$, on a alors $\ell = u_{n_0} \in \mathbb{Z}$.
+                \item \underline{Frontière} : $\partial D = \mathbb{Z}$.
+            \end{itemize}
+        \item Pour $E = \bigcup_{n \in \mathbb{N}^*} \{1/n\} = 1/\mathbb{N}^*$  : 
+            \begin{itemize}
+                \item \underline{Intérieur} $=\emptyset$ : Même raisonnement que la D.
+                \item \underline{Adhérence} $=\{0\} \cup E$ : \quad Montrons que $\overline{E} \subset \{0\} \cup E$. \\
+                    Soit $u_k = 1/n_k$, avec une suite convergente dans $\mathbb{R}$ vers $\ell \in \mathbb{R}$. \\
+                    Si $n_k$ est bornée, alors il existe une suite extraite $\varphi$ telle que $(u_{\varphi(k)})_k$ est constante de valeur $N$, d'où $\ell = 1/N$.\\
+                    Sinon, il existe une suite extraite $\varphi$ telle que $n_{\varphi(k)} \to \infty$, d'où $u_{\varphi(k)} = 1/n_{\varphi(k)} \to 0 = \ell$.\\
+                    Dans les deux cas, on a $\lim_{n \to +\infty} 1/n = 0$. Donc $0 \in \overline{E}$.
+                \item \underline{Frontière} : $\partial E = \overline{E}$.
+            \end{itemize}
+        \item Pour $F$ : 
+            \begin{itemize}
+                \item \underline{Intérieur} $=\emptyset$ : Même raisonnement que pour $\mathbb{Z}$.
+                \item \underline{Adhérence} $=\mathbb{R}$ : \quad Montrons que $\overline{\mathbb{Q}} = \mathbb{R}$, c'est-à-dire que $\mathbb{Q}$ est dense dans $\mathbb{R}$. \\
+                    Soit $I=]a, b[$ une boule ouverte ($\ne \emptyset$) de $\mathbb{R}$. Soit $d \ge 1$ tel que $d(b-a) > 1$. Soit $c = \frac{\lfloor da \rfloor + 1}{d} \in \mathbb{Q}$. \\
+                    On a $a=da/d < c \le \frac{da+1}{d} < b$, d'où $c \in I$. 
+                \item \underline{Frontière} : $\partial F = \mathbb{R}$.
+            \end{itemize}
+    \end{itemize}
+\end{question}
+
+\begin{question}
+    {   Montrer que les fonctions suivantes sont continues
+        \begin{enumerate}
+            \item $f : (\mathbb{R}^n, \|\cdot\|_1) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, ..., x_n)=x_i$ pour $i \in \{1, ..., n\}$ fixé.
+            \item $f : (\mathbb{R}^2, \|\cdot\|_\infty) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, x_2)=x_1x_2$.
+            \item $f : (\mathbb{R}^n, \|\cdot\|_1) \to (\mathbb{R}, |\cdot|)$ donnée par $f(x_1, ..., x_n)=\sum_{k=1}^n x_k$.
+            \item $f : (\mathbb{R}, |\cdot|) \to (\mathbb{R}^n, \|\cdot\|_1)$ donnée par $f(t)=(t, 0, ..., 0)$.
+            \item $f : (\mathbb{R}^2, \|\cdot\|_2) \to (\mathbb{R}^2, \|\cdot\|_2)$ donnée par $f(x_1, x_2)=(x^2y, \frac{y+x^3}{1+x^2})$
+            \item $f : (\mathbb{R}^2, \|\cdot\|_2) \to (\mathbb{R}^2, \|\cdot\|_2)$ donnée par $f(x)=Ax$ avec $A = 
+            \begin{pmatrix}     2 & 1 \\ 1 & 2
+            \end{pmatrix}$
+        \end{enumerate}
+    }
+    \begin{enumerate}
+        \item Pour $x=(x_1, ..., x_n)$ et $y=(y_1, ..., y_n)$, on a \\
+            $$|f(x)-f(y)| = |x_i-y_i| \le \sum_{k=1}^n |x_k-y_k| = \|x-y\|_1$$
+            Donc on a $\forall x \in \mathbb{R}^n, \forall \varepsilon > 0, \forall y \in \mathbb{R}^n, \quad \|x-y\|_1 \le \varepsilon \implies |f(x)-f(y)| \le \varepsilon$.
+        \item Soit $x=(x_1, x_2) \in \mathbb{R}^2$, et soit $\varepsilon > 0$. Soit $\delta >0 $ et $y=(y_1, y_2) \in \mathbb{R}^2$ tel que $\|x-y\|_\infty \le \delta$. On a,
+            \begin{align*}
+                |f(x)-f(y)| &= |x_1x_2-y_1y_2| = |x_1(x_2-y_2)+y_2(x_1-y_1)| \\
+                        & \le |x_1||x_2-y_2| + |y_2||x_1-y_1| \\
+                        & \le |x_1|\|x-y\|_\infty + |y_2|\|x-y\|_\infty = (|x_1|+|y_2|)\|x-y\|_\infty \\
+                        & \le (|x_1|+|x_2|+\delta)\|x-y\|_\infty \quad \text{car } |y_2| = |y_2-x_2+x_2| \le |x_2| +|y_2-x_2| \le |x_2|+ \delta \\
+                        & \le (|x_1|+|x_2|+\delta)\delta \\
+                        & \le \varepsilon \text{ si } \delta > 0 \text{ assez petit car } \lim_{\delta \to 0} (|x_1|+|x_2|+\delta)\delta = 0
+            \end{align*}
+        \item Si on pose $f_i$ comme les fonctions de la question 1, alors  $f=\sum_{i=1}^n f_i$ est linéaire continue comme somme (finie) de fonctions linéaire continue. On a : 
+            $$|f(x)-f(y)| = |\sum_i x_i - \sum_i y_i| = \sum_i |x_i-y_i| \le \sum_i |x_i-y_i| = \|x-y\|_1$$
+            $f$ est donc lipschitzienne. Ainsi, $f$ est continue.
+        \item $f$ est linéaire donc continue.
+        \item Décomposons $f=(f_1, f_2)$ avec $f_2 = g/h$.
+            \begin{itemize}
+                \item La fonction $f_1 : (x, y) \mapsto x^2y$ est polynomiale donc continue.
+                \item La fonction $g : (x, y) \mapsto y+x^3$ est polynomiale donc continue.
+                \item La fonction $h : (x, y) \mapsto 1+x^2$ est polynomiale donc continue et ne s'annule en aucun point de $\mathbb{R}^2$. Donc son inverse $1/h$ est continue également. \\
+                Ainsi $f_2 = g/h$ est continue.
+            \end{itemize}
+            Puisque $f_1$ et $f_2$ sont continue, $f=(f_1, f_2)$ est donc continue.
+        \item Pour $u=(x, y) \in \mathbb{R}^2$, on a $f(u) = Au = (2x+y, x+2y)$ qui est linéaire donc continue.
+    \end{enumerate}
+\end{question}
+
+\begin{question}
+    {   Montrer que la fonction $f : \mathbb{R}^2 \to \mathbb{R}$ est discontinue en $(0, 0)$ où $f(x, y)=
+        \begin{cases}   \frac{xy}{x^2+y^2} & \text{si } (x, y)\ne (0, 0)    \\
+                        0 & \text{sinon}    \end{cases}$                    }
+    \method{Montrer qu'une application n'est pas continue à un point}{
+        Pour montrer que $f$ n'est pas continue en un point, il faut trouver une suite $u_n$ qui converge vers ce point mais que sont image $f(u_n)$ ne converge pas vers ce point. 
+    }
+    Considérons $u_n = (x_n, y_n) = (1/n , 1/n)$. On a bien $1/n \xrightarrow[n \to +\infty]{} 0$. Donc $u_n \xrightarrow[n \to +\infty]{} 0$. \\
+    On a $f(u_n)=f(1/n, 1/n) = \frac{(1/n)(1/n)}{(1/n)^2+(1/n)^2} = \frac{1/n^2}{2/n^2} = 1/2 \xrightarrow[n \to +\infty]{} 1/2 \ne 0$.
+\end{question}
+
+\begin{question}
+    {Pour $f : \mathbb{R}^2 \to \mathbb{R}$, trouver les limites en $(0, 0)$, si elles existent, tel que $f(x, y)=\frac{x-y}{(x^2+y^2)^\alpha}$, où $\alpha \in ]0, +\infty[$. Peut-on prolonger cette fonction par continuité ?}
+    Prenons la valeur absolue et la norme 2. On a, 
+    \begin{align*}
+        |x-y|  \le |x|+|y| &\le \sqrt{2}\sqrt{x^2 + y^2} \le \sqrt{2} \|(x, y)\|_2 \\
+        & \text{car } (|x|+|y|)^2 =x^2 + y^2 + 2|x||y| = 2(x^2 + y^2)-(|x|-|y|)^2 \le 2(x^2 + y^2)
+    \end{align*}
+    Donc on a $0 \le f(x, y)=\frac{x-y}{(x^2+y^2)^\alpha} \le \sqrt{2}\frac{\|(x, y)\|_2}{\|(x, y)\|_2^{2\alpha}}=\sqrt{2}\|(x, y)\|_2^{1-2\alpha}$. On a ainsi différent cas de $\alpha $.
+    \begin{itemize}
+        \item Si $\alpha<1/2$ : Alors $1-2\alpha > 0$, donc $\|(x, y)\|_2^{1-2\alpha} \xrightarrow[(x, y) \to (0, 0)]{} 0$. Donc $f$ est prolongeable par continuité.
+        \item Si $\alpha>1/2$ : Alors $1-2\alpha < 0$. En posant $u_n = (1/n, 0)$, on a $f(u_n)=\frac{1/n}{1/n^{2\alpha}} = n^{2\alpha-1} \xrightarrow[n \to +\infty]{} +\infty$.\\
+            Donc $f$ n'est pas prolongeable par continuité.
+        \item Si $\alpha = 1/2$ : On a $1-2\alpha =0$. On a $f(1/n, 0)=1$ et $f(0, 1/n)=-1$. Donc $f$ n'admet pas de prolongement par continuité.
+    \end{itemize}
+    Conclusion : $f$ est prolongeable par continuité si et seulement si $\alpha > 1/2$.
+\end{question}
+
+\begin{question}
+    {   Soient $\alpha \in ]0,1[$ et $f : \mathbb{R}_+ \to \mathbb{R}_+$ donnée par $f(x) = x^\alpha$.
+        \begin{enumerate}
+            \item Montrer que $f$ est uniformément continue sur $[0,+\infty[$ pour $\alpha = 1/2$.
+            \item Montrer que $f$ est lipschitzienne sur $[a,+\infty[$ pour tout $a > 0$ et calculer la constante de Lipschitz.
+            \item Montrer que $f$ n'est pas lipschitzienne sur $[0,+\infty[$, pour tout $a > 0$.
+        \end{enumerate}     }
+    \begin{enumerate}
+        \item On a $f(y)-f(x) = \sqrt{y} - \sqrt{x}$. Soit $\varepsilon > 0$. Posons $\delta > 0$ tels que $|y-x| \le \delta$.
+            \begin{itemize}
+                \item Si $x, y \le \varepsilon^2/4$, on a $|f(y)-f(x)| = |\sqrt{y}-\sqrt{x}| \le \sqrt{y} + \sqrt{x} \le \varepsilon/2 + \varepsilon/2 = \varepsilon$.
+                \item Si $x$ ou $y > \varepsilon^2/4$, on a $|f(y)-f(x)| = \frac{|y-x|}{\sqrt{y}+\sqrt{x}} \le \frac{2}{\varepsilon}|y-x|$ (par quantité conjuguée).
+            \end{itemize}
+            Dans tous les cas, on a $|f(y)-f(x)| \le \varepsilon$. \\
+            Donc $f$ est uniformément continue, avec un module de continuité $\delta(\varepsilon) \le \varepsilon^2/4$.
+        \item La fonction $f$ est continue sur $[a, +\infty[$, on a $|f'(x)| = |\alpha x^{\alpha-1}| \le \alpha a^{\alpha-1}$ car $0 \le \alpha \le 1$. \\
+            $$\forall x, y \in [a, +\infty[, |f(y)-f(x)| \le C|y-x| \quad \text{avec } C=\alpha a^{\alpha-1}$$
+            Cette constante est optimale : pour $x=a$ et $y=a + \varepsilon$, on a $C \ge |\frac{f(y)-f(x)}{y-x}|=\frac{f(a+\varepsilon)-f(a)}{\varepsilon} \xrightarrow[\varepsilon \to 0]{} f'(a)$.
+        \item On cherche des suites $x_n \ne y_n$ à valeurs dans $\mathbb{R}_+$ telles que $|\frac{f(y_n)-f(x_n)}{y_n-x_n}| \xrightarrow[n \to +\infty]{} +\infty$. ?\\
+            Essayons $x_n=1/n$ et $y_n=2/n$. On a $|\frac{f(y_n)-f(x_n)}{y_n-x_n}|=\frac{(2^\alpha-1)/n}{1/n} = (2^\alpha-1) \times n^{1-\alpha} \xrightarrow[n \to +\infty]{} +\infty$ \\
+            car $2^\alpha-1 > 0$ et $n^{1-\alpha} \xrightarrow[n \to +\infty]{} +\infty$. Donc $f$ n'est pas lipschitzienne sur $[0, +\infty[$.
+    \end{enumerate}
+\end{question}
+
+\begin{question}
+    {   Les ensembles suivants sont-ils des ouverts $\mathbb{R}^n$ ? Sont-ils fermés ?
+        \begin{itemize}
+            \item $A =\{(x,y) \in \mathbb{R}^2 : -1 < x < 1,-1 < y < 1\}$
+            \item $B =\{(x,y,z) \in \mathbb{R}^3 | z \ge 1, \ln(z) \le y^2+x^2\}$
+            \item $C =\{(x,y) \in \mathbb{R}^2 : 2 < x^2+y^2 \le 4\}$
+            \item $D =\{(x,y) \in \mathbb{R}^2 | x \ge 0, y^2-x < 0\}$
+            \item $E=\{(x, y) \in \mathbb{R}^2 | x^2+y^2 \le 1, x \ge y\}$
+            \item $F=\{(x, y) \in \mathbb{R}^2 | xy > 1\}$
+            \item $G=\{(x, y) \in \mathbb{R}^2 | y=\sin(x)\}$
+            \item $H=\{(x, y) \in \mathbb{R}^2 | x>0, y=\sin(x)\}$
+        \end{itemize}
+    }
+    Plusieurs méthodes : 
+    \theorem{Théorème}{Lien entre les fonctions continues et la topologie}{ 
+        Soit $E$ et $F$ deux espaces vectoriels normés et $f : E \to F$ une application.\\
+        On a alors équivalence : 
+        \begin{itemize}
+            \item $f$ est continue.
+            \item L'image réciproque de tout ouvert de $F$ est un ouvert de $E$.
+            \item L'image réciproque de tout fermé de $F$ est un fermé de $E$. 
+        \end{itemize}
+    }
+    \method{Comment montrer qu'un ensemble n'est pas ouvert/fermé}{
+        On prend une suite qui est dans l'ensemble mais sa limite ne converge pas dans l'ensemble.
+    }
+    \begin{itemize}
+        \item $A = ]-1, 1[^2$ qui est ouvert. Donc $A$ n'est pas fermé.
+        \item On a $B=f^{-1}(\mathbb{R}^2_+)$ avec $f(x, y, z) = (z-1, \exp(x^2+y^2)-z)$. \\
+        Or, $\mathbb{R}^2_+$ est un fermé de $\mathbb{R}^2$ et $f$ est continue par somme, produit et composition de fonction continue.
+        \item Pour $C$ : 
+            \begin{itemize}
+                \item Montrons que $C$ n'est pas ouvert : \quad 
+                    Soit $(x_0 ,y_0)=(2,0)$. Soit $\varepsilon > 0$. \\
+                    Le point $(2 + \varepsilon/2,0)$ est dans $B((x_0,y_0),\varepsilon)$ mais n'est pas dans $C$ car $(2 + \varepsilon/2)^2+0^2>4$.\\
+                    Donc, $(2,0)$ appartient à $C$ mais n’est pas dans $\overset{\circ}{C}$.
+                \item Montrons que $C$ n'est pas fermé : \quad 
+                    Posons $u_n=(x_n,y_n)=(1 + 1/n,1 + 1/n)$. \\
+                    On a bien $x_n^2 + y_n^2 > 1^2 + 1^2 = 2$. De plus, $x_n^2 + y_n^2 = 2+4/n+2/n^2 \xrightarrow[n \to +\infty]{} 2$, donc est $\le 4$ \\ 
+                    pour $n$ assez grand, disons $n \ge n_0$ pour un certain $n_0$ (on peut prendre $n_0=3$).\\
+                    Pour $n \ge n_0$, on a $u_n \in C$. La suite $u_n=(1 + 1/n,1 + 1/n)$ tend vers $u_\infty=(1,1) \notin C$. Donc $C$ n'est pas fermé.
+                \item Autre preuve que $C$ n'est pas un ouvert : Montrer que $\mathbb{R}^2 \setminus C$ n'est pas un fermé car \\
+                $(2 + 1/n, 0) \xrightarrow[n \to +\infty]{} (2, 0)$.
+            \end{itemize}
+        \item $D=\{(x,y) \in \mathbb{R}^2 | y^2-x < 0\}$ car $y^2<x \implies x \ge y^2 \ge 0$. \\
+            $D = f^{-1}(\mathbb{R}_{< 0})$ où $f : (x,y) \mapsto y^2-x$ qui est continue car polynomiale. On a $\mathbb{R}_{< 0}$ qui est un ouvert.\\
+            Ainsi $D$ est un ouvert.\\
+            Mais $D$ n'est pas un fermé : on prend $u_n = (1/n, 0) \in D$ et $u_\infty = (0, 0) \notin D$.
+    \end{itemize}
+\end{question}
+
+\end{document}
