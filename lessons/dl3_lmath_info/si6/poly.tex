@@ -1,0 +1,290 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{../../../components/mathtex}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{paracol}
+\usepackage{amsfonts, amsmath, amssymb}
+\usepackage{ccicons}
+\usepackage{caption}
+\usepackage{float}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{DL3 Math-Info SI6}
+\fancyhead[C]{Sécurité informatique}
+\fancyhead[R]{2026-2027}
+\fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Sécurité informatique\\Polycopié de cours}
+\section{Introduction à la sécurité informatique}
+
+\subsection{Politique de sécurité et modèle d'attaque}
+
+Sécuriser un système informatique ne consiste pas à le rendre invulnérable dans l'absolu, mais à définir précisément ce que l'on souhaite protéger et contre quel type d'adversaire.
+
+\definition{
+    Une \textbf{politique de sécurité} décrit les propriétés attendues d'un système, c'est-à-dire ce que l'on cherche à garantir. Le \textbf{modèle d'attaque} précise quant à lui les capacités supposées de l'attaquant.
+}
+
+L'\textbf{implémentation} désigne l'ensemble des mécanismes mis en œuvre pour faire respecter la politique de sécurité. Pour qu'un système soit effectivement sécurisé, trois conditions doivent être réunies :
+\begin{enumerate}
+    \item la politique de sécurité est suffisamment forte ;
+    \item le modèle d'attaque est conforme à la réalité ;
+    \item l'implémentation garantit la politique de sécurité sous l'hypothèse que l'attaquant obéit au modèle d'attaque.
+\end{enumerate}
+
+\theorem{Propriété}{Propriétés classiques d'une politique de sécurité}{false}{
+    Une politique de sécurité s'articule généralement autour de quatre garanties fondamentales :
+    \begin{itemize}
+        \item \textbf{Authenticité :} les données proviennent bien de la personne ou de l'entité légitime ;
+        \item \textbf{Intégrité :} les données n'ont pas été altérées de manière non autorisée ;
+        \item \textbf{Confidentialité :} seuls les agents autorisés peuvent accéder aux données ;
+        \item \textbf{Disponibilité :} le système reste accessible et utilisable (un attaquant ne peut pas le rendre inopérant, par exemple par surcharge).
+    \end{itemize}
+}
+
+\subsection{Attaques, failles et défense en profondeur}
+
+\vocabulary{On distingue les \textbf{attaques passives}, où l'attaquant se contente d'observer le système ou d'écouter les communications (vol de données), des \textbf{attaques actives}, où il interagit avec le système en injectant des données ou en le surchargeant.}
+
+\definition{
+    Une \textbf{faille de sécurité} est une violation de la politique de sécurité résultant de l'exploitation intentionnelle d'une vulnérabilité.
+}
+
+Le modèle classique suppose un attaquant situé à l'extérieur du système, mais la menace peut également provenir de l'intérieur. De plus, lorsqu'un attaquant parvient malgré tout à pénétrer dans le système, on applique le principe de \textbf{défense en profondeur} : superposer plusieurs couches de protection indépendantes afin de limiter sa progression et d'éviter qu'une seule brèche ne compromette l'ensemble.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    box/.style={draw=blue!80!black, thick, fill=blue!10, minimum width=3.4cm, minimum height=0.85cm, align=center, font=\small}
+]
+    \node[box] (pol) at (0, 0) {Politique de sécurité\\(objectifs)};
+    \node[box, fill=blue!5] (imp) at (5.2, 0) {Implémentation\\(mécanismes)};
+    \node[box, draw=danger, fill=danger!10] (att) at (5.2, 1.8) {Modèle d'attaque\\(capacités supposées)};
+
+    \draw[->, thick, blue!80!black] (imp) -- node[above, font=\scriptsize] {garantit} (pol);
+    \draw[->, thick, danger] (att) -- node[right, font=\scriptsize] {agit sous} (imp);
+\end{tikzpicture}
+\caption{Articulation entre politique de sécurité, implémentation et modèle d'attaque}
+\end{figure}
+
+\section{Architecture x86-64 et exécution des programmes}
+
+\subsection{Exécution d'un binaire et registres}
+
+Sous Linux, un programme compilé (souvent au format binaire \textbf{ELF}) s'exécute en deux temps : le système d'exploitation charge d'abord le programme depuis le disque vers la mémoire centrale pour créer un processus, puis le processeur exécute séquentiellement les instructions en mémoire.
+
+Un programme en cours d'exécution peut être modélisé comme un automate dont l'état est entièrement déterminé par :
+\begin{itemize}
+    \item la \textbf{mémoire}, vue comme un grand tableau d'octets indexé par des adresses de 64 bits et découpé en plusieurs plages (code, données, tas, pile) ;
+    \item l'état interne du processeur, constitué de ses \textbf{registres}.
+\end{itemize}
+
+\definition{
+    Les \textbf{registres} sont de petites zones de stockage très rapides situées à l'intérieur du processeur. En architecture x86-64, on dispose de 16 registres généraux de 64 bits : \texttt{RAX}, \texttt{RBX}, \texttt{RCX}, \texttt{RDX}, \texttt{RDI}, \texttt{RSI}, \texttt{RBP}, \texttt{RSP}, ainsi que \texttt{R8} à \texttt{R15}.
+}
+
+Le contenu d'un registre général est une suite de 64 bits qui peut être interprétée indifféremment comme un entier signé, un entier non signé ou une adresse mémoire. À ces 16 registres s'ajoutent deux registres spéciaux :
+\begin{itemize}
+    \item le \textbf{pointeur d'instruction} (\texttt{RIP}, 64 bits), qui contient l'adresse mémoire de la prochaine instruction à exécuter ;
+    \item le \textbf{registre de drapeaux} (\texttt{RFLAGS}), un tableau de bits renseignant sur le déroulement des instructions arithmétiques et logiques précédentes.
+\end{itemize}
+
+\vocabulary{En x86-64, les tailles de données suivent une nomenclature précise : un \textbf{byte} (\texttt{B}) vaut 8 bits (1 octet), un \textbf{word} (\texttt{W}) vaut 16 bits, un \textbf{double word} (\texttt{D}) vaut 32 bits et un \textbf{quadruple word} (\texttt{Q}) vaut 64 bits.}
+
+Il est possible d'accéder aux parties basses des registres généraux via des noms de sous-registres dédiés (par exemple \texttt{EAX} pour les 32 bits bas de \texttt{RAX}, \texttt{AX} pour les 16 bits bas, \texttt{AH} et \texttt{AL} pour les octets haut et bas de \texttt{AX}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    reg/.style={draw=blue!80!black, thick, minimum height=0.65cm, align=center, font=\ttfamily\small}
+]
+    % RAX 64 bits
+    \node[reg, fill=blue!15, minimum width=11.2cm] (rax) at (5.6, 1.95) {RAX (64 bits : bits 63 à 0)};
+    % EAX 32 bits
+    \node[reg, fill=blue!10, minimum width=5.6cm] (eax) at (8.4, 1.3) {EAX (32 bits : 31 à 0)};
+    % AX 16 bits
+    \node[reg, fill=blue!5, minimum width=2.8cm] (ax) at (9.8, 0.65) {AX (16 bits : 15 à 0)};
+    % AH et AL 8 bits
+    \node[reg, fill=white, minimum width=1.4cm] (ah) at (9.1, 0) {AH (15..8)};
+    \node[reg, fill=white, minimum width=1.4cm] (al) at (10.5, 0) {AL (7..0)};
+
+    % Repères de bits
+    \node[font=\scriptsize, gray] at (0.2, 2.45) {63};
+    \node[font=\scriptsize, gray] at (5.6, 2.45) {31};
+    \node[font=\scriptsize, gray] at (8.4, 2.45) {15};
+    \node[font=\scriptsize, gray] at (9.8, 2.45) {7};
+    \node[font=\scriptsize, gray] at (11.0, 2.45) {0};
+\end{tikzpicture}
+\caption{Découpage des sous-registres de \texttt{RAX}}
+\end{figure}
+
+\theorem{Propriété}{Drapeaux principaux de \texttt{RFLAGS}}{false}{
+    Les instructions arithmétiques et logiques positionnent notamment quatre drapeaux utilisés pour les branchements conditionnels :
+    \begin{itemize}
+        \item \texttt{ZF} (\textit{Zero Flag}) : vaut 1 si la dernière opération a produit un résultat nul ;
+        \item \texttt{SF} (\textit{Sign Flag}) : vaut 1 si le résultat de la dernière opération est strictement négatif ;
+        \item \texttt{CF} (\textit{Carry Flag}) : vaut 1 si la dernière opération a provoqué un dépassement sur des entiers non signés ;
+        \item \texttt{OF} (\textit{Overflow Flag}) : vaut 1 si la dernière opération a provoqué un dépassement sur des entiers signés.
+    \end{itemize}
+}
+
+\subsection{Instructions assembleur et débogage avec GDB}
+
+\remark{En syntaxe AT\&T (utilisée par défaut par GDB sous Linux), les constantes sont préfixées par \texttt{\$} (ex. \texttt{\$0xffffffff}), les registres par \texttt{\%} (ex. \texttt{\%eax}) et l'accès mémoire s'écrit entre parenthèses avec un éventuel décalage : \texttt{4(\%rbp)} désigne la case mémoire située à l'adresse $\texttt{\%rbp} + 4$. L'ordre des opérandes est toujours \texttt{instruction source, destination}.}
+
+\begin{center}
+\begin{tabular}{ll}
+    \hline
+    \textbf{Instruction} & \textbf{Effet} \\
+    \hline
+    \texttt{mov S, D} & copie la valeur de la source \texttt{S} dans la destination \texttt{D} \\
+    \texttt{push S} / \texttt{pop D} & empile \texttt{S} au sommet de la pile / dépile le sommet dans \texttt{D} \\
+    \texttt{lea S, D} & place l'adresse effective de \texttt{S} dans \texttt{D} (sans lire la mémoire) \\
+    \texttt{inc D} / \texttt{dec D} & incrémente ($D \leftarrow D+1$) ou décrémente ($D \leftarrow D-1$) \\
+    \texttt{neg D} / \texttt{not D} & opposé arithmétique ($-D$) / négation bit à bit \\
+    \texttt{add S, D} / \texttt{sub S, D} & addition ($D \leftarrow D + S$) / soustraction ($D \leftarrow D - S$) \\
+    \texttt{imul S, D} & multiplication signée ($D \leftarrow D \times S$) \\
+    \texttt{xor S, D} / \texttt{and S, D} & ou exclusif ($D \leftarrow D \oplus S$) / et logique bit à bit \\
+    \texttt{cmp A, B} & calcule $B - A$ et met à jour \texttt{RFLAGS} sans modifier \texttt{B} \\
+    \texttt{jmp ADDR} & saut inconditionnel à l'adresse \texttt{ADDR} \\
+    \texttt{je} / \texttt{jne ADDR} & saut conditionnel si égal ($\texttt{ZF}=1$) ou différent ($\texttt{ZF}=0$) \\
+    \texttt{jg} / \texttt{ja} / \texttt{jo ADDR} & saut si plus grand signé / non signé / en cas d'overflow signé \\
+    \hline
+\end{tabular}
+\end{center}
+
+\example{Commandes usuelles sous GDB pour inspecter l'exécution d'un binaire :}
+\begin{lstlisting}[language=bash]
+layout asm          # affiche le désassemblage en continu
+layout regs         # affiche l'état des registres
+b main              # pose un point d'arret sur main
+n / s               # instruction suivante sans entrer / en entrant dans les appels
+finish / c          # termine la fonction courante / continue jusqu'au prochain arret
+p $rax              # affiche le contenu de RAX
+x/4xw $rsp          # affiche 4 mots de 32 bits en hexadécimal depuis RSP
+\end{lstlisting}
+
+\subsection{Pile, appels de fonctions et dépassement de tampon}
+
+\definition{
+    La \textbf{pile} (\textit{stack}) est une zone mémoire organisée en unités de 8 octets qui croît vers les adresses basses. Le registre \texttt{RSP} pointe en permanence vers le sommet de la pile.
+}
+
+Les opérations sur la pile et les appels de fonctions s'appuient directement sur \texttt{RSP} :
+\begin{itemize}
+    \item \texttt{push SRC} retranche 8 à \texttt{RSP}, puis écrit la valeur \texttt{SRC} sur 8 octets à l'adresse contenue dans \texttt{RSP} ;
+    \item \texttt{pop DST} lit les 8 octets situés à l'adresse \texttt{RSP} pour les copier dans \texttt{DST}, puis ajoute 8 à \texttt{RSP} ;
+    \item \texttt{call ADDR} empile l'adresse de l'instruction qui suit immédiatement le \texttt{call} (l'adresse de retour), puis saute à \texttt{ADDR} ;
+    \item \texttt{ret} dépile la valeur au sommet de la pile et saute à cette adresse.
+\end{itemize}
+
+\begin{paracol}{2}
+\theorem{Principe}{Convention d'appel x86-64 (System V)}{false}{
+    Toute fonction doit respecter cinq règles :
+    \begin{enumerate}
+        \item les 6 premiers arguments sont passés dans \texttt{RDI}, \texttt{RSI}, \texttt{RDX}, \texttt{RCX}, \texttt{R8} et \texttt{R9} ;
+        \item les arguments suivants sont empilés juste avant l'adresse de retour (empilés en ordre inverse avant le \texttt{call}) ;
+        \item la valeur de retour est placée dans \texttt{RAX} ;
+        \item la fonction appelée ne doit pas modifier \texttt{RBX}, \texttt{RSP}, \texttt{RBP} ni \texttt{R12} à \texttt{R15} ;
+        \item juste avant un \texttt{call}, \texttt{RSP} est un multiple de 16.
+    \end{enumerate}
+}
+
+\switchcolumn
+
+\begin{center}
+    \begin{tikzpicture}[
+        cell/.style={draw=blue!80!black, thick, minimum width=4.4cm, minimum height=0.65cm, align=center, font=\small}
+    ]
+        \node[cell, fill=blue!15] (arg) at (0, 2.6) {Arguments $\ge 7$ (appelant)};
+        \node[cell, fill=danger!15, draw=danger] (ret) at (0, 1.95) {Adresse de retour};
+        \node[cell, fill=blue!10] (rbp) at (0, 1.3) {Ancien \texttt{RBP} sauvegardé};
+        \node[cell, fill=blue!5, minimum height=1.1cm] (loc) at (0, 0.42) {Variables locales\\(tampons, etc.)};
+
+        \draw[->, thick, blue!80!black] (-3.1, 0) -- node[left, font=\scriptsize] {\texttt{RSP}} (-2.25, 0);
+        \draw[->, thick, danger] (-1.9, 0.3) to[out=135, in=-135] node[left, font=\scriptsize] {débordement} (-1.9, 1.95);
+        \node[font=\scriptsize, gray] at (0, 3.15) {Adresses hautes};
+        \node[font=\scriptsize, gray] at (0, -0.4) {Adresses basses};
+    \end{tikzpicture}
+    \captionof{figure}{Organisation d'un cadre de pile et écrasement par débordement}
+\end{center}
+\end{paracol}
+
+\attention{Si une fonction permet d'écrire sur la pile au-delà de l'espace réservé à une variable locale (\textbf{dépassement de tampon} ou \textit{buffer overflow}), un attaquant peut écraser des données critiques situées plus haut, en particulier l'adresse de retour, et détourner l'exécution du programme.}
+
+\section{Sécurité des applications Web}
+
+\subsection{Architecture du Web et surface d'attaque}
+
+Internet est un réseau de réseaux interconnectés sur lequel fonctionnent plusieurs applications, dont le \textbf{Web}. À l'origine, le Web a été conçu comme un système d'hypertexte distribué permettant de consulter des documents statiques reliés par des liens.
+
+Deux évolutions majeures ont profondément transformé cette architecture :
+\begin{enumerate}
+    \item l'introduction des \textbf{formulaires}, permettant à l'utilisateur d'envoyer des données au serveur ;
+    \item la génération de \textbf{pages dynamiques} par des scripts côté serveur (comme PHP au sein d'une pile LAMP), interagissant avec une base de données.
+\end{enumerate}
+
+\remark{Dans une architecture PHP classique, le serveur ne conserve pas d'état persistant natif entre deux requêtes : chaque interaction nécessite le rechargement de la page et l'exécution de requêtes SQL. Avec le \textbf{Web 2.0} (JavaScript en 1995, puis \texttt{XMLHttpRequest} / AJAX dans les années 2000), du code s'exécute également côté client pour émettre des requêtes asynchrones.}
+
+Cette évolution a ouvert de nombreuses surfaces d'attaque. D'une part, les serveurs et interpréteurs historiques (Apache, PHP) étant écrits en C, ils étaient exposés aux dépassements de tampon. D'autre part, le traitement d'entrées utilisateur côté serveur et côté client expose les applications aux \textbf{injections SQL} (manipulation des requêtes vers la base de données), aux attaques \textbf{XSS} (\textit{Cross-Site Scripting}, injection de code JavaScript exécuté dans le navigateur d'une victime) ainsi qu'aux défauts d'authentification.
+
+\subsection{HTTPS et authentification par cookies}
+
+\definition{
+    Le protocole \textbf{HTTPS} correspond à la superposition du protocole HTTP au-dessus de la couche de transport sécurisée \textbf{TLS} ($\text{HTTPS} = \text{HTTP} + \text{TLS}$).
+}
+
+La couche TLS garantit trois propriétés sur les communications : la \textbf{confidentialité} des échanges par chiffrement, l'\textbf{intégrité} des données transmises et l'\textbf{authentification du serveur} (ainsi que, plus rarement, celle du client).
+
+HTTP étant un protocole sans état, l'authentification d'un utilisateur tout au long de sa navigation repose généralement sur l'échange de \textbf{cookies} :
+\begin{enumerate}
+    \item le client demande la page de connexion au serveur ;
+    \item le client soumet ses identifiants via une requête \texttt{POST} ;
+    \item le serveur vérifie les identifiants et renvoie un cookie dans les en-têtes de sa réponse ;
+    \item le navigateur du client renvoie automatiquement le contenu de ce cookie dans les en-têtes de toutes ses requêtes ultérieures.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    >=stealth,
+    actor/.style={draw=blue!80!black, thick, fill=blue!10, minimum width=2.6cm, minimum height=0.75cm, font=\bfseries\small}
+]
+    \node[actor] (cli) at (0, 3.2) {Client};
+    \node[actor] (srv) at (7.5, 3.2) {Serveur};
+
+    \draw[thick, gray] (cli) -- (0, 0);
+    \draw[thick, gray] (srv) -- (7.5, 0);
+
+    \draw[->, thick, blue!80!black] (0, 2.5) -- node[above, font=\small] {1. \texttt{POST /login} (identifiants)} (7.5, 2.2);
+    \draw[<-, thick, blue!80!black] (0, 1.5) -- node[above, font=\small] {2. Réponse + \texttt{Set-Cookie: session=...}} (7.5, 1.8);
+    \draw[->, thick, blue!80!black] (0, 0.8) -- node[above, font=\small] {3. Requêtes suivantes + \texttt{Cookie: session=...}} (7.5, 0.5);
+\end{tikzpicture}
+\caption{Principe de l'authentification par cookie de session}
+\end{figure}
+
+\attention{La sécurité de ce mécanisme dépend entièrement de la manière dont le cookie est généré et vérifié par le serveur.}
+
+En particulier, deux erreurs de conception rendent l'authentification vulnérable :
+\begin{itemize}
+    \item \textbf{Authentification côté client :} si le cookie contient directement le nom de l'utilisateur en clair et que le serveur accepte toute requête portant un nom valide, il suffit à un attaquant de modifier son cookie pour usurper l'identité d'un autre compte ;
+    \item \textbf{Cookies prévisibles ou réutilisables :} si le serveur accepte d'anciens cookies non révoqués ou génère des identifiants de session devinables, un attaquant peut forger ou rejouer un cookie valide.
+\end{itemize}
+
+\newpage
+\tableofcontents
+\section*{Crédits}
+Ce cours est inspiré du cours de l'Université Paris Cité réalisés par Juliusz Chroboczek. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Merci à Martin Lagrange pour la mise à disposition de ses notes de cours. Utilisation de Gemini Hydrogen 4 pour la mise en forme des graphiques \LaTeX.\\\\
+Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
+Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+\end{document}
