@@ -1,0 +1,275 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fichesmaths}[2026/12/02 Style fiches de revision QR et Rappels]
+
+% 1. Chargement des packages nécessaires 
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{amsmath, amssymb, amsthm, mathtools, dsfont, mathrsfs}
+\RequirePackage{xcolor}
+\RequirePackage[skins, breakable]{tcolorbox}
+\RequirePackage{environ}
+
+% 2. Option d'affichage des réponses 
+\newif\if@sansreponse
+\@sansreponsefalse
+\DeclareOption{sansreponse}{\@sansreponsetrue}
+\ProcessOptions\relax
+
+% 3. Définition des couleurs
+\definecolor{colorSection}{RGB}{0,71,171}
+  % Boite Question / Reponse
+\definecolor{colorQuestionFrame}{RGB}{192,192,192} 
+\definecolor{colQRBack}{HTML}{F8FAFC}
+  % Theoreme : Rouge
+\definecolor{colTheo}{HTML}{B91C1C}      
+\definecolor{colTheoBg}{HTML}{FEF2F2}  
+  % Remarque : Bleu (plus clair / doux)
+\definecolor{colRem}{HTML}{0284C7}      
+\definecolor{colRemBg}{HTML}{F0F9FF}   
+  % Definition : Bleu (plus prononce / profond)
+\definecolor{colDef}{HTML}{1E3A8A}  
+\definecolor{colDefBg}{HTML}{EFF6FF} 
+  % Propriete : Ecriture rouge et fond blanc
+\definecolor{colProp}{HTML}{DC2626}     
+\definecolor{colPropBg}{HTML}{FFFFFF}   
+  % Rappel : Vert
+\definecolor{colRap}{HTML}{047857}   
+\definecolor{colRapBg}{HTML}{ECFDF5}        
+  % Methode : Violet
+\definecolor{colMeth}{HTML}{6D28D9}      
+\definecolor{colMethBg}{HTML}{F5F3FF} 
+  % Démonstration & Idée de preuve : Noir et fond gris
+\definecolor{colDemo}{HTML}{111827}            % Noir profond
+\definecolor{colDemoBg}{HTML}{E5E7EB}          % Fond gris clair
+
+\definecolor{colIdee}{HTML}{1F2937}            % Noir / gris anthracite
+\definecolor{colIdeeHeader}{HTML}{D1D5DB}      % En-tête gris moyen
+\definecolor{colIdeeBg}{HTML}{F3F4F6}          % Fond gris très clair    
+  % Vocabulaire : Violet clair (plus doux que Méthode)
+\definecolor{colVoc}{HTML}{8B5CF6}             % Violet lavande soutenu
+\definecolor{colVocBg}{HTML}{FAF5FF}           % Fond parme très pâle    
+
+% 4. Boite-principal : question en en-tete, réponse en dessous
+% Syntaxe :
+% \begin{qr}[Badge optionnel]{Enonce complet de la question}
+%   Redaction de la reponse...
+% \end{qr}
+
+\tcbset{
+  styleQR/.style={
+    enhanced,
+    breakable,
+    colframe=gray,
+    colback=colQRBack,
+    colbacktitle=colorQuestionFrame,
+    coltitle=black,
+    boxrule=0.9pt,
+    arc=3pt,
+    toptitle=3pt,
+    bottomtitle=3pt,
+    top=8pt,
+    bottom=8pt,
+    left=10pt,
+    right=10pt,
+    before skip=18pt,
+    after skip=14pt,
+  }
+}
+\NewEnviron{question}[2][Question]{%
+  \if@sansreponse
+    \begin{tcolorbox}[
+      styleQR,
+      watermark text={Veuillez y mettre votre réponse},
+      watermark color=black!25,
+      title={#2}
+    ]
+    \vspace*{2.5cm}
+    \end{tcolorbox}%
+  \else
+    \begin{tcolorbox}[
+      styleQR,
+      title={#2}
+    ]
+      \BODY
+    \end{tcolorbox}%
+  \fi
+}
+
+% 5. Boites secondaires : Outils du cours utilisé
+
+\tcbset{
+  styleOutil/.style={
+    enhanced,
+    unbreakable,
+    boxrule=0.7pt,
+    leftrule=3pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    fonttitle=\sffamily\bfseries\footnotesize,
+    fontupper=\sffamily\small,
+    before skip=14pt,
+    after skip=14pt,
+  },
+}
+
+% Titre du document
+\newcommand{\docTitle}[1]{%
+  \begin{center}
+    \vspace{2em}
+    {\huge\textbf{#1}}
+    \vspace{1em}
+  \end{center}
+}
+
+% Partie de document
+\RequirePackage{helvet}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{sectsty}
+\renewcommand{\familydefault}{\sfdefault}
+
+\renewcommand{\thesection}{\textcolor{colorSection}{\Roman{section}}}
+\sectionfont{\color{colorSection}}
+\renewcommand{\thesubsection}{\textcolor{colorSection}{\Alph{subsection}}}
+\subsectionfont{\color{colorSection}}
+
+% Définition
+\newcommand{\definition}[2]{%
+  \begin{tcolorbox}[
+    styleOutil,
+    colframe=colDef,
+    colback=colDefBg,
+    coltitle=white,
+    title={Définition -- #1}
+  ]
+    #2
+  \end{tcolorbox}%
+}
+
+\newcommand{\theorem}[3]{%
+  \begin{tcolorbox}[
+    styleOutil, 
+    colframe=colTheo, 
+    colback=colTheoBg, 
+    coltitle=white, 
+    title={#1 -- #2}
+  ] #3
+  \end{tcolorbox}%
+}
+
+\newcommand{\proposition}[2]{
+  \begin{tcolorbox}[
+    styleOutil, 
+    colframe=colProp, 
+    colback=colPropBg, 
+    coltitle=white, 
+    title={Proposition -- #1}
+  ] #2
+  \end{tcolorbox}
+}
+
+\newcommand{\method}[2]{
+  \begin{tcolorbox}[
+    styleOutil, 
+    colframe=colMeth, 
+    colback=colMethBg, 
+    coltitle=white, 
+    title={Méthode : #1}
+  ] #2
+  \end{tcolorbox}
+}
+  % Remarque
+\newcommand{\remark}[1]{
+  \if@sansreponse
+  \else
+    \begin{tcolorbox}[
+      styleOutil, 
+      colframe=colRem, 
+      colback=colRemBg, 
+      coltitle=white, 
+      title={Remarque}
+    ] #1
+    \end{tcolorbox}
+  \fi
+}
+  % Vocabulaire 
+\newcommand{\vocabulary}[1]{
+  \begin{tcolorbox}[
+    styleOutil, 
+    colframe=colVoc, 
+    colback=colVocBg, 
+    coltitle=white, 
+    title={Vocabulaire }
+  ] #1
+  \end{tcolorbox}
+}
+\newcommand{\rappel}[1]{
+  \begin{tcolorbox}[
+    styleOutil, 
+    colframe=colRap, 
+    colback=colRapBg, 
+    coltitle=white, 
+    title={Rappel : }
+  ] #1
+  \end{tcolorbox}
+}
+
+% Démonstration (En-tête noir, texte blanc, fond gris)
+\newcommand{\demo}[1]{
+  \begin{tcolorbox}[
+    styleOutil, 
+    colframe=colDemo, 
+    colback=colDemoBg, 
+    coltitle=white, 
+    title={Démonstration}
+  ] #1
+  \end{tcolorbox}
+}
+
+% Idée de preuve (Bordure et texte noirs, en-tête gris soutenu, fond gris très clair)
+\newcommand{\idea}[1]{%
+  \if@sansreponse  
+    \begin{tcolorbox}[  
+      styleOutil,
+      colframe=colIdee,
+      colback=colIdeeBg,
+      colbacktitle=colIdeeHeader,
+      coltitle=colIdee,
+      titlerule=0.5pt,
+      title={\underline{Idée de preuve :}}
+    ]
+    #1
+    \end{tcolorbox}%
+  \fi
+}
+
+% MACROS MATHEMATIQUES
+
+\newcommand{\ind}[1]{\mathds{1}_{#1}}
+
+
+%Autres
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tq}{\;\middle|\;}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiterX{\ps}[2]{\langle}{\rangle}{#1, #2}
+
+% Probabilites
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+
+% Algebre
+\newcommand{\Zn}[1]{\mathbb{Z}/#1\mathbb{Z}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\trianglelefteq}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\pgcd}{pgcd}
+\DeclareMathOperator{\ppcm}{ppcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Orb}{Orb}
