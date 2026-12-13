@@ -1,0 +1,229 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{ccicons}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tabto}
+\usepackage{amsmath, amssymb, amsthm}
+
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{DL3 Math-Info CD5}
+\fancyhead[C]{Tutorat solidaire}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{Ewen Rodrigues de Oliveira}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\begin{center}
+    \vspace{2em}
+    {\huge Tutorat solidaire - Calcul différentiel}\\[1em]
+    {\large Lundi 14 décembre (matin)}\\[0.25em]
+    \vspace{1em}
+\end{center}
+
+\section{Introduction}
+\subsection{But de la séance}
+L'objectif de ce matin est de réviser les notions de topologie dans un espace vectoriel normé.\\
+Au programme :
+\begin{enumerate}
+    \item Éclaircissement de notions du cours ;
+    \item Exercice-type CC, que chacun fait individuellement \textbf{sans} accès à ses notes de cours (40 minutes) ;
+    \item Correction commune du CC et mise en commun des méthodes ;
+    \item Partie question de cours en commun.
+\end{enumerate}
+Cet après-midi, nous aborderons les notions de continuité.
+\subsection{Rappels de cours}
+Soit $(E, \|\cdot\|_E)$ et $(F, \|\cdot\|_F)$ deux espaces vectoriels normés.
+\begin{itemize}
+    \item \textbf{Norme subordonnée :} Pour $\varphi \in \mathcal{L}(E,F)$ continue, $\lvert\lvert\lvert \varphi \rvert\rvert\rvert = \sup_{x \neq 0} \frac{\|\varphi(x)\|_F}{\|x\|_E} = \sup_{\|x\|_E \le 1} \|\varphi(x)\|_F$.
+    \item \textbf{Ouverts et fermés :} $U$ est ouvert si $\forall x \in U, \exists r > 0, B(x,r) \subset U$. $A$ est fermé si $E \setminus A$ est ouvert (ou si toute suite convergente d'éléments de $A$ a sa limite dans $A$).
+    \item \textbf{Intérieur, adhérence, frontière :} $\mathring{A}$ est le plus grand ouvert inclus dans $A$ ; $\overline{A}$ est le plus petit fermé contenant $A$ (ensemble des limites de suites d'éléments de $A$) ; $\partial A = \overline{A} \setminus \mathring{A} = \overline{A} \cap \overline{E \setminus A}$.
+    \item \textbf{Équivalence de normes :} $N_1$ et $N_2$ sont équivalentes s'il existe $\alpha, \beta > 0$ tels que $\alpha N_1 \le N_2 \le \beta N_1$ (elles définissent alors les mêmes ouverts, fermés et suites convergentes). En dimension finie, toutes les normes sont équivalentes.
+\end{itemize}
+
+
+
+\section{Exercices-type CC}
+
+\subsection*{Exercice 1.}
+
+Déterminer l'adhérence, l'intérieur et la frontière des ensembles suivants, puis déterminer si ces ensembles sont ouverts et/ou fermés :
+\begin{itemize}
+    \item[a)] $\{(x,y) \in \mathbb{R}^2 : x^2 + y^2 < 1, x > 0\}$ ;
+    \item[b)] $\mathbb{Q}$ (dans $\mathbb{R}$) ;
+    \item[c)] $\{(x,y) \in \mathbb{R}^2 : xy = 0 \}$.
+\end{itemize}
+
+\subsection*{Exercice 2.}
+On munit $\mathbb{R}^2$ de la norme $\|\cdot\|_\infty$ définie par
+\[
+\forall (x,y) \in \mathbb{R}^2, \quad \|(x,y)\|_\infty = \max(|x|, |y|).
+\]
+
+\begin{enumerate}
+    \item Soit $\varphi : \mathbb{R}^2 \to \mathbb{R}^2$ l'application linéaire définie par
+    \[
+    \forall (x,y) \in \mathbb{R}^2, \quad \varphi(x,y) = (2x + y, x + y).
+    \]
+    Montrer que $\varphi$ est bijective et déterminer $\varphi^{-1}$.
+
+    \item Déterminer la norme subordonnée de $\varphi$, puis celle de $\varphi^{-1}$, relativement à la norme $\|\cdot\|_\infty$.
+
+    \item Montrer que l'application $\|\cdot\| : \mathbb{R}^2 \to \mathbb{R}$ donnée par
+    \[
+    \forall (x,y) \in \mathbb{R}^2, \quad \|(x,y)\| = \max(|2x + y|, |x + y|).
+    \]
+    est une norme sur $\mathbb{R}^2$.
+
+    \item Déterminer deux constantes $c_1, c_2 > 0$ telles que
+    \[
+    \forall (x,y) \in \mathbb{R}^2, \quad c_1 \|(x,y)\|_\infty \le \|(x,y)\| \le c_2 \|(x,y)\|_\infty
+    \]
+\end{enumerate}
+
+\section{Exercices en commun}
+
+\subsection*{Exercice 3.}
+Soit $\ell^1$ l'espace vectoriel des applications $u : \mathbb{N} \to \mathbb{R}$ pour lesquelles la somme $\sum_n |u(n)|$ converge. Pour chaque élément $u$ de $\ell^1$, on note
+\[
+\|u\|_1 = \sum_n |u(n)|
+\]
+
+\begin{enumerate}
+    \item Démontrer que $\|\cdot\|_1$ est une norme sur $\ell^1$.
+
+    Dans la suite de cet exercice, on munit l'espace vectoriel $\ell^1$ de la norme $\|\cdot\|_1$.
+
+    \item Soit $u$ un élément de $\ell^1$, et considérons les éléments $v_k$ de $\ell^1$ tels que $v_k(n) = u(n)$ pour $n \le k$ et $v_k(n) = 0$ pour $n > k$. Démontrer que la suite $(v_k)_k$ converge vers $u$ dans l'espace vectoriel normé $\ell^1$.
+
+    \item Démontrer que l'ensemble $F$ des éléments $u$ de $\ell^1$ tels que $\sum_n u(n) = 0$ est une partie fermée de $\ell^1$.
+
+    \item Déterminer l'intérieur de $F$.
+\end{enumerate}
+
+\subsection*{Question 1.}
+Soit $(E, \|\cdot\|)$ un espace vectoriel normé. Montrer l'inégalité triangulaire inversée : 
+$$\forall x, y \in E, \quad |\|x\| - \|y\|| \le \|x - y\|.$$
+
+\subsection*{Question 2.}
+Soit $(E, \|\cdot\|)$ un espace vectoriel normé de dimension finie. Soit $\varphi : E \to E$ une application linéaire.
+Montrer que si $\varphi$ est injective, alors $\| \cdot \| \circ \varphi$ est une norme sur $E$.
+
+% FIN DE LA PARTIE DU MATIN
+
+\newpage
+ $\hspace{0cm}$
+\newpage
+
+% PARTIE DE L'APRÈS-MIDI
+
+\begin{center}
+    \vspace{2em}
+    {\huge Tutorat solidaire - Calcul différentiel}\\[1em]
+    {\large Lundi 14 décembre (après-midi)}\\[0.25em]
+    \vspace{1em}
+\end{center}
+
+\setcounter{section}{0}
+
+\section{Introduction}
+\subsection{But de la séance}
+L'objectif de cet après-midi est d'approfondir les exercices de topologie et de s'exercer à la continuité et à la différentiabilité.\\
+Pour rappel, la partie différentiabilité est bonus dans l'examen, elle ne sera pas au programme du CC.\\
+Au programme :
+\begin{enumerate}
+    \item Rappels de cours et quelques questions (env. 15 minutes) ;
+    \item Exercice-type CC, que chacun fait individuellement \textbf{sans} accès à ses notes de cours (30 minutes) ;
+    \item Correction commune du CC et mise en commun des méthodes ;
+    \item Partie question de cours en commun.
+\end{enumerate}
+
+\subsection{Rappels de cours}
+Posez vos questions si vous en avez. Les exercices suivants nécessiteront la connaissance de toute la topologie, continuité et des conditions de dérivabilité partielle et d'existence de la différentielle en un point.
+\section{Exercices-type CC}
+
+\subsection*{Exercice 1.}
+\begin{enumerate}
+    \item Soit $E = \mathbb{R}[X]$ l'espace des polynômes. Soit $N_1$ l'application définie sur $E$ par
+    \[
+    N_1(P) = \int_0^1 |P(t)|\,\mathrm{d}t
+    \]
+    Montrer que $N_1$ est une norme sur $E$.
+
+    \item On rappelle que l'application $N_\infty : E \to \mathbb{R}, P \mapsto \sup_{x \in [0,1]} |P(x)|$ est une norme sur $E$. Montrer que
+    \[
+    \forall P \in E, \quad N_1(P) \leq N_\infty(P).
+    \]
+    Les normes $N_1$ et $N_\infty$ sont-elles équivalentes sur $E$ ?\\
+    \textit{Indication : On pourra utiliser la suite $P_n = X^n$.}
+
+    \item Soit $n \in \mathbb{N}^*$ et $F = \mathbb{R}_n[X]$ l'espace des polynômes de degré inférieur ou égal à $n$. Justifier qu'il existe une constante $C > 0$ telle que pour tout $P \in F$,
+    $$N_\infty(P) \leq C \cdot N_1(P)$$
+\end{enumerate}
+
+
+\subsection*{Exercice 2.}
+Soit $f : \mathbb{R}^2 \to \mathbb{R}$ définie par :
+\[
+f(x,y) = \begin{cases}
+\dfrac{y^4}{x^2 + y^2}, & \text{si } (x,y) \neq (0,0), \\
+0, & \text{si } (x,y) = (0,0).
+\end{cases}
+\]
+On munit $\mathbb{R}^2$ de la norme 2, notée $\|\cdot\|_2$, qui est définie par
+\[
+\|v\|_2 = \sqrt{|x|^2 + |y|^2},
+\]
+où $v = (x,y)$ est un vecteur de $\mathbb{R}^2$ écrit dans la base canonique.
+
+\begin{enumerate}
+    \item Montrer que $f : (\mathbb{R}^2, \|\cdot\|_2) \to (\mathbb{R}, |\cdot|)$ est continue. Est-elle uniformément continue ?    
+    \item Montrer que $f$ admet des dérivées partielles d'ordre 1 en $(0,0)$.
+    \item Calculer, pour $(x,y) \neq (0,0)$, les dérivées partielles $\frac{\partial f}{\partial x}(x,y)$ et $\frac{\partial f}{\partial y}(x,y)$.
+    \item Montrer que $f$ est de classe $\mathcal{C}^1$ sur $\mathbb{R}^2$.
+    \item Rappeler la définition de la différentiabilité d'une fonction en un point.
+    \item $f$ est-elle différentiable\footnote{si vous avez oublié la définition, consultez le cours.} en $(0,0)$ ? Donner la réponse à l'aide de deux raisonnements différents.\\
+    \textit{Le cas échéant, calculer sa différentielle en $(0,0)$.}
+\end{enumerate}
+
+\section{Exercices en commun}
+
+\subsection*{Exercice 3.}
+
+Soit $f_n : [0, +\infty[ \to \mathbb{R}$, la suite des fonctions donnée pour tout $n \in \mathbb{N}$ par
+\[
+f_n(x) = \frac{2 \pi nx^2}{4 + n^2 x^4}.
+\]
+\begin{enumerate}
+    \item Montrer que $(f_n)_{n \in \mathbb{N}}$ converge simplement, et calculer sa limite.
+    \item Montrer que pour tout $a > 0$, la suite $(f_n)_{n \in \mathbb{N}}$ converge uniformément sur $[a, +\infty[$, mais ne converge pas uniformément sur $[0, a]$.
+\end{enumerate}
+
+
+\subsection*{Question 1.}
+Soient $E$ et $F$ deux espaces vectoriels normés et $\varphi : E \to F$ une application linéaire. Calculer $\lvert\lvert\lvert \varphi \rvert\rvert\rvert$, la norme d'application linéaire subordonnée aux normes de $E$ et $F$, dans les cas suivants :
+
+\begin{enumerate}
+    \item $E = (\mathbb{R}^2, \|\cdot\|_2), \quad F = (\mathbb{R}, |\cdot|), \quad \varphi(x,y) = 2x - 3y$.
+    \item $E = (\mathbb{R}^3, \|\cdot\|_\infty), \quad F = (\mathbb{R}^2, \|\cdot\|_1), \quad \varphi(x,y,z) = (2x + y, 3z - y)$.
+    \item $E = (\mathbb{R}^2, \|\cdot\|_\infty), \quad F = (M_2(\mathbb{R}), \|\cdot\|_\infty), \quad \varphi(a,b) = \begin{pmatrix} a & b \\ -b & a \end{pmatrix}$.
+\end{enumerate}
+
+\subsection*{Question 2.}
+On considère l'espace vectoriel $\mathcal{C}([0,1], \mathbb{R})$ des fonctions continues de $[0,1]$ dans $\mathbb{R}$.\\
+Après avoir rappelé les normes $\|\cdot\|_\infty$ et $\|\cdot\|_1$ sur cet espace, montrer qu'elles ne sont pas équivalentes.
+
+
+\end{document}
