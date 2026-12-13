@@ -1,0 +1,909 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{../../../../components/mathtex}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{amsfonts, amsmath, amssymb}
+\usepackage{ccicons}
+\usepackage{caption}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{DL3 Math-Info AC6}
+\fancyhead[C]{Anneaux et corps}
+\fancyhead[R]{2026-2027}
+\fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Chapitre 1 : Anneaux}
+
+\section{Anneaux et corps : propriétés élémentaires}
+
+\subsection{Généralités}
+
+\definition{
+    Un \textbf{anneau} est un ensemble non vide $A$ muni de deux lois internes
+    \[
+    \function{+}{A \times A \longrightarrow A}{(a, b) \longmapsto a + b}
+    \qquad \text{et} \qquad
+    \function{\cdot}{A \times A \longrightarrow A}{(a, b) \longmapsto a \cdot b}
+    \]
+    satisfaisant les propriétés suivantes :
+    \begin{enumerate}
+        \item $(A, +)$ est un groupe abélien.
+        \item La loi multiplicative satisfait :
+        \begin{itemize}
+            \item[] Élément neutre : $\exists 1_A \in A, \forall a \in A, \; a 1_A = 1_A a = a$ ;
+            \item[] Associativité : $\forall (a, b, c) \in A^3, \; a(bc) = (ab)c$.
+            \item[] Distributivité : $\forall (a, b, c) \in A^3, \; a(b+c) = ab + ac$ et $(a+b)c = ac + bc$.
+        \end{itemize}
+    \end{enumerate}
+}
+
+\vocabulary{
+    $A$ est dit \textbf{commutatif} si $\forall (a, b) \in A^2, \; ab = ba$.
+}
+
+\vocabulary{
+    Soit $A$ un anneau.
+    \begin{itemize}
+        \item L'élément neutre pour l'addition est noté $0$ \textit{(ou $0_A$ en cas d'ambiguïté)}.
+        \item Pour tout $x \in A$, son symétrique pour l'addition s'appelle son \textbf{opposé}, et est noté $-x$ ;
+        \item Pour $a \in A$ et $n \in \mathbb{N}$, on définit $na = \underbrace{a + \cdots + a}_{n \text{ fois}}$ et son opposé $-na$.
+    \end{itemize}
+}
+
+\remark{
+    L'ensemble $A$ muni de la multiplication n'est \textit{a priori} pas un groupe. Par exemple, $\mathbb{Z}$ muni de l'addition et de la multiplication usuelles contient des éléments non inversibles pour la multiplication.
+}
+
+\remark{
+    Le neutre $1_A$ est unique. En effet, si un autre neutre $1'_A$ existe, alors $1_A = 1_A 1'_A = 1'_A$.
+}
+
+\training{
+    Soit $A$ un anneau et $a \in A$, montrer que :
+    \begin{enumerate}
+        \item $0_A a = a 0_A = 0_A$.
+        \item $(-1_A)a = a(-1_A) = -a$.
+        \item $\forall n \in \mathbb{Z}, \; (n 1_A)a = a(n 1_A) = na$.
+        \item $\forall (a, b) \in A^2, \forall n \in \mathbb{Z}, \; (na)b = a(nb) = n(ab)$.
+        \item $\forall (n, m) \in \mathbb{Z}^2, \; n(ma) = (nm)a$.
+    \end{enumerate}
+}
+\noindent\carreaux{7}
+
+\example{
+    Voici les principaux exemples d'anneaux :
+    \begin{enumerate}
+        \item Les ensembles $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ munis des additions et multiplications usuelles sont des anneaux commutatifs.
+        \item Pour tout entier $n \ge 1$, l'ensemble $\mathbb{Z}/n\mathbb{Z}$ est un anneau commutatif pour l'addition et la multiplication définies par $\overline{a} + \overline{b} = \overline{a+b}$ et $\overline{a}\overline{b} = \overline{ab}$, de neutre multiplicatif $\overline{1}$.
+        \item Les ensembles $\mathbb{Z}[i]$, $\mathbb{Q}[i]$, $\mathbb{Z}[\sqrt{2}]$ et $\mathbb{Q}[\sqrt{2}]$, sous-ensembles de $\mathbb{C}$, sont des anneaux pour les lois induites (où $\mathbb{Z}[d] = \{P(d), \; P \in \mathbb{Z}[X]\}$).
+        \item Si $A$ est un anneau et $n \ge 1$ un entier, l'ensemble $\mathcal{M}_n(A)$ des matrices carrées de taille $n$ à coefficients dans $A$ est un anneau pour l'addition terme à terme et le produit matriciel $(PQ)_{ij} = \sum_{k=1}^n p_{ik} q_{kj}$. Cet anneau est non commutatif (sauf pour $n=1$), même si $A$ est commutatif.
+        \item Si $A_1$ et $A_2$ sont deux anneaux, le produit $A_1 \times A_2$ est un anneau pour les lois composante par composante :
+        \[
+        (a_1, a_2) + (a'_1, a'_2) = (a_1 + a'_1, a_2 + a'_2), \qquad (a_1, a_2)(a'_1, a'_2) = (a_1 a'_1, a_2 a'_2)
+        \]
+        Cet anneau est appelé le \textbf{produit direct} de $A_1$ et $A_2$.
+        \item Soit $A$ un anneau et $X$ un ensemble. L'ensemble $A^X$ des applications de $X$ dans $A$, muni des opérations définies pour tous $(f, g) \in (A^X)^2$ et $x \in X$ par $(f+g)(x) = f(x) + g(x)$ et $(fg)(x) = f(x)g(x)$, est un anneau.
+    \end{enumerate}
+}
+
+\subsection{Sous-anneaux}
+
+\definition{
+    Soit $A$ un anneau. Un \textbf{sous-anneau} de $A$ est un sous-ensemble $B$ de $A$ vérifiant les conditions suivantes :
+    \begin{enumerate}
+        \item $0_A \in B$ et $1_A \in B$.
+        \item $\forall (x, y) \in B^2, \quad x+y \in B, \quad xy \in B, \quad -x \in B$.
+    \end{enumerate}
+    Un sous-anneau $B$ muni des lois induites par restriction est alors un anneau de neutres $0_B = 0_A$ et $1_B = 1_A$.
+}
+
+\example{
+    \begin{enumerate}
+        \item Les ensembles $\mathbb{Z}[i]$, $\mathbb{Q}[i]$, $\mathbb{Z}[\sqrt{2}]$ et $\mathbb{Q}[\sqrt{2}]$ sont des sous-anneaux de $\mathbb{C}$.
+        \item $\mathbb{Z}$ est un sous-anneau de $\mathbb{Q}$.
+        \item Si $B$ est un sous-anneau de $A$, alors $\mathcal{M}_n(B)$ est un sous-anneau de $\mathcal{M}_n(A)$.
+        \item L'ensemble $\mathcal{C}^0([0,1], \mathbb{R})$ des fonctions continues de $[0,1]$ dans $\mathbb{R}$ est un sous-anneau de $\mathbb{R}^{[0,1]}$.
+    \end{enumerate}
+}
+
+\theorem{Proposition}{Intersection de sous-anneaux}{false}{
+    Soit $A$ un anneau et $(A_i)_{i \in I}$ une famille de sous-anneaux de $A$. Alors l'ensemble
+    \[
+    B = \bigcap_{i \in I} A_i
+    \]
+    est un sous-anneau de $A$.
+}
+
+\noindent{\textbf{Preuve :}
+Tout d'abord, $1_A \in A_i$ et $0_A \in A_i$ pour tout $i \in I$, donc $1_A \in B$ et $0_A \in B$. De plus, si $(x, y) \in B^2$, alors pour tout $i \in I$, $(x, y) \in A_i^2$, donc $x+y \in A_i$, $xy \in A_i$ et $-x \in A_i$. Ceci valant pour tout $i \in I$, on en déduit que $x+y \in B$, $xy \in B$ et $-x \in B$. \hfill $\square$
+}
+
+\subsection{Morphismes d'anneaux}
+
+\definition{
+    Soient $A$ et $B$ deux anneaux. Une application $f : A \longrightarrow B$ est un \textbf{morphisme d'anneaux} si elle vérifie :
+    \begin{enumerate}
+        \item $f(1_A) = 1_B$.
+        \item Pour tout couple $(x, y) \in A^2$, $f(x+y) = f(x) + f(y)$.
+        \item Pour tout couple $(x, y) \in A^2$, $f(xy) = f(x)f(y)$.
+    \end{enumerate}
+}
+
+\vocabulary{On note $\mathrm{Hom}(A, B)$ l'ensemble des morphismes d'anneaux de $A$ dans $B$.
+    \begin{itemize}
+        \item Si $f$ est bijective, $f$ est un \textbf{isomorphisme d'anneaux} (on note $A \simeq B$, et $f^{-1}$ est aussi un isomorphisme d'anneaux).
+        \item Un isomorphisme de $A$ dans lui-même est appelé \textbf{automorphisme}.
+    \end{itemize}
+}
+
+\remark{
+    Un morphisme d'anneaux est en particulier un morphisme de groupes additifs (donc $f(0_A) = 0_B$ et $f(-a) = -f(a)$).
+}
+
+\theorem{Proposition}{Image d'un morphisme d'anneaux}{false}{
+    Soient $A$ et $B$ deux anneaux, et soit $f : A \longrightarrow B$ un morphisme d'anneaux. Alors $\mathrm{Im}(f)$ est un sous-anneau de $B$.
+}
+
+\noindent{\textbf{Preuve :}
+Comme $f$ est un morphisme, $f(0_A) = 0_B$ et $f(1_A) = 1_B$, donc $0_B, 1_B \in \mathrm{Im}(f)$. Si $b, b' \in \mathrm{Im}(f)$, il existe $a, a' \in A$ tels que $f(a)=b$ et $f(a')=b'$. Alors $b+b' = f(a+a') \in \mathrm{Im}(f)$, $bb' = f(aa') \in \mathrm{Im}(f)$, et $-b = -f(a) = f(-a) \in \mathrm{Im}(f)$. \hfill $\square$
+}
+
+\theorem{Proposition}{Morphisme canonique de $\mathbb{Z}$ dans un anneau}{false}{
+    Soit $A$ un anneau. Il existe un unique morphisme d'anneaux $\Theta_A : \mathbb{Z} \longrightarrow A$. Il est défini par :
+    \[
+    \forall m \in \mathbb{Z}, \quad \Theta_A(m) = m 1_A \qquad (\text{et } \Theta_A(0) = 0_A)
+    \]
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\subsection{Diviseurs de zéro, anneaux intègres}
+
+Si $A$ est un anneau vérifiant $1_A = 0_A$, alors pour tout $a \in A$, $a = a 1_A = a 0_A = 0_A$, donc $A$ est réduit à un seul élément.
+
+\definition{
+    \begin{itemize}
+        \item Un anneau $A$ dans lequel $0_A = 1_A$ est appelé \textbf{anneau trivial}, et ne contient qu'un seul élément.
+        \item On dit que $A$ possède des \textbf{diviseurs de zéro} s'il existe un couple $(a, b) \in (A \setminus \{0\})^2$ tel que $ab = 0_A$. Dans ce cas, $a$ est un diviseur de zéro à gauche et $b$ un diviseur de zéro à droite.
+    \end{itemize}
+}
+
+\example{
+    \begin{enumerate}
+        \item Dans $A = \mathcal{M}_2(\mathbb{R})$, la matrice $M = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ vérifie $M^2 = 0$. C'est donc un diviseur de zéro (à gauche et à droite).
+        \item Dans le produit direct $A = \mathbb{C} \times \mathbb{C}$, les éléments $a = (1, 0)$ et $b = (0, 1)$ sont non nuls et vérifient $ab = (0, 0) = 0_A$.
+        \item Dans $A = \mathcal{C}^0(\mathbb{R}, \mathbb{R})$, si $f \in A \setminus \{0\}$ est nulle sur $\mathbb{R}_+$ et $g \in A \setminus \{0\}$ est nulle sur $\mathbb{R}_-$, alors $fg = 0$.
+    \end{enumerate}
+}
+
+\definition{
+    Un anneau $A$ est dit \textbf{intègre} s'il est non trivial, commutatif et ne possède pas de diviseurs de zéro. En particulier, dans un tel anneau :
+    \[
+    \forall (a, b) \in A^2, \quad ab = 0_A \Longrightarrow a = 0_A \text{ ou } b = 0_A
+    \]
+}
+
+\theorem{Proposition}{Sous-anneau d'un anneau intègre}{false}{
+    Si $A$ est un anneau intègre, tout sous-anneau de $A$ est intègre.
+}
+
+\noindent{\textbf{Preuve :}
+Soit $B$ un sous-anneau de $A$. Comme $0_A \neq 1_A$ et $0_A, 1_A \in B$, $B$ est non trivial. Il est commutatif par restriction, et si $(a, b) \in B^2$ vérifie $ab = 0_A$, alors $a = 0_A$ ou $b = 0_A$ puisque $A$ est intègre. \hfill $\square$
+}
+
+\example{
+    \begin{enumerate}
+        \item Les anneaux $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$, ainsi que $\mathbb{Z}[i]$ et $\mathbb{Z}[\sqrt{2}]$, sont intègres.
+        \item L'anneau $\mathbb{Z}/4\mathbb{Z}$ n'est pas intègre car $\overline{2} \neq \overline{0}$ mais $\overline{2} \cdot \overline{2} = \overline{4} = \overline{0}$.
+        \item Si $A$ est un anneau non trivial, le produit direct $A \times A$ n'est jamais intègre, même si $A$ l'est.
+    \end{enumerate}
+}
+
+\subsection{Éléments inversibles, corps}
+
+\definition{
+    Soit $A$ un anneau. Un élément $a \in A$ est dit \textbf{inversible} s'il existe $b \in A$ tel que $ab = ba = 1_A$.
+}
+
+\theorem{Proposition}{Unicité de l'inverse}{false}{
+    Soit $A$ un anneau et $a \in A$ un élément inversible. L'élément $b \in A$ tel que $ab = ba = 1_A$ est unique, et est appelé \textbf{inverse} de $a$, noté $a^{-1}$. On note $A^\times$ l'ensemble des éléments inversibles de $A$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $b$ et $c$ sont deux inverses de $a$, alors par associativité $c = 1_A c = (ba)c = b(ac) = b 1_A = b$. \hfill $\square$
+}
+
+\theorem{Proposition}{Groupe des inversibles}{false}{
+    Soit $A$ un anneau. Alors $A^\times$ est un groupe pour la multiplication. De plus :
+    \[
+    \forall (a, b) \in (A^\times)^2, \quad (ab)^{-1} = b^{-1}a^{-1} \qquad \text{et} \qquad (a^{-1})^{-1} = a
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+$1_A \in A^\times$ car $1_A 1_A = 1_A$. Pour $a, b \in A^\times$, $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = 1_A$ et de même $(b^{-1}a^{-1})(ab) = 1_A$, donc $ab \in A^\times$ d'inverse $b^{-1}a^{-1}$. Enfin, $a^{-1}a = aa^{-1} = 1_A$, donc $a^{-1} \in A^\times$ d'inverse $a$. \hfill $\square$
+}
+
+\example{
+    \begin{itemize}
+        \item L'élément $0_A$ n'est jamais inversible (sauf dans l'anneau trivial). Si $A$ n'est pas trivial, $A^\times \subset A \setminus \{0\}$, et $\{1_A, -1_A\} \subset A^\times$.
+        \item $2$ est inversible dans $\mathbb{Q}$, mais pas dans $\mathbb{Z}$.
+    \end{itemize}
+}
+
+\training{
+    \begin{enumerate}
+        \item Démontrer que $\mathbb{Z}^\times = \{-1, 1\}$, $\mathbb{Q}^\times = \mathbb{Q} \setminus \{0\}$ et $\mathbb{C}^\times = \mathbb{C} \setminus \{0\}$.
+        \item Soient $A$ et $B$ deux anneaux et $f : A \longrightarrow B$ un morphisme d'anneaux. Démontrer que la restriction de $f$ à $A^\times$ induit un morphisme de groupes multiplicatifs de $A^\times$ dans $B^\times$.
+    \end{enumerate}
+}
+\noindent\carreaux{5}
+
+\definition{
+    Soit $A$ un anneau non trivial.
+    \begin{enumerate}
+        \item On dit que $A$ est un \textbf{anneau à division} si $A^\times = A \setminus \{0\}$.
+        \item On dit que $A$ est un \textbf{corps} s'il est à division et commutatif.
+    \end{enumerate}
+}
+
+\example{
+    \begin{itemize}
+        \item $\mathbb{Q}$, $\mathbb{R}$ et $\mathbb{C}$ sont des corps.
+        \item $\mathbb{Z}/3\mathbb{Z} = \{\overline{0}, \overline{1}, \overline{2}\}$ est un corps car $\overline{1}$ est inversible et $\overline{2} \cdot \overline{2} = \overline{4} = \overline{1}$.
+        \item L'anneau $\mathbb{Z}$ est intègre, mais n'est pas un corps.
+    \end{itemize}
+}
+
+\remark{
+    Un diviseur de zéro n'est jamais inversible. Ainsi, un anneau commutatif à division (c'est-à-dire un corps) est toujours intègre. La réciproque est fausse en général (comme le montre $\mathbb{Z}$), mais vraie dans le cas fini.
+}
+
+\training{
+    \begin{enumerate}
+        \item Démontrer que $\mathbb{Z}[i]$ et $\mathbb{Z}[\sqrt{2}]$ ne sont pas des corps. Déterminer les inversibles de $\mathbb{Z}[i]$.
+        \item Soit $A$ un anneau commutatif fini, et soit $a \in A$. Montrer que $a$ est soit nul, soit inversible, soit un diviseur de zéro (considérer l'application de multiplication par $a$). En déduire que tout anneau intègre fini est un corps.
+    \end{enumerate}
+}
+\noindent\carreaux{10}
+
+\subsection{Idéaux}
+
+\definition{
+    Soit $A$ un anneau commutatif. Un sous-ensemble $I \subset A$ est un \textbf{idéal} de $A$ si :
+    \begin{enumerate}
+        \item $I$ est un sous-groupe additif de $A$, et
+        \item pour tout $a \in A$ et pour tout $x \in I$, $ax \in I$.
+    \end{enumerate}
+}
+
+\remark{
+    Dans le cas d'un anneau non commutatif, on distingue la notion d'\textbf{idéal à gauche} ($a \in A, x \in I \Rightarrow ax \in I$) et d'\textbf{idéal à droite} ($a \in A, x \in I \Rightarrow xa \in I$). Un idéal qui est à la fois à droite et à gauche est appelé \textbf{idéal bilatère}.
+}
+
+\example{
+    \begin{enumerate}
+        \item Les ensembles $\{0_A\}$ et $A$ sont des idéaux de $A$.
+        \item Pour tout $x \in A$, l'ensemble $xA = \{xa, \; a \in A\}$ est un idéal de $A$.
+        \item Tout idéal de $\mathbb{Z}$ est de la forme $n\mathbb{Z}$, où $n \in \mathbb{N}$.
+    \end{enumerate}
+}
+
+\theorem{Lemme}{Caractérisation d'un idéal}{false}{
+    Soit $A$ un anneau commutatif et $I \subset A$. Alors $I$ est un idéal de $A$ si et seulement si :
+    \begin{enumerate}
+        \item $I \neq \emptyset$.
+        \item Pour tout $(x, y) \in I^2$ et pour tout $a \in A$, $x + ay \in I$.
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+Le sens direct est immédiat. Réciproquement, $I \neq \emptyset$ et pour $a = -1_A$, $x - y \in I$ pour tous $x, y \in I$, donc $I$ est un sous-groupe additif de $A$ (et en particulier $0_A \in I$). En posant $x = 0_A$, on obtient $ay \in I$ pour tous $y \in I$ et $a \in A$. \hfill $\square$
+}
+
+\theorem{Lemme}{Image réciproque d'un idéal par un morphisme}{false}{
+    Soient $A$ et $B$ des anneaux commutatifs et $f : A \longrightarrow B$ un morphisme d'anneaux. Alors pour tout idéal $J$ de $B$, l'ensemble $f^{-1}(J)$ est un idéal de $A$.
+}
+
+\noindent{\textbf{Preuve :}
+Comme $f$ est un morphisme de groupes additifs et $J$ un sous-groupe additif de $B$, $f^{-1}(J)$ est un sous-groupe additif de $A$. Si $x \in f^{-1}(J)$, alors $f(x) \in J$, donc pour tout $a \in A$, $f(ax) = f(a)f(x) \in J$ car $J$ est un idéal de $B$. Ainsi $ax \in f^{-1}(J)$. \hfill $\square$
+}
+
+\remark{
+    Sous les hypothèses du lemme précédent, le noyau $\ker(f) = f^{-1}(\{0_B\})$ est un idéal de $A$.
+}
+
+\attention{
+    Il est faux que l'image directe d'un idéal par un morphisme d'anneaux soit toujours un idéal. Par exemple, pour l'injection canonique $f : \mathbb{Z} \longrightarrow \mathbb{Q}$, $f(\mathbb{Z}) = \mathbb{Z}$ n'est pas un idéal de $\mathbb{Q}$. Cette propriété devient vraie si $f$ est \textbf{surjective}.
+}
+
+\theorem{Proposition}{Intersection d'idéaux}{false}{
+    Soit $A$ un anneau commutatif et $(I_k)_{k \in K}$ une famille d'idéaux de $A$. Alors l'intersection
+    \[
+    I = \bigcap_{k \in K} I_k
+    \]
+    est un idéal de $A$.
+}
+
+\noindent{\textbf{Preuve :}
+L'intersection d'une famille de sous-groupes additifs est un sous-groupe additif. Si $x \in I$ et $a \in A$, alors pour tout $k \in K$, $x \in I_k$ donc $ax \in I_k$, d'où $ax \in I$. \hfill $\square$
+}
+
+\definition{
+    Soit $A$ un anneau commutatif et $S$ une partie de $A$. L'\textbf{idéal de $A$ engendré par $S$}, noté $(S)$, est le plus petit idéal de $A$ contenant $S$ au sens de l'inclusion (c'est l'intersection de tous les idéaux contenant $S$).\\
+    Lorsque $S = \{s_1, \dots, s_n\}$ est finie, on note simplement $(S) = (s_1, \dots, s_n)$.
+}
+
+\remark{
+    Si $S = \emptyset$, alors $(S) = \{0_A\}$. Par ailleurs, $S = (S)$ si et seulement si $S$ est un idéal.
+}
+
+\theorem{Proposition}{Description explicite de l'idéal engendré}{false}{
+    Soit $A$ un anneau commutatif et $S$ une partie de $A$. Alors :
+    \[
+    (S) = \left\{ \sum_{i=1}^n a_i s_i, \quad n \ge 0, \; s_i \in S, \; a_i \in A \right\}
+    \]
+    avec la convention que pour $n = 0$, la somme vide vaut $0_A$. En particulier, pour tout $s \in A$, $(s) = As = \{as, \; a \in A\}$.
+}
+
+\noindent{\textbf{Preuve :}
+Notons $T$ l'ensemble de droite. Tout idéal contenant $S$ contient chaque $s_i$, donc chaque $a_i s_i$, donc toute somme finie $\sum_{i=1}^n a_i s_i$ ; ainsi $T \subset (S)$. Réciproquement, $S \subset T$ et $T$ est un idéal de $A$ (non vide car $0_A \in T$, et stable par combinaisons $A$-linéaires), donc $(S) \subset T$ par minimalité de $(S)$. \hfill $\square$
+}
+
+\theorem{Lemme}{Idéal contenant un inversible}{false}{
+    Soit $A$ un anneau commutatif et $I$ un idéal de $A$. Alors $I = A$ si et seulement si $I$ contient un élément inversible de $A$. En particulier, $(a) = A$ si et seulement si $a \in A^\times$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $I = A$, alors $1_A \in I \cap A^\times$. Réciproquement, si $u \in I \cap A^\times$, alors $1_A = u u^{-1} \in I$, donc pour tout $a \in A$, $a = a 1_A \in I$, soit $I = A$. \hfill $\square$
+}
+
+\theorem{Lemme}{Égalité d'idéaux principaux dans un anneau intègre}{false}{
+    Soit $A$ un anneau commutatif intègre. Alors pour tout couple $(a, b) \in A^2$ :
+    \[
+    (a) = (b) \Longleftrightarrow \exists u \in A^\times, \quad b = au
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $b = au$ avec $u \in A^\times$, alors $(b) \subset (a)$ et comme $a = b u^{-1}$, $(a) \subset (b)$. Réciproquement, si $(a) = (b)$, le cas $a = 0_A$ donne $b = 0_A$ (et $u = 1_A$ convient). Si $a \neq 0_A$, il existe $u, v \in A$ tels que $a = bu$ et $b = av$, d'où $a = avu$. Comme $A$ est intègre et $a \neq 0_A$, $vu = 1_A$, donc $u \in A^\times$. \hfill $\square$
+}
+
+\subsection{Anneaux principaux et euclidiens}
+
+\definition{
+    Soit $A$ un anneau commutatif.
+    \begin{itemize}
+        \item Un idéal $I$ de $A$ est dit \textbf{principal} s'il existe $a \in A$ tel que $I = aA = (a)$.
+        \item L'anneau $A$ est dit \textbf{principal} s'il est intègre et si tous ses idéaux sont principaux.
+    \end{itemize}
+}
+
+\example{
+    L'anneau $\mathbb{Z}$ est principal. Tout corps $K$ est principal (ses seuls idéaux sont $\{0\}$ et $K = (1)$).
+}
+
+\definition{
+    Un anneau commutatif $A$ est dit \textbf{euclidien} s'il est intègre et s'il existe une application (appelée \textbf{stathme euclidien})
+    \[
+    \delta : A \setminus \{0\} \longrightarrow \mathbb{N}
+    \]
+    telle que, pour tout couple $(a, b) \in A^2$ avec $b \neq 0$, il existe un couple $(q, r) \in A^2$ tel que
+    \[
+    a = bq + r \qquad \text{avec } r = 0 \text{ ou } \delta(r) < \delta(b)
+    \]
+}
+
+\attention{
+    Dans la définition d'un anneau euclidien, on n'exige pas l'unicité du couple $(q, r)$.
+}
+
+\example{
+    \begin{enumerate}
+        \item L'anneau $\mathbb{Z}$ est euclidien pour $\delta(n) = |n|$.
+        \item Tout corps $K$ est euclidien pour l'application constante $\delta = 1$.
+        \item Pour tout corps $K$, l'anneau $K[X]$ est euclidien pour $\delta(P) = \deg(P)$ (voir Chapitre 2).
+    \end{enumerate}
+}
+
+\theorem{Théorème}{Tout anneau euclidien est principal}{false}{
+    Tout anneau euclidien est principal. Plus précisément, si $A$ est euclidien pour l'application $\delta$ et si $I$ est un idéal non nul de $A$, alors $I = aA$, où $a \in I \setminus \{0\}$ vérifie
+    \[
+    \delta(a) = \min_{x \in I \setminus \{0\}} \delta(x)
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $I = \{0\} = (0)$, le résultat est immédiat. Supposons $I \neq \{0\}$. L'ensemble $\{\delta(x), \; x \in I \setminus \{0\}\}$ est une partie non vide de $\mathbb{N}$, elle admet donc un plus petit élément atteint en un certain $a \in I \setminus \{0\}$. Comme $a \in I$, on a $aA \subset I$. Réciproquement, pour $b \in I$, la division euclidienne de $b$ par $a$ donne $b = aq + r$ avec $r = 0$ ou $\delta(r) < \delta(a)$. Si $r \neq 0$, alors $r = b - aq \in I \setminus \{0\}$ avec $\delta(r) < \delta(a)$, ce qui contredit la minimalité de $\delta(a)$. Donc $r = 0$ et $b = aq \in aA$. \hfill $\square$
+}
+
+\section{Théorème chinois}
+
+\subsection{Anneaux quotients, factorisation}
+
+Soit $A$ un anneau commutatif et $I$ un idéal de $A$. Puisque $I$ est un sous-groupe additif du groupe abélien $(A, +)$, le quotient $A/I$ est un groupe abélien pour $\overline{a} + \overline{b} = \overline{a+b}$.
+
+\theorem{Proposition}{Structure d'anneau quotient}{false}{
+    Soit $A$ un anneau commutatif et $I$ un idéal de $A$. Les lois
+    \[
+    \function{+}{A/I \times A/I \longrightarrow A/I}{(\overline{a}, \overline{b}) \longmapsto \overline{a+b}}
+    \qquad \text{et} \qquad
+    \function{\cdot}{A/I \times A/I \longrightarrow A/I}{(\overline{a}, \overline{b}) \longmapsto \overline{ab}}
+    \]
+    sont bien définies et munissent $A/I$ d'une structure d'anneau commutatif (appelé \textbf{anneau quotient} de $A$ par $I$). De plus, la \textbf{projection canonique}
+    \[
+    \function{\pi}{A \longrightarrow A/I}{a \longmapsto \overline{a}}
+    \]
+    est un morphisme d'anneaux surjectif de noyau $I$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $\overline{a} = \overline{a'}$ et $\overline{b} = \overline{b'}$, alors $a = a' + x$ et $b = b' + y$ avec $x, y \in I$, d'où $ab = a'b' + xb' + a'y + xy \in a'b' + I$, soit $\overline{ab} = \overline{a'b'}$. Les axiomes d'anneau commutatif et le fait que $\pi$ soit un morphisme découlent immédiatement de ceux de $A$. \hfill $\square$
+}
+
+\theorem{Théorème}{Théorème de factorisation}{false}{
+    Soient $A$ et $B$ des anneaux commutatifs, $I$ un idéal de $A$, et $f : A \longrightarrow B$ un morphisme d'anneaux tel que $I \subset \ker(f)$. Alors il existe un unique morphisme d'anneaux $\overline{f} : A/I \longrightarrow B$ tel que $f = \overline{f} \circ \pi$, défini par :
+    \[
+    \forall \overline{a} \in A/I, \quad \overline{f}(\overline{a}) = f(a)
+    \]
+    De plus, l'application $f \longmapsto \overline{f}$ réalise une bijection entre $\{f \in \mathrm{Hom}(A, B), \; I \subset \ker(f)\}$ et $\mathrm{Hom}(A/I, B)$.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Théorème}{Premier théorème d'isomorphisme}{false}{
+    Soient $A$ et $B$ des anneaux commutatifs et $f \in \mathrm{Hom}(A, B)$. Alors les anneaux $A/\ker(f)$ et $\mathrm{Im}(f)$ sont isomorphes :
+    \[
+    A/\ker(f) \simeq \mathrm{Im}(f)
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Par le théorème de factorisation appliqué à $I = \ker(f)$, il existe un morphisme $\overline{f} : A/\ker(f) \longrightarrow B$ tel que $\overline{f}(\overline{a}) = f(a)$. Il est injectif puisque $\overline{f}(\overline{a}) = 0_B \iff a \in \ker(f) \iff \overline{a} = \overline{0}$, et surjectif sur $\mathrm{Im}(f)$ par définition. \hfill $\square$
+}
+
+\definition{
+    Soit $A$ un anneau commutatif. La \textbf{caractéristique} de $A$, notée $\mathrm{car}(A)$, est l'unique entier $n \ge 0$ tel que
+    \[
+    \ker(\Theta_A) = n\mathbb{Z}
+    \]
+    où $\Theta_A : \mathbb{Z} \longrightarrow A$ est l'unique morphisme défini par $\Theta_A(m) = m 1_A$.\\
+    Autrement dit, si $\mathrm{car}(A) > 0$, c'est le plus petit entier $m \ge 1$ tel que $m 1_A = 0_A$, et pour tout $m \in \mathbb{Z}$, $m 1_A = 0_A \iff \mathrm{car}(A) \mid m$.
+}
+
+\example{
+    \begin{itemize}
+        \item Les anneaux $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ sont de caractéristique nulle.
+        \item L'anneau $\mathbb{Z}/n\mathbb{Z}$ est de caractéristique $n$.
+    \end{itemize}
+}
+
+\theorem{Proposition}{Caractéristique d'un anneau intègre}{false}{
+    Soit $A$ un anneau commutatif et $n = \mathrm{car}(A)$. Alors $A$ contient un sous-anneau isomorphe à $\mathbb{Z}/n\mathbb{Z}$. En particulier, si $A$ est intègre, sa caractéristique est soit nulle, soit égale à un nombre premier.
+}
+
+\noindent{\textbf{Preuve :}
+Par le premier théorème d'isomorphisme appliqué à $\Theta_A : \mathbb{Z} \longrightarrow A$ de noyau $n\mathbb{Z}$, $\mathbb{Z}/n\mathbb{Z} \simeq \mathrm{Im}(\Theta_A)$ est un sous-anneau de $A$. Si $A$ est intègre, ce sous-anneau est intègre, ce qui n'est possible pour $\mathbb{Z}/n\mathbb{Z}$ que si $n = 0$ ou si $n$ est premier. \hfill $\square$
+}
+
+\remark{
+    La réciproque est fausse : $\mathbb{C} \times \mathbb{C}$ est de caractéristique nulle mais n'est pas intègre, et $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z}$ est de caractéristique $2$ mais n'est pas intègre.
+}
+
+\subsection{Idéaux premiers, idéaux maximaux}
+
+\definition{
+    Soit $A$ un anneau commutatif.
+    \begin{itemize}
+        \item Un idéal $I$ de $A$ est dit \textbf{premier} si $I \neq A$ et
+        \[
+        \forall (a, b) \in A^2, \quad ab \in I \Longrightarrow a \in I \text{ ou } b \in I
+        \]
+        \item Un idéal $I$ de $A$ est dit \textbf{maximal} si $I \neq A$ et si pour tout idéal $J$ de $A$,
+        \[
+        I \subset J \Longrightarrow J = I \text{ ou } J = A
+        \]
+    \end{itemize}
+}
+
+\example{
+    \begin{itemize}
+        \item L'idéal $\{0\}$ est premier si et seulement si $A$ est intègre.
+        \item Si $p$ est un nombre premier, $p\mathbb{Z}$ est un idéal premier et maximal de $\mathbb{Z}$.
+    \end{itemize}
+}
+
+\definition{
+    Soit $E$ un ensemble muni d'une relation d'ordre partiel $\le$ et $S \subset E$.
+    \begin{itemize}
+        \item On dit que $x \in E$ est un \textbf{majorant} de $S$ si $\forall s \in S, \; s \le x$.
+        \item On dit que $E$ est \textbf{inductif} si toute partie de $E$ totalement ordonnée admet un majorant.
+    \end{itemize}
+}
+
+\theorem{Lemme}{Lemme de Zorn}{true}{
+    Tout ensemble inductif non vide admet un élément maximal.
+}
+
+\theorem{Théorème}{Théorème de Krull}{false}{
+    Soit $A$ un anneau commutatif. Alors tout idéal $I \neq A$ de $A$ est contenu dans un idéal maximal.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Théorème}{Caractérisation des idéaux premiers et maximaux}{false}{
+    Soit $A$ un anneau commutatif et $I$ un idéal de $A$.
+    \begin{enumerate}
+        \item $I$ est premier si et seulement si $A/I$ est intègre.
+        \item $I$ est maximal si et seulement si $A/I$ est un corps.
+    \end{enumerate}
+    En particulier, tout idéal maximal est premier.
+}
+
+\noindent{\textbf{Preuve :}
+\begin{enumerate}
+    \item Si $I$ est premier, $I \neq A$ donc $A/I$ est non trivial. Si $\overline{a}\overline{b} = \overline{0}$, alors $ab \in I$, d'où $a \in I$ ou $b \in I$, i.e. $\overline{a} = \overline{0}$ ou $\overline{b} = \overline{0}$. Réciproquement, si $A/I$ est intègre, $I \neq A$ et $ab \in I \Rightarrow \overline{a}\overline{b} = \overline{0} \Rightarrow \overline{a} = \overline{0}$ ou $\overline{b} = \overline{0}$.
+    \item Si $I$ est maximal, $A/I$ est non trivial. Pour $\overline{a} \neq \overline{0}$ ($a \notin I$), l'idéal $aA + I$ contient strictement $I$, donc $aA + I = A$. Il existe ainsi $b \in A$ et $x \in I$ tels que $ab + x = 1_A$, soit $\overline{a}\overline{b} = \overline{1}$ : $A/I$ est un corps. Réciproquement, si $A/I$ est un corps et $I \subsetneq J$, soit $a \in J \setminus I$ ; il existe $b \in A$ tel que $\overline{a}\overline{b} = \overline{1}$, donc $1_A = ab - x \in J$ (avec $x \in I$), d'où $J = A$. \hfill $\square$
+\end{enumerate}
+}
+
+\subsection{Théorème chinois}
+
+\theorem{Proposition}{Somme de deux idéaux}{false}{
+    Soit $A$ un anneau commutatif et soient $I$ et $J$ des idéaux de $A$. L'ensemble
+    \[
+    I + J = \{x + y, \quad x \in I, \; y \in J\} \subset A
+    \]
+    est un idéal de $A$. C'est l'idéal engendré par l'ensemble $I \cup J$.
+}
+
+\noindent{\textbf{Preuve :}
+$0_A \in I + J$ et pour $z = x+y, z' = x'+y' \in I+J$ et $a \in A$, $z + az' = (x + ax') + (y + ay') \in I + J$, donc $I + J$ est un idéal par le lemme de caractérisation. De plus, tout idéal contenant $I \cup J$ contient nécessairement $I + J$. \hfill $\square$
+}
+
+\definition{
+    Soit $A$ un anneau commutatif. On dit que deux idéaux $I$ et $J$ de $A$ sont \textbf{comaximaux} si $I + J = A$.
+}
+
+\remark{
+    $I$ et $J$ sont comaximaux si et seulement s'il existe $a \in I$ et $b \in J$ tels que $a + b = 1_A$.
+}
+
+\example{
+    Dans $A = \mathbb{Z}$, pour $I = n\mathbb{Z}$ et $J = m\mathbb{Z}$, on a $n\mathbb{Z} + m\mathbb{Z} = \mathrm{pgcd}(n, m)\mathbb{Z}$. Ainsi $I$ et $J$ sont comaximaux si et seulement si $n$ et $m$ sont premiers entre eux.
+}
+
+\theorem{Lemme}{Comaximalité avec une intersection}{false}{
+    Soit $A$ un anneau commutatif, $n \in \mathbb{N}$ et soient $I_1, \dots, I_{n+1}$ des idéaux de $A$ deux à deux comaximaux. Alors $\bigcap_{i=1}^n I_i$ et $I_{n+1}$ sont comaximaux.
+}
+
+\noindent{\textbf{Preuve :}
+Pour chaque $1 \le i \le n$, il existe $a_i \in I_i$ et $b_i \in I_{n+1}$ tels que $a_i + b_i = 1_A$. En faisant le produit de ces égalités, on obtient $\prod_{i=1}^n (a_i + b_i) = 1_A$, qui se développe en $\prod_{i=1}^n a_i + b = 1_A$ où $b \in I_{n+1}$ (somme de produits contenant chacun au moins un $b_i$) et $\prod_{i=1}^n a_i \in \bigcap_{i=1}^n I_i$. \hfill $\square$
+}
+
+\theorem{Théorème}{Théorème chinois}{false}{
+    Soit $A$ un anneau commutatif, et soient $I_1, \dots, I_n$ des idéaux de $A$ deux à deux comaximaux ($n \ge 2$). Alors pour tout $(a_1, \dots, a_n) \in A^n$, il existe $a \in A$ tel que :
+    \[
+    \forall i \in \{1, \dots, n\}, \quad a - a_i \in I_i
+    \]
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Corollaire}{Version algébrique du théorème chinois}{false}{
+    Soit $A$ un anneau commutatif, et soient $I_1, \dots, I_n$ des idéaux deux à deux comaximaux de $A$. En notant $\pi_i : A \longrightarrow A/I_i$ la projection canonique pour chaque $i$, le morphisme
+    \[
+    \function{f}{A \longrightarrow A/I_1 \times \cdots \times A/I_n}{a \longmapsto (\pi_1(a), \dots, \pi_n(a))}
+    \]
+    est surjectif, et son noyau est égal à $\ker(f) = \bigcap_{i=1}^n I_i$. En particulier, on a l'isomorphisme d'anneaux :
+    \[
+    A/(I_1 \cap \cdots \cap I_n) \simeq A/I_1 \times \cdots \times A/I_n
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+La surjectivité de $f$ traduit directement le théorème chinois, son noyau est $\bigcap_{i=1}^n \ker(\pi_i) = \bigcap_{i=1}^n I_i$, et l'isomorphisme découle du premier théorème d'isomorphisme. \hfill $\square$
+}
+
+\section{Arithmétique dans les anneaux}
+
+\subsection{Divisibilité}
+
+\definition{
+    Soit $A$ un anneau commutatif et soient $a, b \in A$.
+    \begin{itemize}
+        \item On dit que $a$ \textbf{divise} $b$, noté $a \mid b$, s'il existe $x \in A$ tel que $ax = b$ (ce qui équivaut à $(b) \subset (a)$).
+        \item On dit que $a$ et $b$ sont \textbf{associés} s'il existe $u \in A^\times$ tel que $a = bu$. La relation « être associés » est une relation d'équivalence sur $A$.
+    \end{itemize}
+}
+
+\example{
+    \begin{enumerate}
+        \item L'élément $0$ ne divise aucun élément de $A$ à part lui-même.
+        \item $2$ ne divise pas $3$ dans $\mathbb{Z}$, mais il le divise dans $\mathbb{Q}$.
+        \item Dans $\mathbb{Z}[i]$, $1+i$ divise $2$ car $(1+i)(1-i) = 2$, tandis que $2$ ne divise pas $1+i$.
+    \end{enumerate}
+}
+
+\definition{
+    Soit $A$ un anneau commutatif. Un élément $x \in A$ est dit \textbf{irréductible} si $x \neq 0$, $x \notin A^\times$, et pour tout couple $(a, b) \in A^2$ :
+    \[
+    x = ab \Longrightarrow a \in A^\times \text{ ou } b \in A^\times
+    \]
+    Cela revient à dire que $x \neq 0$, $x \notin A^\times$, et que les seuls diviseurs de $x$ sont les éléments $u \in A^\times$ et $xu$ avec $u \in A^\times$.
+}
+
+\remark{
+    Si $x \in A$ est irréductible, alors pour tout $u \in A^\times$, $xu$ est irréductible. Par ailleurs, un entier relatif $n \in \mathbb{Z}$ est irréductible si et seulement si $n = \pm p$ où $p$ est un nombre premier.
+}
+
+\training{
+    \begin{enumerate}
+        \item Soit $\mathcal{O} = \{z \in \mathbb{C}, \; \exists P \in \mathbb{Z}[X] \text{ unitaire}, \; P \neq 0, \; P(z) = 0\}$ l'anneau des entiers algébriques. Démontrer que $\mathcal{O}$ est un sous-anneau intègre de $\mathbb{C}$ qui n'est pas un corps, et que tout élément de $\mathcal{O}$ admet une racine carrée dans $\mathcal{O}$ ; en déduire que $\mathcal{O}$ n'admet aucun élément irréductible.
+        \item Soit $A = \mathbb{Z}[i\sqrt{5}]$. Montrer que $3$, $2 + i\sqrt{5}$ et $2 - i\sqrt{5}$ sont irréductibles dans $A$ et ne sont pas associés deux à deux.
+    \end{enumerate}
+}
+\noindent\carreaux{6}
+
+\theorem{Lemme}{Idéal premier engendré et irréductibilité}{false}{
+    Soit $A$ un anneau commutatif et $x \in A$. Les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $(x)$ est un idéal premier non nul de $A$.
+        \item $x \neq 0$, $x \notin A^\times$, et pour tout $(a, b) \in A^2$, $x \mid ab \Longrightarrow x \mid a \text{ ou } x \mid b$.
+    \end{enumerate}
+    Si de plus $A$ est intègre, ces deux propriétés impliquent que $x$ est irréductible.
+}
+
+\noindent{\textbf{Preuve :}
+L'équivalence entre 1 et 2 résulte directement des définitions d'idéal premier, de divisibilité et du fait que $(x) = A \iff x \in A^\times$. Si $A$ est intègre et $x$ vérifie 2, alors $x = ab \Rightarrow x \mid a$ ou $x \mid b$. Si $a = xu$, alors $x = bxu$, d'où $bu = 1_A$ par intégrité et $b \in A^\times$. \hfill $\square$
+}
+
+\cexample{
+    La réciproque est fausse dans un anneau intègre non principal : dans $A = \mathbb{Z}[i\sqrt{5}]$, l'élément $3$ est irréductible, mais $3 \mid 9 = (2 + i\sqrt{5})(2 - i\sqrt{5})$ alors que $3$ ne divise ni $2 + i\sqrt{5}$ ni $2 - i\sqrt{5}$.
+}
+
+\subsection{pgcd et ppcm}
+
+
+\definition{
+    Soit $A$ un anneau commutatif et soient $a, b \in A$.
+    \begin{itemize}
+        \item On dit que $d \in A$ est un \textbf{pgcd} de $a$ et $b$ si :
+        \begin{enumerate}
+            \item $d \mid a$ et $d \mid b$.
+            \item Pour tout $x \in A$, si $x \mid a$ et $x \mid b$, alors $x \mid d$.
+        \end{enumerate}
+        \item On dit que $m \in A$ est un \textbf{ppcm} de $a$ et $b$ si :
+        \begin{enumerate}
+            \item $a \mid m$ et $b \mid m$.
+            \item Pour tout $x \in A$, si $a \mid x$ et $b \mid x$, alors $m \mid x$.
+        \end{enumerate}
+    \end{itemize}
+}
+
+\remark{
+    \begin{itemize}
+        \item Dans un anneau quelconque, deux éléments peuvent ne pas avoir de pgcd ou de ppcm (par exemple dans $\mathbb{Z}[i\sqrt{5}]$, $9$ et $3(2+i\sqrt{5})$ n'ont pas de pgcd, et $3$ et $2+i\sqrt{5}$ n'ont pas de ppcm).
+        \item Si $a = b = 0$, $0$ est un pgcd de $a$ et $b$. Si $(a, b) \neq (0, 0)$ et qu'un pgcd existe, il est nécessairement non nul.
+    \end{itemize}
+}
+
+\theorem{Lemme}{Unicité à association près du pgcd et du ppcm}{false}{
+    Soit $A$ un anneau commutatif intègre, et soient $a, b \in A$. S'ils admettent un pgcd (respectivement un ppcm), celui-ci est unique à multiplication par un élément inversible près. Autrement dit, l'idéal engendré par un pgcd (ou un ppcm) est unique.
+}
+
+\noindent{\textbf{Preuve :}
+Si $d$ et $d'$ sont deux pgcd de $a$ et $b$, alors $d \mid d'$ et $d' \mid d$, donc $d' = ud$ et $d = vd'$ avec $u, v \in A$. Si $d = 0$, $d' = 0$. Si $d \neq 0$, $d = uvd$ donne $uv = 1_A$ par intégrité, soit $u \in A^\times$. La preuve est analogue pour le ppcm. \hfill $\square$
+}
+
+\definition{
+    Soit $A$ un anneau commutatif. On dit que deux éléments $a$ et $b$ de $A$ sont \textbf{premiers entre eux} si :
+    \[
+    \forall d \in A, \quad (d \mid a \text{ et } d \mid b) \Longrightarrow d \in A^\times
+    \]
+}
+
+\theorem{Lemme}{Caractérisation des éléments premiers entre eux}{false}{
+    Soit $A$ un anneau commutatif et $(a, b) \in A^2$. Les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $a$ et $b$ sont premiers entre eux.
+        \item $a$ et $b$ admettent un pgcd $d$ vérifiant $d \in A^\times$.
+        \item $1$ est un pgcd de $a$ et $b$.
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+$1 \Rightarrow 3$ : $1$ divise $a$ et $b$, et tout diviseur commun est dans $A^\times$ donc divise $1$. $3 \Rightarrow 2$ est immédiat. $2 \Rightarrow 1$ : tout diviseur commun divise $d \in A^\times$, donc est inversible. \hfill $\square$
+}
+
+\training{
+    Démontrer que si deux éléments irréductibles d'un anneau commutatif ne sont pas associés, ils sont premiers entre eux.
+}
+\noindent\carreaux{5}
+
+\subsection{Factorisation dans les anneaux principaux}
+
+\theorem{Proposition}{Existence du pgcd et du ppcm dans un anneau principal}{false}{
+    Soit $A$ un anneau principal et soient $a, b \in A$. Soient $d \in A$ et $m \in A$ tels que
+    \[
+    (a) + (b) = (d) \qquad \text{et} \qquad (a) \cap (b) = (m)
+    \]
+    Alors $d$ est un pgcd de $a$ et $b$, et $m$ est un ppcm de $a$ et $b$.
+}
+
+\noindent{\textbf{Preuve :}
+Comme $A$ est principal, les idéaux $(a)+(b)$ et $(a)\cap(b)$ sont bien engendrés par certains éléments $d$ et $m$. On a $(a) \subset (d)$ et $(b) \subset (d)$, donc $d \mid a$ et $d \mid b$. Si $x \mid a$ et $x \mid b$, alors $(a) \subset (x)$ et $(b) \subset (x)$, d'où $(d) = (a)+(b) \subset (x)$, soit $x \mid d$. De même, $(m) \subset (a)$ et $(m) \subset (b)$ donnent $a \mid m$ et $b \mid m$ ; si $a \mid x$ et $b \mid x$, alors $(x) \subset (a) \cap (b) = (m)$, soit $m \mid x$. \hfill $\square$
+}
+
+\remark{
+    Si $A$ est un anneau principal et $d$ est un pgcd de $a$ et $b$, alors $(d) = (a) + (b)$ assure l'existence de $(u, v) \in A^2$ tel que $au + bv = d$ (\textbf{identité de Bézout}). Lorsque $A$ est euclidien, l'algorithme d'Euclide permet de calculer explicitement $u$ et $v$.
+}
+
+\theorem{Corollaire}{Lemme de Gauss}{false}{
+    Si $A$ est un anneau principal et si $(a, b) \in A^2$ sont premiers entre eux avec $a \neq 0$, alors :
+    \[
+    \forall c \in A, \quad a \mid bc \Longrightarrow a \mid c
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Comme $a$ et $b$ sont premiers entre eux, il existe $u, v \in A$ tels que $au + bv = 1_A$. Alors $c = acu + bcv$ ; comme $a \mid bc$, $a$ divise la somme $acu + bcv = c$. \hfill $\square$
+}
+
+\theorem{Corollaire}{Comaximalité et ppcm dans un anneau principal}{false}{
+    Soit $A$ un anneau principal et $(a, b) \in A^2$. Alors $a$ et $b$ sont premiers entre eux si et seulement si $(a)$ et $(b)$ sont comaximaux. Dans ce cas, un ppcm de $a$ et $b$ est $ab$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $d$ est un pgcd de $a$ et $b$, $(a) + (b) = A \iff (d) = A \iff d \in A^\times \iff a$ et $b$ sont premiers entre eux. De plus, si $x = as = br$ est un multiple commun de $a$ et $b$, alors $a \mid br$, donc $a \mid r$ par le lemme de Gauss, d'où $r = ar'$ et $x = abr'$. \hfill $\square$
+}
+
+\theorem{Corollaire}{Théorème chinois dans un anneau principal}{false}{
+    Soit $A$ un anneau principal. Si $a_1, \dots, a_n \in A$ sont premiers entre eux deux à deux, alors on a l'isomorphisme d'anneaux :
+    \[
+    A/(a_1 \cdots a_n) \simeq A/(a_1) \times \cdots \times A/(a_n)
+    \]
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\example{
+    Dans $A = \mathbb{C}[X]$ (qui est principal), $X+1$ et $X-1$ sont premiers entre eux. Ainsi :
+    \[
+    \mathbb{C}[X]/(X^2 - 1) \simeq \mathbb{C}[X]/(X-1) \times \mathbb{C}[X]/(X+1) \simeq \mathbb{C} \times \mathbb{C}
+    \]
+    puisque le morphisme d'évaluation $P \mapsto P(a)$ de $\mathbb{C}[X]$ dans $\mathbb{C}$ a pour noyau $(X-a)$.
+}
+
+\theorem{Proposition}{Idéal premier non nul dans un anneau principal}{false}{
+    Soit $A$ un anneau principal. Alors tout idéal premier non nul est maximal.
+}
+
+\noindent{\textbf{Preuve :}
+Soit $I = (a)$ un idéal premier non nul ($a \neq 0$) et $J = (b)$ un idéal tel que $I \subset J \subset A$. Alors $a = bu$ avec $u \in A$. Comme $a$ est irréductible (par le lemme sur les idéaux premiers engendrés), $b \in A^\times$ (d'où $J = A$) ou $u \in A^\times$ (d'où $I = J$). \hfill $\square$
+}
+
+\remark{
+    Ce résultat est faux si $A$ n'est pas principal : dans $\mathbb{Z}[X]$, l'idéal $(2)$ est premier, mais non maximal car $(2) \subsetneq (2, X) \subsetneq \mathbb{Z}[X]$.
+}
+
+\theorem{Proposition}{Lemme d'Euclide}{false}{
+    Soit $A$ un anneau principal. Alors $a \in A$ est irréductible si et seulement si $(a)$ est un idéal premier non nul (donc maximal). En particulier, si $a$ est irréductible, alors pour tout $(b, c) \in A^2$ :
+    \[
+    a \mid bc \Longrightarrow a \mid b \text{ ou } a \mid c
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $(a)$ est premier non nul, $a$ est irréductible. Réciproquement, si $a$ est irréductible, $(a) \neq (0)$ et $(a) \neq A$. Si $(a) \subsetneq J = (b) \subsetneq A$, alors $a = bu$ avec $b \notin A^\times$ et $u \notin A^\times$, ce qui est absurde ; donc $(a)$ est maximal, donc premier. \hfill $\square$
+}
+
+\theorem{Corollaire}{Corps quotient par un irréductible}{false}{
+    Soit $A$ un anneau principal qui n'est pas un corps. Alors $a \in A$ est irréductible si et seulement si $(a)$ est un idéal maximal, c'est-à-dire si et seulement si $A/(a)$ est un corps.
+}
+
+\remark{
+    En particulier, pour tout corps $K$, si $P$ est irréductible dans $K[X]$, alors $K[X]/(P)$ est un corps. Par exemple, $\mathbb{R}[X]/(X^2 + 1)$ est un corps (isomorphe à $\mathbb{C}$).
+}
+
+\theorem{Lemme}{Existence d'un diviseur irréductible}{false}{
+    Soit $A$ un anneau principal. Alors tout élément non nul et non inversible possède un diviseur irréductible. En particulier, tout anneau principal qui n'est pas un corps possède au moins un élément irréductible.
+}
+
+\noindent{\textbf{Preuve :}
+Si $a \in A \setminus (\{0\} \cup A^\times)$, alors $(0) \subsetneq (a) \subsetneq A$. Par le théorème de Krull, il existe un idéal maximal $I = (x)$ contenant $(a)$. Comme $I$ est maximal, $x$ est irréductible et $x \mid a$. \hfill $\square$
+}
+
+\theorem{Théorème}{Décomposition en facteurs irréductibles dans un anneau principal}{false}{
+    Soit $A$ un anneau principal. Alors tout élément non nul $a \in A$ peut s'écrire
+    \[
+    a = u p_1 \cdots p_r
+    \]
+    où $u \in A^\times$ et chaque $p_i$ est irréductible. De plus, cette écriture est unique à permutation et association des facteurs près : si $a = u' p'_1 \cdots p'_s$, alors $r = s$ et il existe $\sigma \in \mathfrak{S}_r$ telle que pour tout $1 \le i \le r$, $p_i$ et $p'_{\sigma(i)}$ sont associés.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\definition{
+    Soit $A$ un anneau commutatif intègre. On dit que $A$ est \textbf{factoriel} s'il vérifie les conclusions du théorème précédent, c'est-à-dire que tout élément non nul de $A$ se décompose en produit d'un inversible et d'éléments irréductibles, de manière unique à permutation et association près.
+}
+
+\remark{
+    Tout anneau principal est factoriel, mais la réciproque est fausse : $\mathbb{Z}[X]$ n'est pas principal, mais il est factoriel.
+}
+
+\theorem{Proposition}{Propriétés arithmétiques des anneaux factoriels}{false}{
+    Soit $A$ un anneau factoriel. Alors :
+    \begin{enumerate}
+        \item Pour tout $a \in A$, si $a$ est irréductible, alors $(a)$ est un idéal premier.
+        \item $A$ vérifie le \textbf{lemme d'Euclide} : si $a \in A$ est irréductible et $a \mid bc$, alors $a \mid b$ ou $a \mid c$.
+        \item $A$ vérifie le \textbf{lemme de Gauss} : si $a, b, c \in A \setminus \{0\}$ et si $a$ et $b$ n'ont pas de facteurs irréductibles communs, alors $a \mid bc \Longrightarrow a \mid c$.
+    \end{enumerate}
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\section{L'anneau $\mathbb{Z}/n\mathbb{Z}$}
+
+Pour tout $n \in \mathbb{N}^*$, $n\mathbb{Z}$ est un idéal de $\mathbb{Z}$, et l'anneau quotient $\mathbb{Z}/n\mathbb{Z}$ possède les propriétés remarquables suivantes.
+
+\theorem{Proposition}{Éléments inversibles et diviseurs de zéro de $\mathbb{Z}/n\mathbb{Z}$}{false}{
+    Soient $n \in \mathbb{N}^*$ et $m \in \mathbb{Z}$. Alors $\overline{m} \in \mathbb{Z}/n\mathbb{Z}$ est soit nul, soit inversible, soit diviseur de zéro. De plus :
+    \[
+    \overline{m} \in (\mathbb{Z}/n\mathbb{Z})^\times \Longleftrightarrow \mathrm{pgcd}(m, n) = 1
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+$\overline{m} \in (\mathbb{Z}/n\mathbb{Z})^\times \iff \exists p \in \mathbb{Z}, \; mp \equiv 1 \pmod{n} \iff \exists (p, q) \in \mathbb{Z}^2, \; mp - nq = 1 \iff \mathrm{pgcd}(m, n) = 1$ par le théorème de Bézout. Si $\overline{m}$ n'est ni nul ni inversible, alors $d = \mathrm{pgcd}(m, n) > 1$ et $n = dr$ avec $1 \le r < n$ (donc $\overline{r} \neq \overline{0}$). Comme $d = mp + nq$, on a $mpr = dr - nqr = n(1 - qr) \in n\mathbb{Z}$, d'où $\overline{m} \cdot \overline{pr} = \overline{0}$ (avec $\overline{r} \neq \overline{0}$, et si $\overline{pr} = \overline{0}$, alors $n \mid pr$ et $m \cdot (pr) \in n\mathbb{Z}$, ou plus simplement $m \cdot r = (m/d) dr = (m/d)n \in n\mathbb{Z}$ avec $\overline{r} \neq \overline{0}$), donc $\overline{m}$ est diviseur de zéro. \hfill $\square$
+}
+
+\theorem{Proposition}{Caractérisation des corps $\mathbb{Z}/n\mathbb{Z}$}{false}{
+    L'anneau $\mathbb{Z}/n\mathbb{Z}$ est un corps si et seulement si $n$ est premier. Si $n \ge 2$ n'est pas premier, alors $\mathbb{Z}/n\mathbb{Z}$ contient des diviseurs de zéro.
+}
+
+\noindent{\textbf{Preuve :}
+Si $n$ est premier, $n\mathbb{Z}$ est premier donc maximal dans $\mathbb{Z}$, d'où $\mathbb{Z}/n\mathbb{Z}$ est un corps. Si $n \ge 2$ n'est pas premier, $n = pq$ avec $2 \le p, q < n$, donc $\overline{p}\overline{q} = \overline{0}$ avec $\overline{p} \neq \overline{0}$ et $\overline{q} \neq \overline{0}$. \hfill $\square$
+}
+
+\definition{
+    Soit $A$ un anneau. Un élément $x \in A$ est dit \textbf{nilpotent} s'il existe $\alpha \in \mathbb{N}^*$ tel que $x^\alpha = 0_A$. Tout élément nilpotent non nul est un diviseur de zéro.
+}
+
+\theorem{Proposition}{Éléments nilpotents de $\mathbb{Z}/n\mathbb{Z}$}{false}{
+    Soient $n \in \mathbb{N}^*$ et $\overline{p} \in \mathbb{Z}/n\mathbb{Z}$. Alors $\overline{p}$ est nilpotent si et seulement si tout diviseur premier de $n$ divise $p$.
+}
+
+\noindent{\textbf{Preuve :}
+Écrivons $n = \prod_{i=1}^r q_i^{\alpha_i}$ avec les $q_i$ premiers distincts et $\alpha_i \in \mathbb{N}^*$. Si chaque $q_i$ divise $p$, alors $p = q_0 \prod_{i=1}^r q_i$, donc en posant $\alpha = \max_{1 \le i \le r} \alpha_i$, $n \mid p^\alpha$, soit $\overline{p}^\alpha = \overline{0}$. Réciproquement, si $\overline{p}^\alpha = \overline{0}$, alors $n \mid p^\alpha$, donc chaque $q_i$ divise $p^\alpha$, et par le lemme d'Euclide chaque $q_i$ divise $p$. \hfill $\square$
+}
+
+\theorem{Théorème}{Théorème chinois — cas des entiers}{false}{
+    Soient $n_1, \dots, n_r$ des entiers naturels non nuls premiers entre eux deux à deux. En notant $\pi_i : \mathbb{Z} \longrightarrow \mathbb{Z}/n_i\mathbb{Z}$ la projection canonique pour chaque $i \in \{1, \dots, r\}$, le morphisme
+    \[
+    \function{f}{\mathbb{Z} \longrightarrow \mathbb{Z}/n_1\mathbb{Z} \times \cdots \times \mathbb{Z}/n_r\mathbb{Z}}{a \longmapsto (\pi_1(a), \dots, \pi_r(a))}
+    \]
+    est surjectif, et son noyau est égal à $\ker(f) = n_1 \cdots n_r \mathbb{Z}$. En particulier, on a l'isomorphisme d'anneaux :
+    \[
+    \mathbb{Z}/(n_1 \cdots n_r \mathbb{Z}) \simeq \mathbb{Z}/n_1\mathbb{Z} \times \cdots \times \mathbb{Z}/n_r\mathbb{Z}
+    \]
+}
+
+\newpage
+\tableofcontents
+
+\section*{Crédits}
+Ce cours est basé sur le polycopié de Xavier Blanc, professeur à l'Université Paris Cité. Assurez-vous de citer correctement la source si vous utilisez ce cours dans vos travaux.\\\\
+Merci à Laurent Cai pour les preuves et la relecture attentive du présent document. Gemini Hydrogen 4 a été utilisé pour mettre en forme ce cours.\\\\
+Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
+Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+
+\end{document}

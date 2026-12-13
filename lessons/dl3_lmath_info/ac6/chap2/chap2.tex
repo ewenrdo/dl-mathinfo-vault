@@ -1,0 +1,535 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{../../../../components/mathtex}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{amsfonts, amsmath, amssymb}
+\usepackage{ccicons}
+\usepackage{caption}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{DL3 Math-Info AC6}
+\fancyhead[C]{Anneaux et corps}
+\fancyhead[R]{2026-2027}
+\fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Chapitre 2 : Anneaux de polynômes}
+
+\noindent\textbf{Cadre de travail :} Dans tout ce chapitre, $A$ désigne un anneau unitaire, supposé commutatif sauf mention contraire, et $A^\times$ désigne l'ensemble de ses éléments inversibles.
+
+\section{Définitions et premières propriétés}
+
+\definition{
+    Soit $A$ un anneau commutatif unitaire. On appelle \textbf{polynôme} à une indéterminée et à coefficients dans $A$ toute suite $P = (a_n)_{n \in \mathbb{N}}$ d'éléments de $A$ tous nuls à partir d'un certain rang.\\
+    L'ensemble des polynômes à coefficients dans $A$, noté $A[X]$, est muni des lois d'addition, de multiplication et de multiplication externe suivantes : pour $P = (a_n)_{n \in \mathbb{N}} \in A[X]$, $Q = (b_n)_{n \in \mathbb{N}} \in A[X]$ et $\lambda \in A$,
+    \begin{itemize}
+        \item $P + Q = (a_n + b_n)_{n \in \mathbb{N}}$,
+        \item $PQ = (c_n)_{n \in \mathbb{N}}$, où $\displaystyle c_n = \sum_{k=0}^n a_k b_{n-k}$,
+        \item $\lambda P = (\lambda a_n)_{n \in \mathbb{N}}$.
+    \end{itemize}
+}
+
+\theorem{Proposition}{Stabilité des opérations sur $A[X]$}{false}{
+    Soit $A$ un anneau commutatif unitaire, et soient $P, Q \in A[X]$ et $\lambda \in A$. Alors $P+Q$, $PQ$ et $\lambda P$ sont des éléments de $A[X]$.
+}
+
+\noindent{\textbf{Preuve :}
+Il existe $N \in \mathbb{N}$ tel que $\forall n \ge N, \; a_n = b_n = 0$. Alors pour $n \ge N$, $a_n + b_n = 0$ et $\lambda a_n = 0$. De plus, pour $n \ge 2N$,
+\[
+c_n = \sum_{k=0}^{N-1} a_k b_{n-k} + \sum_{k=N}^n a_k b_{n-k} = \sum_{j=n-N+1}^n a_{n-j} b_j + \sum_{k=N}^n a_k b_{n-k}
+\]
+Dans la première somme, $j \ge n - N + 1 \ge N + 1$ donc $b_j = 0$ ; dans la seconde, $k \ge N$ donc $a_k = 0$. Ainsi $c_n = 0$ pour tout $n \ge 2N$, d'où $PQ \in A[X]$. \hfill $\square$
+}
+
+\theorem{Corollaire}{Structure d'anneau de $A[X]$}{false}{
+    Soit $A$ un anneau commutatif unitaire. L'ensemble $A[X]$ muni de l'addition et de la multiplication définies ci-dessus est un anneau commutatif. L'élément neutre pour l'addition est la suite nulle $0$, et l'élément neutre pour la multiplication est la suite $1 = (1, 0, 0, \dots)$.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\vocabulary{
+    Pour tout $k \in \mathbb{N}$, on pose l'indéterminée à la puissance $k$ :
+    \[
+    X^k = (0, \dots, 0, 1, 0, \dots)
+    \]
+    où le $1$ est situé à la $(k+1)$-ième place, avec la convention $X^0 = 1$. On vérifie que $X^k X^j = X^{k+j}$, ce qui permet d'écrire tout polynôme sous la forme polynomiale usuelle (somme finie) :
+    \[
+    P = (a_n)_{n \in \mathbb{N}} = \sum_{n \in \mathbb{N}} a_n X^n
+    \]
+}
+
+\definition{
+    \begin{itemize}
+        \item Soit $P = \sum_{n \in \mathbb{N}} a_n X^n \in A[X]$. On appelle \textbf{degré} de $P$, noté $\deg(P)$, l'entier :
+        \[
+        \deg(P) = \max \{ n \in \mathbb{N}, \quad a_n \neq 0 \}
+        \]
+        avec la convention pour le polynôme nul $\deg(0) = -\infty$.
+        \item Un polynôme $P$ non nul est dit \textbf{unitaire} si le coefficient de son terme de plus haut degré (appelé \textbf{coefficient dominant}) est égal à $1_A$.
+    \end{itemize}
+}
+
+\theorem{Proposition}{Degré d'un produit et intégrité de $A[X]$}{false}{
+    Soit $A$ un anneau commutatif unitaire et intègre. Alors pour tout couple $(P, Q) \in A[X]^2$ :
+    \[
+    \deg(PQ) = \deg(P) + \deg(Q)
+    \]
+    De plus, l'anneau $A[X]$ est intègre.
+}
+
+\noindent{\textbf{Preuve :}
+Si $P = 0$ ou $Q = 0$, l'égalité devient $-\infty = -\infty$. Sinon, posons $n = \deg(P)$ et $m = \deg(Q)$ avec $a_n \neq 0$ et $b_m \neq 0$. Le terme de plus haut degré de $PQ$ est $a_n b_m X^{n+m}$. Comme $A$ est intègre, $a_n b_m \neq 0$, d'où $\deg(PQ) = n + m \in \mathbb{N}$, ce qui implique aussi $PQ \neq 0$. \hfill $\square$
+}
+
+\remark{
+    Si $A$ n'est pas intègre, on a seulement l'inégalité $\deg(PQ) \le \deg(P) + \deg(Q)$.
+}
+
+\theorem{Proposition}{Inversibles de $A[X]$ lorsque $A$ est intègre}{false}{
+    Soit $A$ un anneau commutatif unitaire et intègre. Les éléments inversibles de $A[X]$ sont exactement les polynômes constants de la forme $P = a$, où $a \in A^\times$ :
+    \[
+    (A[X])^\times = A^\times
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $PQ = 1$, alors $\deg(P) + \deg(Q) = 0$ par intégrité de $A$. Ni $P$ ni $Q$ n'étant nul, $\deg(P) = \deg(Q) = 0$, donc $P = a \in A$ et $Q = b \in A$ avec $ab = 1_A$, soit $a \in A^\times$. \hfill $\square$
+}
+
+\training{
+    Démontrer par un contre-exemple que la proposition précédente n'est plus vraie si $A$ n'est pas intègre (par exemple dans $(\mathbb{Z}/4\mathbb{Z})[X]$).
+}
+\noindent\carreaux{4}
+
+\remark{
+    En itérant la construction de l'anneau des polynômes à partir de $A$, on définit l'anneau des polynômes à deux indéterminées $A[X, Y] = (A[X])[Y]$, puis à $n$ indéterminées $A[X_1, \dots, X_n]$.
+}
+
+\section{Division euclidienne}
+\subsection{Divisibilité dans $A[X]$}
+\definition{
+    Soient $P$ et $Q$ deux éléments de $A[X]$. On dit que $P$ \textbf{divise} $Q$, et on note $P \mid Q$, s'il existe $R \in A[X]$ tel que $Q = PR$.
+}
+
+\example{
+    Dans $\mathbb{Z}[X]$, pour tout $n \in \mathbb{N}^*$, le polynôme $X - 1$ divise $X^n - 1$, car :
+    \[
+    X^n - 1 = (X - 1)(1 + X + X^2 + \cdots + X^{n-1})
+    \]
+}
+
+\theorem{Proposition}{Propriétés élémentaires de la divisibilité dans $A[X]$}{false}{
+    Soit $A$ un anneau commutatif intègre, et soient $P, Q, R, S \in A[X]$. Alors :
+    \begin{enumerate}
+        \item Si $P \mid Q$ et $Q \mid R$, alors $P \mid R$.
+        \item Si $P \mid Q$ et $P \mid R$, alors $P \mid (Q+R)$.
+        \item Si $P \mid Q$ et $Q \neq 0$, alors $\deg(P) \le \deg(Q)$.
+        \item Si $P \mid Q$ et $R \mid S$, alors $PR \mid QS$.
+        \item Si $P \mid Q$, alors pour tout $n \in \mathbb{N}^*$, $P^n \mid Q^n$.
+        \item Si $P \mid Q$ et $Q \mid P$, alors il existe $a \in A^\times$ tel que $P = aQ$ ($P$ et $Q$ sont associés).
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+Les cinq premiers points découlent immédiatement de la définition et de la formule du degré d'un produit. Pour le point 6, $P = QR$ et $Q = PS$ donnent $Q = QRS$. Si $Q = 0$, $P = 0$ ; sinon, par intégrité de $A[X]$, $RS = 1$, donc $R = a \in (A[X])^\times = A^\times$. \hfill $\square$
+}
+
+\theorem{Théorème}{Division euclidienne des polynômes}{false}{
+    Soit $A$ un anneau commutatif unitaire. Soient $P$ et $S$ deux éléments de $A[X]$ tels que le coefficient dominant de $S$ est inversible dans $A$. Alors il existe $Q, R \in A[X]$ tels que :
+    \[
+    P = QS + R \qquad \text{avec } \deg(R) < \deg(S)
+    \]
+    Les polynômes $Q$ et $R$ sont appelés respectivement le \textbf{quotient} et le \textbf{reste} de la division euclidienne de $P$ par $S$. Si de plus $A$ est intègre, le couple $(Q, R)$ est unique.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Théorème}{Structure euclidienne de $K[X]$}{false}{
+    Soit $K$ un corps. Alors l'anneau $K[X]$ est euclidien pour le stathme $\delta(P) = \deg(P)$.
+}
+
+\noindent{\textbf{Preuve :}
+$K[X]$ est intègre car $K$ est un corps. Pour tout $S \in K[X] \setminus \{0\}$, son coefficient dominant est dans $K^\times$, donc le théorème de division euclidienne s'applique à tout couple $(P, S)$ avec $S \neq 0$, et $\deg(R) < \deg(S)$ équivaut à $R = 0$ ou $\delta(R) < \delta(S)$. \hfill $\square$
+}
+
+\theorem{Corollaire}{Caractère principal de $K[X]$}{false}{
+    Soit $K$ un corps. Alors l'anneau $K[X]$ est principal. En particulier, pour tout idéal non nul $I$ de $K[X]$, il existe un unique polynôme unitaire $P \in K[X]$ tel que $I = (P)$.
+}
+
+\noindent{\textbf{Preuve :}
+Comme tout anneau euclidien est principal (Chapitre 1), $K[X]$ est principal. Si $I \neq \{0\}$, $I = (P_0)$ avec $P_0 \neq 0$ de coefficient dominant $a_n \in K^\times$ ; alors $P = a_n^{-1} P_0$ est unitaire et engendre $I$. Si $P$ et $Q$ sont deux générateurs unitaires de $I$, ils sont associés donc $P = aQ$ avec $a \in K^\times$, et l'égalité des coefficients dominants donne $a = 1$, soit $P = Q$. \hfill $\square$
+}
+
+\training{
+    \begin{enumerate}
+        \item Soit $A = \mathbb{Z}[X]$ et $I = (2, X)$. Démontrer que $I = \{P \in \mathbb{Z}[X], \; P(0) \in 2\mathbb{Z}\}$ et en déduire que $I$ n'est pas principal.
+        \item Réciproquement, soit $A$ un anneau commutatif tel que $A[X]$ soit principal. En considérant l'idéal $I = (a, X)$ pour $a \in A \setminus \{0\}$, montrer que $A$ est un corps.
+    \end{enumerate}
+}
+\noindent\carreaux{5}
+
+\subsection{Plus grand commun diviseur, plus petit commun multiple}
+
+\definition{
+    Soit $A$ un anneau commutatif unitaire.
+    \begin{itemize}
+        \item Un polynôme non nul $P \in A[X]$ est dit \textbf{irréductible} s'il n'est pas inversible et si pour tous $Q, R \in A[X]$, l'égalité $P = QR$ implique que $Q$ ou $R$ est inversible.
+        \item Sur un corps $K$, un polynôme $P \in K[X]$ non nul est dit \textbf{réductible} s'il n'est ni inversible (i.e. $\deg(P) \ge 1$) ni irréductible.
+    \end{itemize}
+}
+
+\example{
+    \begin{itemize}
+        \item Le polynôme constant $P = 3$ est inversible dans $\mathbb{Q}[X]$ (donc non irréductible), mais il est irréductible dans $\mathbb{Z}[X]$.
+        \item Le polynôme $P = X^2 + 1$ est irréductible dans $\mathbb{R}[X]$, mais il est réductible dans $\mathbb{C}[X]$ puisque $X^2 + 1 = (X - i)(X + i)$.
+    \end{itemize}
+}
+
+\definition{
+    Soit $K$ un corps et soient $P_1, \dots, P_n \in K[X]$ non tous nuls.
+    \begin{itemize}
+        \item Puisque $K[X]$ est principal, l'idéal $(P_1) + \cdots + (P_n) = \left\{\sum_{i=1}^n A_i P_i, \; A_i \in K[X]\right\}$ est engendré par un unique polynôme unitaire $P$, appelé le \textbf{plus grand commun diviseur (PGCD)} de $P_1, \dots, P_n$ et noté $\mathrm{pgcd}(P_1, \dots, P_n)$.
+        \item De même, l'idéal $(P_1) \cap \cdots \cap (P_n)$ est engendré par un unique polynôme unitaire $Q$, appelé le \textbf{plus petit commun multiple (PPCM)} de $P_1, \dots, P_n$ et noté $\mathrm{ppcm}(P_1, \dots, P_n)$.
+    \end{itemize}
+}
+
+\theorem{Proposition}{Propriétés du PGCD de deux polynômes}{false}{
+    Soit $K$ un corps, et soient $P, Q \in K[X]$ non tous nuls. Alors :
+    \begin{enumerate}
+        \item $\mathrm{pgcd}(P, Q)$ divise à la fois $P$ et $Q$.
+        \item Il existe un couple de polynômes $(U, V) \in K[X]^2$ tel que $PU + QV = \mathrm{pgcd}(P, Q)$.
+        \item Si $D \in K[X]$ divise $P$ et $Q$, alors $D$ divise $\mathrm{pgcd}(P, Q)$.
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+En posant $I = (P) + (Q) = (\mathrm{pgcd}(P, Q))$, on a $P, Q \in I$ donc $\mathrm{pgcd}(P, Q)$ divise $P$ et $Q$. De plus, $\mathrm{pgcd}(P, Q) \in I$ s'écrit $PU + QV$ avec $U, V \in K[X]$, d'où tout diviseur commun $D$ de $P$ et $Q$ divise $PU + QV = \mathrm{pgcd}(P, Q)$. \hfill $\square$
+}
+
+\definition{
+    Soit $K$ un corps et $(P, Q) \in K[X]^2$. On dit que $P$ et $Q$ sont \textbf{premiers entre eux} si $\mathrm{pgcd}(P, Q) = 1$, c'est-à-dire si leurs seuls diviseurs communs sont les polynômes constants non nuls.
+}
+
+\theorem{Proposition}{Polynômes irréductibles non associés}{false}{
+    Soit $K$ un corps. Si $P$ et $Q$ sont deux polynômes irréductibles de $K[X]$ qui ne sont pas associés, alors $P$ et $Q$ sont premiers entre eux.
+}
+
+\noindent{\textbf{Preuve :}
+Si $D = \mathrm{pgcd}(P, Q) \neq 1$, alors $\deg(D) \ge 1$ et $D$ divise $P$ et $Q$. Comme $P$ et $Q$ sont irréductibles, $D$ est associé à $P$ et à $Q$, donc $P$ et $Q$ sont associés par transitivité, ce qui est absurde. \hfill $\square$
+}
+
+\example{
+    Pour tous $\lambda \neq \mu \in K$, les polynômes $X - \lambda$ et $X - \mu$ sont irréductibles et non associés, donc premiers entre eux.
+}
+
+\method{Algorithme d'Euclide pour calculer le PGCD de deux polynômes}{
+    Pour calculer $\mathrm{pgcd}(A, B)$ avec $\deg(B) \le \deg(A)$ et $B \neq 0$, on effectue les divisions euclidiennes successives :
+    \[
+    \begin{aligned}
+        A &= B Q_1 + R_1, \quad \deg(R_1) < \deg(B) \\
+        B &= R_1 Q_2 + R_2, \quad \deg(R_2) < \deg(R_1) \\
+        &\;\;\vdots \\
+        R_{k-2} &= R_{k-1} Q_k + R_k, \quad \deg(R_k) < \deg(R_{k-1}) \\
+        R_{k-1} &= R_k Q_{k+1} + 0
+    \end{aligned}
+    \]
+    La suite des degrés étant strictement décroissante, l'algorithme termine. Le dernier reste non nul $R_k$, divisé par son coefficient dominant pour le rendre unitaire, est égal à $\mathrm{pgcd}(A, B)$. En remontant les égalités, on obtient explicitement une identité de Bézout $AU + BV = \mathrm{pgcd}(A, B)$.
+}
+
+\theorem{Théorème}{Théorème de Bézout}{false}{
+    Soit $K$ un corps. Soient $P$ et $Q$ deux éléments non nuls de $K[X]$. Alors $P$ et $Q$ sont premiers entre eux si et seulement s'il existe $(U, V) \in K[X]^2$ tels que :
+    \[
+    PU + QV = 1
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $\mathrm{pgcd}(P, Q) = 1$, l'existence de $(U, V)$ provient de la proposition précédente. Réciproquement, si $PU + QV = 1$, alors $1 \in (P) + (Q)$, donc $(P) + (Q) = K[X] = (1)$, soit $\mathrm{pgcd}(P, Q) = 1$. \hfill $\square$
+}
+
+\theorem{Proposition}{Lemme de Gauss}{false}{
+    Soit $K$ un corps, et soient $A, B, C$ trois éléments non nuls de $K[X]$ tels que $\mathrm{pgcd}(A, B) = 1$. Si $A \mid BC$, alors $A \mid C$.
+}
+
+\noindent{\textbf{Preuve :}
+On a $BC = AP$ et $AU + BV = 1$, d'où $C = AUC + BVC = AUC + APV = A(UC + PV)$, soit $A \mid C$. \hfill $\square$
+}
+
+\theorem{Proposition}{Lemme d'Euclide}{false}{
+    Soit $K$ un corps, et soient $A, B, C$ trois éléments non nuls de $K[X]$. Si $A$ est irréductible et si $A \mid BC$, alors $A \mid B$ ou $A \mid C$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $A \nmid B$, alors $D = \mathrm{pgcd}(A, B)$ est un diviseur strict de $A$ irréductible, donc $D = 1$. Le lemme de Gauss donne alors $A \mid C$. \hfill $\square$
+}
+
+\training{
+    Démontrer que si $\lambda \neq \mu \in K$, alors pour tout couple d'entiers $(n, m) \in \mathbb{N}^* \times \mathbb{N}^*$, les polynômes $(X - \lambda)^n$ et $(X - \mu)^m$ sont premiers entre eux.
+}
+\noindent\carreaux{15}
+
+\section{Décomposition en facteurs irréductibles}
+
+\theorem{Théorème}{Factorisation des polynômes dans $K[X]$}{false}{
+    Soit $K$ un corps, et soit $P \in K[X]$ un polynôme non nul. Alors $P$ se décompose de manière unique sous la forme :
+    \[
+    P = \alpha P_1^{\alpha_1} P_2^{\alpha_2} \cdots P_m^{\alpha_m}
+    \]
+    où $\alpha \in K^\times$ est le coefficient dominant de $P$, les $\alpha_i \in \mathbb{N}^*$, et les $P_i$ sont des polynômes deux à deux distincts, unitaires et irréductibles dans $K[X]$.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Proposition}{Caractérisation des diviseurs via la factorisation}{false}{
+    Soit $K$ un corps, et soient $P, Q$ deux éléments non nuls de $K[X]$. On suppose que $P$ se décompose sous la forme
+    \[
+    P = \alpha P_1^{\alpha_1} P_2^{\alpha_2} \cdots P_m^{\alpha_m}
+    \]
+    Alors $Q \mid P$ si et seulement si $Q$ est de la forme
+    \[
+    Q = \beta P_1^{\beta_1} P_2^{\beta_2} \cdots P_m^{\beta_m}
+    \]
+    avec $\beta \in K^\times$ et $0 \le \beta_i \le \alpha_i$ pour tout $i \in \{1, \dots, m\}$.
+}
+
+\noindent{\textbf{Preuve :}
+Le sens réciproque est immédiat. Inversement, si $P = QR$, les facteurs irréductibles unitaires de $Q$ et $R$ divisent $P$ donc figurent parmi $P_1, \dots, P_m$, et l'unicité de la décomposition en facteurs irréductibles impose $\alpha_i = \beta_i + \gamma_i$ avec $\gamma_i \ge 0$, d'où $\beta_i \le \alpha_i$. \hfill $\square$
+}
+
+\section{Fonctions polynomiales}
+
+\definition{
+    Soit $K$ un corps, et soit $P = \sum_{j=0}^n a_j X^j \in K[X]$. On appelle \textbf{fonction polynomiale} associée à $P$ l'application $f_P : K \longrightarrow K$ définie par :
+    \[
+    \forall x \in K, \quad f_P(x) = \sum_{j=0}^n a_j x^j
+    \]
+}
+
+\attention{
+    Il ne faut pas confondre le polynôme formel $P$ et sa fonction polynomiale associée $f_P$. Par exemple, sur le corps fini $K = \mathbb{Z}/3\mathbb{Z}$, le polynôme $P = X^3 - X$ est non nul, mais sa fonction polynomiale vérifie $f_P(\overline{0}) = \overline{0}$, $f_P(\overline{1}) = \overline{0}$ et $f_P(\overline{2}) = \overline{8} - \overline{2} = \overline{0}$, et est donc identiquement nulle. Par abus de notation, on notera souvent $P(x)$ au lieu de $f_P(x)$.
+}
+
+\theorem{Proposition}{Morphisme d'évaluation}{false}{
+    L'application de $K[X]$ dans l'anneau $K^K$ des fonctions de $K$ dans lui-même qui à $P$ associe $f_P$ est un morphisme d'anneaux : pour tous $P, Q \in K[X]$, $f_{P+Q} = f_P + f_Q$, $f_{PQ} = f_P f_Q$ et $f_1 = \mathbf{1}_K$.
+}
+
+\noindent{\textbf{Preuve :}
+La vérification découle directement de la définition des lois d'addition et de multiplication sur $K[X]$ et de la distributivité dans $K$. \hfill $\square$
+}
+
+\definition{
+    Soit $K$ un corps et $P \in K[X]$. On dit que $a \in K$ est une \textbf{racine} de $P$ si $f_P(a) = 0$.
+}
+
+\theorem{Proposition}{Factorisation par $(X-a)$}{false}{
+    Soit $K$ un corps et $P \in K[X]$. L'élément $a \in K$ est une racine de $P$ si et seulement si $(X - a)$ divise $P$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $P = (X - a)Q$, alors $f_P(a) = (a - a)f_Q(a) = 0$. Réciproquement, la division euclidienne de $P$ par $X - a$ s'écrit $P = (X - a)Q + R$ avec $\deg(R) < 1$, donc $R = b \in K$ est constant. En évaluant en $a$, $0 = f_P(a) = b$, donc $R = 0$ et $(X - a) \mid P$. \hfill $\square$
+}
+
+\definition{
+    Soit $K$ un corps, $P \in K[X]$ non nul, et $a \in K$ une racine de $P$. On dit que $a$ est de \textbf{multiplicité} $k \in \mathbb{N}^*$ si $(X - a)^k$ divise $P$ et $(X - a)^{k+1}$ ne divise pas $P$, c'est-à-dire s'il existe $Q \in K[X]$ tel que :
+    \[
+    P = (X - a)^k Q \qquad \text{avec } f_Q(a) \neq 0
+    \]
+}
+
+\definition{
+    Soit $A$ un anneau commutatif unitaire et $P = \sum_{i=0}^n a_i X^i \in A[X]$. On appelle \textbf{polynôme dérivé} de $P$ le polynôme $P'$ défini par :
+    \[
+    P' = \sum_{i=1}^n i a_i X^{i-1}
+    \]
+    On définit par récurrence les dérivées successives $P^{(k+1)} = (P^{(k)})'$ pour tout $k \in \mathbb{N}$ (avec $P^{(0)} = P$).
+}
+
+\remark{
+    Pour tous polynômes $P, Q \in A[X]$, on a $(P+Q)' = P' + Q'$ et $(PQ)' = P'Q + PQ'$. Si $A$ est intègre de caractéristique nulle, $\deg(P') = \deg(P) - 1$ dès que $\deg(P) \ge 1$.
+}
+
+\theorem{Proposition}{Caractérisation de la multiplicité par les dérivées}{false}{
+    Soit $P \in K[X]$, avec $K = \mathbb{R}$ ou $\mathbb{C}$. Les trois propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $a$ est racine de $P$ de multiplicité $k$.
+        \item $P = (X - a)^k Q$, où $Q \in K[X]$ vérifie $Q(a) \neq 0$.
+        \item $P^{(j)}(a) = 0$ pour tout $j \in \{0, \dots, k-1\}$, et $P^{(k)}(a) \neq 0$.
+    \end{enumerate}
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Théorème}{Factorisation par les racines distinctes et majoration du nombre de racines}{false}{
+    Soit $K$ un corps, et soient $\alpha_1, \dots, \alpha_r$ des racines deux à deux distinctes de $P \in K[X] \setminus \{0\}$, de multiplicités respectives $k_1, \dots, k_r \in \mathbb{N}^*$. Alors il existe $Q \in K[X]$ tel que :
+    \[
+    P = (X - \alpha_1)^{k_1} \cdots (X - \alpha_r)^{k_r} Q \qquad \text{avec } \forall i \in \{1, \dots, r\}, \; Q(\alpha_i) \neq 0
+    \]
+    En particulier, $\deg(P) \ge k_1 + \cdots + k_r$, donc un polynôme non nul de degré $n$ admet au plus $n$ racines (comptées avec multiplicité).
+}
+
+\noindent{\textbf{Preuve :}
+Comme les facteurs $(X - \alpha_i)^{k_i}$ sont premiers entre eux deux à deux et divisent tous $P$, leur produit divise $P$ par applications successives du lemme de Gauss. L'inégalité sur les degrés découle de $\deg(P) = \sum_{i=1}^r k_i + \deg(Q)$ avec $Q \neq 0$. \hfill $\square$
+}
+
+\remark{
+    Ce résultat est faux sur un anneau non intègre : dans $\mathbb{Z}/8\mathbb{Z}$, le polynôme $P = \overline{4}X$ de degré $1$ admet au moins deux racines ($\overline{0}$ et $\overline{2}$).
+}
+
+\theorem{Corollaire}{Identification entre polynômes et fonctions polynomiales sur un corps infini}{false}{
+    Soit $K$ un corps infini. Alors le morphisme d'anneaux $P \longmapsto f_P$ de $K[X]$ dans $K^K$ est injectif.
+}
+
+\noindent{\textbf{Preuve :}
+Si $f_P = 0$ avec $P \neq 0$ de degré $n$, alors $P$ admettrait une infinité de racines (en particulier $n+1$ racines distinctes puisque $K$ est infini), ce qui contredit le théorème précédent. \hfill $\square$
+}
+
+\remark{
+    Si $K$ est un corps fini, ce morphisme n'est jamais injectif : le polynôme non nul $P = \prod_{\alpha \in K} (X - \alpha)$ vérifie $f_P(\alpha) = 0$ pour tout $\alpha \in K$.
+}
+
+\section{Irréductibilité}
+\subsection{Irréductibles de $\mathbb{R}[X]$ et $\mathbb{C}[X]$}
+
+\theorem{Théorème}{Théorème de d'Alembert-Gauss}{false}{
+    Tout polynôme non constant de $\mathbb{C}[X]$ possède au moins une racine dans $\mathbb{C}$. En particulier, les polynômes irréductibles de $\mathbb{C}[X]$ sont exactement les polynômes de degré $1$.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Corollaire}{Caractère scindé des polynômes complexes}{false}{
+    Tout polynôme non constant de $\mathbb{C}[X]$ est \textbf{scindé}, c'est-à-dire qu'il s'écrit comme produit de polynômes de degré $1$.
+}
+
+\noindent{\textbf{Preuve :}
+Par récurrence immédiate sur $n = \deg(P) \ge 1$ : d'après le théorème de d'Alembert-Gauss, $P$ admet une racine $\alpha \in \mathbb{C}$, donc s'écrit $P = (X - \alpha)Q$ avec $\deg(Q) = n - 1$. \hfill $\square$
+}
+
+\theorem{Proposition}{Polynômes irréductibles de $\mathbb{R}[X]$}{false}{
+    Les polynômes irréductibles de $\mathbb{R}[X]$ sont exactement :
+    \begin{itemize}
+        \item les polynômes de degré $1$,
+        \item les polynômes de degré $2$ dont le discriminant est strictement négatif ($\Delta < 0$).
+    \end{itemize}
+}
+
+\noindent{\textbf{Preuve :}
+Tout polynôme de degré $1$ est irréductible, et un polynôme de degré $2$ avec $\Delta < 0$ n'a pas de racine réelle donc n'admet aucun diviseur de degré $1$, ce qui le rend irréductible. Réciproquement, si $P \in \mathbb{R}[X]$ est unitaire de degré $\ge 2$, ses racines complexes non réelles vont par paires conjuguées $(\alpha_i, \overline{\alpha_i})$, et $(X - \alpha_i)(X - \overline{\alpha_i}) = X^2 - 2\operatorname{Re}(\alpha_i)X + |\alpha_i|^2$ est un trinôme réel de discriminant $\Delta = -4\operatorname{Im}(\alpha_i)^2 < 0$. La factorisation sur $\mathbb{C}$ regroupe ainsi $P$ en facteurs réels de degrés $1$ et $2$ à discriminant strictement négatif. \hfill $\square$
+}
+
+\remark{
+    Pour montrer qu'un polynôme $P \in \mathbb{R}[X]$ est irréductible, il ne suffit pas en général de vérifier qu'il n'a pas de racine réelle : par exemple $P = (X^2 + 1)^2$ n'a pas de racine dans $\mathbb{R}$ mais est réductible. En revanche, cette condition est suffisante en degré $2$ ou $3$.
+}
+
+\theorem{Proposition}{Critère d'irréductibilité en degré $2$ ou $3$}{false}{
+    Soit $K$ un corps et $P \in K[X]$ un polynôme de degré $2$ ou $3$. Alors $P$ est irréductible dans $K[X]$ si et seulement si $P$ n'admet aucune racine dans $K$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $P = QR$ avec $\deg(Q), \deg(R) \ge 1$, alors $\deg(Q) + \deg(R) \in \{2, 3\}$, donc l'un des facteurs est de degré $1$ et admet une racine dans $K$, qui est aussi racine de $P$. \hfill $\square$
+}
+
+\subsection{Critères d'irréductibilité}
+
+Soit $A$ un anneau commutatif intègre. Sur $A \times (A \setminus \{0\})$, on définit la relation d'équivalence $(a, b) \sim (c, d) \iff ad = bc$, et on note $\frac{a}{b}$ la classe d'équivalence de $(a, b)$.
+
+\theorem{Proposition}{Corps des fractions d'un anneau intègre}{false}{
+    L'ensemble quotient $\mathrm{Frac}(A) = \big(A \times (A \setminus \{0\})\big)/\sim$, muni des lois
+    \[
+    \frac{a}{b} + \frac{c}{d} = \frac{ad + bc}{bd} \qquad \text{et} \qquad \frac{a}{b} \times \frac{c}{d} = \frac{ac}{bd}
+    \]
+    est un corps appelé \textbf{corps des fractions} de $A$. De plus, l'application $i : A \longrightarrow \mathrm{Frac}(A)$, $a \longmapsto \frac{a}{1_A}$ est un morphisme d'anneaux injectif permettant d'identifier $A$ à un sous-anneau de $\mathrm{Frac}(A)$.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\definition{
+    Soit $A$ un anneau principal et $K = \mathrm{Frac}(A)$.
+    \begin{enumerate}
+        \item Pour tout $P \in A[X]$ non nul, on définit le \textbf{contenu} de $P$, noté $c(P)$, comme étant le $\mathrm{pgcd}$ des coefficients de $P$ (défini à multiplication par un élément de $A^\times$ près). On convient que $c(0) = 0$.
+        \item On étend le contenu à tout $P \in K[X]$ en posant $c(aP) = a c(P)$ pour tout $a \in K^\times$ : si $P = \sum_{i=0}^n \frac{\alpha_i}{\beta_i} X^i$ et $\beta = \mathrm{ppcm}(\beta_0, \dots, \beta_n)$, alors
+        \[
+        c(P) = \frac{1}{\beta} \mathrm{pgcd}\left(\frac{\alpha_0 \beta}{\beta_0}, \dots, \frac{\alpha_n \beta}{\beta_n}\right)
+        \]
+        \item Un polynôme $P \in A[X]$ est dit \textbf{primitif} si $c(P) \in A^\times$ (c'est-à-dire si ses coefficients sont premiers entre eux dans leur ensemble).
+    \end{enumerate}
+}
+
+\theorem{Lemme}{Normalisation d'un polynôme de $\mathrm{Frac}(A)[X]$}{false}{
+    Soit $A$ un anneau principal et $P \in \mathrm{Frac}(A)[X]$ un polynôme non nul. Alors $c(P)^{-1} P$ est un polynôme primitif à coefficients dans $A$.
+}
+
+\noindent{\textbf{Preuve :}
+Avec les notations de la définition précédente et $\gamma_i = \frac{\alpha_i \beta}{\beta_i} \in A$, on obtient $c(P)^{-1} P = \sum_{i=0}^n \frac{\gamma_i}{\mathrm{pgcd}(\gamma_0, \dots, \gamma_n)} X^i \in A[X]$, dont le contenu vaut $c(P)^{-1} c(P) = 1$ à un inversible de $A$ près. \hfill $\square$
+}
+
+\theorem{Proposition}{Lemme de Gauss sur le contenu}{false}{
+    Soit $A$ un anneau principal. Alors pour tout couple $(P, Q) \in \mathrm{Frac}(A)[X]^2$, on a (à multiplication par un élément de $A^\times$ près) :
+    \[
+    c(PQ) = c(P)c(Q)
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $P$ et $Q$ sont primitifs dans $A[X]$, pour tout élément irréductible $p \in A$, les réductions modulo $p$ vérifient $\overline{P} \neq 0$ et $\overline{Q} \neq 0$ dans $(A/pA)[X]$. Comme $A$ est principal, $A/pA$ est intègre, donc $(A/pA)[X]$ est intègre et $\overline{PQ} = \overline{P}\overline{Q} \neq 0$ : aucun irréductible $p$ ne divise tous les coefficients de $PQ$, donc $PQ$ est primitif. Dans le cas général (avec $P, Q \neq 0$), $c(P)^{-1}P$ et $c(Q)^{-1}Q$ sont primitifs, donc leur produit l'est aussi, d'où $c(PQ) = c(P)c(Q) c\big((c(P)^{-1}P)(c(Q)^{-1}Q)\big) = c(P)c(Q)$. \hfill $\square$
+}
+
+\theorem{Lemme}{Factorisation primitive}{false}{
+    Soit $A$ un anneau principal, $P \in A[X]$ un polynôme primitif, et $(Q, R) \in \mathrm{Frac}(A)[X]^2$ tels que $P = QR$. Alors il existe $\widetilde{Q}, \widetilde{R} \in A[X]$ primitifs et $(a, b) \in (A^\times)^2$ tels que $P = \widetilde{Q}\widetilde{R}$, $\widetilde{Q} = aQ$ et $\widetilde{R} = bR$.
+}
+
+\noindent{\textbf{Preuve :}
+On a $1 = c(P) = c(Q)c(R)$ à un inversible de $A$ près. En posant $\widetilde{Q} = c(Q)^{-1}Q$ et $\widetilde{R} = c(R)^{-1}R$, ces polynômes sont primitifs dans $A[X]$ et $\widetilde{Q}\widetilde{R} = c(Q)^{-1}c(R)^{-1}QR = P$ (à ajustement par un inversible près). \hfill $\square$
+}
+
+\theorem{Corollaire}{Irréductibilité dans $A[X]$ et dans $\mathrm{Frac}(A)[X]$}{false}{
+    Soit $A$ un anneau principal et $P \in A[X]$ un polynôme primitif. Alors $P$ est irréductible dans $A[X]$ si et seulement s'il est irréductible dans $\mathrm{Frac}(A)[X]$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $P$ est irréductible dans $\mathrm{Frac}(A)[X]$ et $P = QR$ dans $A[X]$, l'un des facteurs (disons $Q$) est constant : $P = qR$ avec $q \in A$, d'où $c(P) = q c(R) \in A^\times$ et $q \in A^\times$. Réciproquement, toute factorisation non triviale $P = QR$ dans $\mathrm{Frac}(A)[X]$ fournit par le lemme précédent une factorisation non triviale $P = \widetilde{Q}\widetilde{R}$ dans $A[X]$. \hfill $\square$
+}
+
+\theorem{Théorème}{Critère de réduction modulo $p$}{false}{
+    Soit $A$ un anneau principal et $p \in A$ un élément irréductible. Notons $\varphi : A[X] \longrightarrow (A/pA)[X]$ le morphisme de réduction des coefficients modulo $p$. Soit $P \in A[X]$ un polynôme primitif tel que $\deg(\varphi(P)) = \deg(P)$ (i.e. $p$ ne divise pas le coefficient dominant de $P$) et $\varphi(P)$ soit irréductible dans $(A/pA)[X]$. Alors $P$ est irréductible dans $A[X]$, donc dans $\mathrm{Frac}(A)[X]$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $P = QR$ dans $A[X]$, on peut supposer $Q$ et $R$ primitifs. Si aucun n'est constant, alors $\varphi(P) = \varphi(Q)\varphi(R)$ avec $\deg(\varphi(Q)) + \deg(\varphi(R)) = \deg(\varphi(P)) = \deg(P) = \deg(Q) + \deg(R)$. Comme $\deg(\varphi(T)) \le \deg(T)$ pour tout $T$, il vient $\deg(\varphi(Q)) = \deg(Q) \ge 1$ et $\deg(\varphi(R)) = \deg(R) \ge 1$, ce qui contredit l'irréductibilité de $\varphi(P)$ dans $(A/pA)[X]$. \hfill $\square$
+}
+
+\theorem{Théorème}{Critère d'Eisenstein}{false}{
+    Soit $A$ un anneau principal, $K = \mathrm{Frac}(A)$ son corps des fractions, et $P = \sum_{i=0}^n a_i X^i \in A[X]$ ($a_n \neq 0$). On suppose qu'il existe un élément irréductible $p \in A$ tel que :
+    \begin{enumerate}
+        \item $p \mid a_i$ pour tout $0 \le i \le n-1$,
+        \item $p \nmid a_n$,
+        \item $p^2 \nmid a_0$.
+    \end{enumerate}
+    Alors $P$ est irréductible dans $K[X]$. Si de plus $P$ est primitif, il est irréductible dans $A[X]$.
+}
+
+\noindent{\textbf{Preuve :}
+Quitte à remplacer $P$ par $Q = c(P)^{-1}P$, on peut supposer $P$ primitif. Si $P = RS$ dans $A[X]$ avec $\deg(R), \deg(S) \ge 1$, la réduction modulo $p$ donne $\varphi(R)\varphi(S) = \varphi(P) = \overline{a_n} X^n$ avec $\overline{a_n} \neq \overline{0}$. Comme $(A/pA)[X]$ est intègre, $\varphi(R) = \beta X^m$ et $\varphi(S) = \gamma X^r$ avec $m = \deg(R) \ge 1$ et $r = \deg(S) \ge 1$. Ainsi $\varphi(R(0)) = \varphi(S(0)) = \overline{0}$, donc $p \mid R(0)$ et $p \mid S(0)$, d'où $p^2 \mid R(0)S(0) = a_0$, contradiction. \hfill $\square$
+}
+
+\example{
+    Pour tout $n \in \mathbb{N}^*$, le polynôme $X^n - 2$ est irréductible dans $\mathbb{Q}[X]$ (et dans $\mathbb{Z}[X]$ puisqu'il est unitaire), par application directe du critère d'Eisenstein avec $A = \mathbb{Z}$ et $p = 2$.
+}
+
+\remark{
+    Tous les résultats de cette section (existence du contenu, lemme de Gauss, réduction modulo $p$ et critère d'Eisenstein) demeurent valables plus généralement lorsque $A$ est un \textbf{anneau factoriel}.
+}
+
+\newpage
+\tableofcontents
+
+\section*{Crédits}
+Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
+Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+\end{document}

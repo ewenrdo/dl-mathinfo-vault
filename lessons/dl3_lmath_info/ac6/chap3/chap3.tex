@@ -1,0 +1,571 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+\usepackage{../../../../components/mathtex}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{amsfonts, amsmath, amssymb}
+\usepackage{ccicons}
+\usepackage{caption}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{DL3 Math-Info AC6}
+\fancyhead[C]{Anneaux et corps}
+\fancyhead[R]{2026-2027}
+\fancyfoot[L]{Ewen Rodrigues de Oliveira\\\ccbyncsa}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+
+\docTitle{Chapitre 3 : Réduction d'endomorphismes}
+
+\noindent\textbf{Cadre de travail :} Dans tout ce chapitre, $K$ désigne un corps commutatif.
+
+\section{Espaces vectoriels}
+
+\definition{
+    Soit $E$ un ensemble muni d'une loi d'addition interne $+$ et d'une loi de multiplication externe $\cdot$ :
+    \[
+    \function{+}{E \times E \longrightarrow E}{(x, y) \longmapsto x + y}
+    \qquad \text{et} \qquad
+    \function{\cdot}{K \times E \longrightarrow E}{(\lambda, x) \longmapsto \lambda \cdot x}
+    \]
+    On dit que $(E, +, \cdot)$ est un \textbf{$K$-espace vectoriel} si :
+    \begin{enumerate}
+        \item $(E, +)$ est un groupe commutatif.
+        \item Pour tous $(x, y) \in E^2$ et $(\lambda, \mu) \in K^2$ :
+        \begin{enumerate}
+            \item $\lambda \cdot (x + y) = \lambda \cdot x + \lambda \cdot y$,
+            \item $(\lambda + \mu) \cdot x = \lambda \cdot x + \mu \cdot x$,
+            \item $\lambda \cdot (\mu \cdot x) = (\lambda \mu) \cdot x$,
+            \item $1_K \cdot x = x$.
+        \end{enumerate}
+    \end{enumerate}
+}
+
+\example{
+    Les ensembles $K^n$, $K[X]$, $K^{\mathbb{N}}$ (suites à valeurs dans $K$), $K^K$ (fonctions de $K$ dans $K$) et $\mathcal{M}_{n,p}(K)$ sont des $K$-espaces vectoriels usuels.
+}
+
+\definition{
+    Soit $(E, +, \cdot)$ un $K$-espace vectoriel. Un sous-ensemble $F \subset E$ est un \textbf{sous-espace vectoriel} de $E$ s'il est non vide et stable par combinaisons linéaires :
+    \[
+    \forall (x, y) \in F^2, \quad \forall \lambda \in K, \quad x + \lambda \cdot y \in F
+    \]
+    Par exemple, $\{0_E\}$, $E$ et $K_n[X] = \{P \in K[X], \; \deg(P) \le n\}$ sont des sous-espaces vectoriels de $K[X]$.
+}
+
+\theorem{Proposition}{Somme et intersection de sous-espaces vectoriels}{false}{
+    Soit $E$ un $K$-espace vectoriel et soit $(F_i)_{i \in I}$ une famille de sous-espaces vectoriels de $E$. Alors :
+    \begin{itemize}
+        \item L'intersection $\displaystyle \bigcap_{i \in I} F_i$ est un sous-espace vectoriel de $E$.
+        \item La somme $\displaystyle \sum_{i \in I} F_i = \left\{ \sum_{i \in I} x_i, \; \forall i \in I, \; x_i \in F_i \right\}$ (sommes finies) est le plus petit sous-espace vectoriel de $E$ contenant $\displaystyle \bigcup_{i \in I} F_i$.
+    \end{itemize}
+}
+
+\noindent{\textbf{Preuve :}
+$0_E \in \bigcap_{i \in I} F_i$, et toute combinaison linéaire de deux éléments de l'intersection appartient à chaque $F_i$, donc à l'intersection. De même, $\sum_{i \in I} F_i$ contient $0_E$ et chaque $F_i$, est stable par combinaisons linéaires, et est inclus dans tout sous-espace contenant $\bigcup_{i \in I} F_i$. \hfill $\square$
+}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel et soit $(F_i)_{i \in I}$ une famille finie de sous-espaces vectoriels de $E$. On dit que les sous-espaces $(F_i)_{i \in I}$ sont en \textbf{somme directe} sur $E$, et on note $\displaystyle E = \bigoplus_{i \in I} F_i$, si :
+    \begin{enumerate}
+        \item $E = \sum_{i \in I} F_i$, et
+        \item $\sum_{i \in I} x_i = 0_E$ (avec $x_i \in F_i$) $\Longrightarrow \forall i \in I, \; x_i = 0_E$.
+    \end{enumerate}
+    Cela équivaut à l'unicité de la décomposition de tout vecteur $x \in E$ sous la forme $x = \sum_{i \in I} x_i$ avec $x_i \in F_i$. Pour deux sous-espaces $F$ et $G$, $E = F \oplus G \iff E = F + G$ et $F \cap G = \{0_E\}$.
+}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel et $A \subset E$.
+    \begin{itemize}
+        \item Le plus petit sous-espace vectoriel de $E$ contenant $A$ est noté $\mathrm{Vect}(A)$ et correspond à l'ensemble des combinaisons linéaires finies d'éléments de $A$.
+        \item Une famille $\mathcal{E} = (e_i)_{i \in I}$ est dite \textbf{libre} si $\sum_{i \in I} \lambda_i e_i = 0_E \Rightarrow \forall i \in I, \; \lambda_i = 0_K$ (pour toute famille $(\lambda_i)$ à support fini), \textbf{génératrice} si $\mathrm{Vect}(\mathcal{E}) = E$, et c'est une \textbf{base} si elle est libre et génératrice (tout vecteur se décompose alors de façon unique sur $\mathcal{E}$).
+    \end{itemize}
+}
+
+\theorem{Théorème}{Théorème de la base incomplète}{true}{
+    Soit $E$ un $K$-espace vectoriel. Si $\mathcal{F}$ est une famille libre et $\mathcal{G}$ une famille génératrice de $E$ telles que $\mathcal{F} \subset \mathcal{G}$, alors il existe une base $\mathcal{B}$ de $E$ telle que $\mathcal{F} \subset \mathcal{B} \subset \mathcal{G}$. En particulier, tout espace vectoriel admet une base, toute famille libre se complète en une base, et de toute famille génératrice on peut extraire une base.
+}
+
+\definition{
+    Un $K$-espace vectoriel $E$ est dit de \textbf{dimension finie} s'il admet une base finie. Toutes ses bases ont alors le même cardinal $n$, appelé \textbf{dimension} de $E$ et noté $\dim(E)$.
+}
+
+\remark{
+    \begin{itemize}
+        \item On rappelle que $\dim(K^n) = n$, $\dim(K_n[X]) = n + 1$ et $\dim(\mathcal{M}_{n,p}(K)) = np$.
+        \item En dimension finie $n$, toute famille libre (respectivement génératrice) de cardinal $n$ est une base.
+        \item Si $\mathcal{F} = (e_1, \dots, e_n)$ est une base de $E$, on note $[x]_{\mathcal{F}} = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}$ le vecteur colonne des coordonnées de $x = \sum_{i=1}^n x_i e_i$ dans $\mathcal{F}$.
+        \item Pour deux sous-espaces $F$ et $G$ en dimension finie, on a la formule de Grassmann :
+        \[
+        \dim(F + G) = \dim(F) + \dim(G) - \dim(F \cap G)
+        \]
+        \item Le \textbf{rang} d'une famille de vecteurs $\mathcal{F}$ est $\mathrm{rang}(\mathcal{F}) = \dim(\mathrm{Vect}(\mathcal{F}))$.
+    \end{itemize}
+}
+
+\section{Applications linéaires}
+
+\definition{
+    Soient $E$ et $F$ deux $K$-espaces vectoriels. Une application $u : E \longrightarrow F$ est dite \textbf{linéaire} si :
+    \[
+    \forall (x, y) \in E^2, \quad \forall \lambda \in K, \quad u(x + \lambda y) = u(x) + \lambda u(y)
+    \]
+    On note $\mathcal{L}(E, F)$ l'espace vectoriel des applications linéaires de $E$ dans $F$, et $\mathcal{L}(E) = \mathcal{L}(E, E)$ l'anneau des \textbf{endomorphismes} de $E$. Une application linéaire bijective est un \textbf{isomorphisme} (et un \textbf{automorphisme} si $E = F$).
+}
+
+\theorem{Théorème}{Théorème du rang}{true}{
+    Soient $E$ et $F$ deux $K$-espaces vectoriels avec $E$ de dimension finie, et soit $u \in \mathcal{L}(E, F)$. En notant $\ker(u) = \{x \in E, \; u(x) = 0_F\}$ le noyau de $u$ et $\mathrm{rang}(u) = \dim(\mathrm{Im}(u))$ son rang, on a :
+    \[
+    \dim(E) = \dim(\ker(u)) + \mathrm{rang}(u)
+    \]
+}
+
+\definition{
+    Soient $E$ et $F$ deux $K$-espaces vectoriels de dimensions finies $p$ et $n$, munis respectivement de bases $\mathcal{B} = (e_1, \dots, e_p)$ et $\mathcal{B}' = (f_1, \dots, f_n)$. Pour $u \in \mathcal{L}(E, F)$, on appelle \textbf{matrice de $u$ dans les bases $\mathcal{B}$ et $\mathcal{B}'$} la matrice $\mathrm{Mat}_{\mathcal{B}', \mathcal{B}}(u) = (a_{ij})_{\substack{1 \le i \le n \\ 1 \le j \le p}} \in \mathcal{M}_{n,p}(K)$ définie par $u(e_j) = \sum_{i=1}^n a_{ij} f_i$, qui vérifie :
+    \[
+    \forall x \in E, \quad [u(x)]_{\mathcal{B}'} = \mathrm{Mat}_{\mathcal{B}', \mathcal{B}}(u) [x]_{\mathcal{B}}
+    \]
+    Lorsque $E = F$ et $\mathcal{B} = \mathcal{B}'$, on note simplement $\mathrm{Mat}_{\mathcal{B}}(u) \in \mathcal{M}_n(K)$.
+}
+
+\remark{
+    \begin{itemize}
+        \item L'application $u \longmapsto \mathrm{Mat}_{\mathcal{B}', \mathcal{B}}(u)$ est un isomorphisme d'espaces vectoriels de $\mathcal{L}(E, F)$ sur $\mathcal{M}_{n,p}(K)$, et $\mathrm{Mat}_{\mathcal{B}'', \mathcal{B}}(v \circ u) = \mathrm{Mat}_{\mathcal{B}'', \mathcal{B}'}(v) \mathrm{Mat}_{\mathcal{B}', \mathcal{B}}(u)$.
+        \item Si $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$, la \textbf{matrice de passage} de $\mathcal{B}$ vers $\mathcal{B}'$ est $P_{\mathcal{B}', \mathcal{B}} = \mathrm{Mat}_{\mathcal{B}', \mathcal{B}}(\mathrm{Id}_E)$ (colonnes des vecteurs de $\mathcal{B}$ exprimés dans $\mathcal{B}'$), qui vérifie $[x]_{\mathcal{B}'} = P_{\mathcal{B}', \mathcal{B}} [x]_{\mathcal{B}}$, $P_{\mathcal{B}, \mathcal{B}'} = P_{\mathcal{B}', \mathcal{B}}^{-1}$, et la formule de changement de base :
+        \[
+        \mathrm{Mat}_{\mathcal{B}'}(u) = P_{\mathcal{B}', \mathcal{B}} \, \mathrm{Mat}_{\mathcal{B}}(u) \, P_{\mathcal{B}, \mathcal{B}'}
+        \]
+    \end{itemize}
+}
+
+\section{Polynômes d'endomorphismes}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel et $u \in \mathcal{L}(E)$. Pour tout polynôme $P = \sum_{k=0}^n a_k X^k \in K[X]$, on définit l'endomorphisme $P(u) \in \mathcal{L}(E)$ par :
+    \[
+    P(u) = \sum_{k=0}^n a_k u^k = a_n u^n + \cdots + a_1 u + a_0 \mathrm{Id}_E
+    \]
+    avec $u^0 = \mathrm{Id}_E$ et $u^k = \underbrace{u \circ \cdots \circ u}_{k \text{ fois}}$. De même, pour une matrice $M \in \mathcal{M}_n(K)$, on pose $P(M) = \sum_{k=0}^n a_k M^k \in \mathcal{M}_n(K)$.
+}
+
+\theorem{Lemme}{Morphisme d'évaluation en un endomorphisme}{false}{
+    Soit $E$ un $K$-espace vectoriel et $u \in \mathcal{L}(E)$. L'application
+    \[
+    \function{\Phi_u}{K[X] \longrightarrow \mathcal{L}(E)}{P \longmapsto P(u)}
+    \]
+    est un morphisme d'anneaux. En particulier, $K[u] = \{P(u), \; P \in K[X]\}$ est un sous-anneau commutatif de $\mathcal{L}(E)$ (tous les polynômes en $u$ commutent entre eux).
+}
+
+\noindent{\textbf{Preuve :}
+Par bilinéarité de la composition, il suffit de vérifier le résultat sur des monômes $P = a X^n$ et $Q = b X^m$ : $(PQ)(u) = (ab X^{n+m})(u) = ab u^{n+m} = (a u^n) \circ (b u^m) = P(u) \circ Q(u)$, et $\Phi_u(1) = \mathrm{Id}_E$. L'image $K[u]$ d'un anneau commutatif par un morphisme d'anneaux est un sous-anneau commutatif de $\mathcal{L}(E)$. \hfill $\square$
+}
+
+\theorem{Proposition}{Compatibilité matricielle}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n$, $u \in \mathcal{L}(E)$, et $\mathcal{B}$ une base de $E$. Alors pour tout $P \in K[X]$ :
+    \[
+    \mathrm{Mat}_{\mathcal{B}}(P(u)) = P\big(\mathrm{Mat}_{\mathcal{B}}(u)\big)
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Pour tout $k \in \mathbb{N}$, $\mathrm{Mat}_{\mathcal{B}}(u^k) = (\mathrm{Mat}_{\mathcal{B}}(u))^k$, et on conclut par linéarité de $v \longmapsto \mathrm{Mat}_{\mathcal{B}}(v)$. \hfill $\square$
+}
+
+\theorem{Lemme}{Lemme des noyaux}{false}{
+    Soit $E$ un $K$-espace vectoriel et $u \in \mathcal{L}(E)$. Soient $P_1, \dots, P_r \in K[X]$ des polynômes premiers entre eux deux à deux. Alors :
+    \[
+    \ker\big((P_1 \cdots P_r)(u)\big) = \ker(P_1(u)) \oplus \cdots \oplus \ker(P_r(u))
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Par récurrence sur $r$, on se ramène au cas $r = 2$ avec $P$ et $Q$ premiers entre eux (puisque $P_1 \cdots P_r$ est premier avec $P_{r+1}$). Par le théorème de Bézout, il existe $A, B \in K[X]$ tels que $PA + QB = 1$, d'où $A(u)P(u) + B(u)Q(u) = \mathrm{Id}_E$.
+\begin{itemize}
+    \item Si $x \in \ker(P(u)) \cap \ker(Q(u))$, alors $x = A(u)P(u)(x) + B(u)Q(u)(x) = 0_E$, d'où la somme directe.
+    \item Si $z \in \ker(PQ(u))$, posons $x = B(u)Q(u)(z)$ et $y = A(u)P(u)(z)$. Alors $z = x + y$, $P(u)(x) = B(u)(PQ)(u)(z) = 0_E$ et $Q(u)(y) = A(u)(PQ)(u)(z) = 0_E$, d'où $\ker(PQ(u)) \subset \ker(P(u)) + \ker(Q(u))$, l'inclusion réciproque étant immédiate par commutativité de $P(u)$ et $Q(u)$. \hfill $\square$
+\end{itemize}
+}
+
+\example{
+    Soit $u \in \mathcal{L}(E)$ un \textbf{projecteur}, c'est-à-dire $u^2 = u$, soit $P(u) = 0$ avec $P = X(X - 1)$. Comme $X$ et $X - 1$ sont premiers entre eux, le lemme des noyaux donne :
+    \[
+    E = \ker(P(u)) = \ker(u) \oplus \ker(\mathrm{Id}_E - u) = \ker(u) \oplus \mathrm{Im}(u)
+    \]
+    En dimension finie, dans une base adaptée à cette somme directe, la matrice de $u$ est $\begin{pmatrix} 0 & 0 \\ 0 & I_p \end{pmatrix}$ où $p = \mathrm{rang}(u)$.
+}
+
+\training{
+    Soit $E$ un $K$-espace vectoriel (avec $\mathrm{car}(K) \neq 2$) et $s \in \mathcal{L}(E)$ une \textbf{symétrie}, c'est-à-dire $s^2 = \mathrm{Id}_E$. À l'aide du lemme des noyaux, démontrer que $E = \ker(s - \mathrm{Id}_E) \oplus \ker(s + \mathrm{Id}_E)$ et expliciter les projecteurs associés.
+}
+\noindent\carreaux{6}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel et $u \in \mathcal{L}(E)$. Un sous-espace vectoriel $F$ de $E$ est dit \textbf{stable par $u$} si $u(F) \subset F$. Dans ce cas, $u$ induit par restriction un endomorphisme $u|_F \in \mathcal{L}(F)$, et pour tout $P \in K[X]$, $P(u)|_F = P(u|_F)$.
+}
+
+\example{
+    Pour tout polynôme $P \in K[X]$ et tout $u \in \mathcal{L}(E)$, le sous-espace $F = \ker(P(u))$ est stable par $u$ : si $x \in \ker(P(u))$, alors $P(u)(u(x)) = u(P(u)(x)) = u(0_E) = 0_E$.
+}
+
+\section{Polynôme minimal}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel, $u \in \mathcal{L}(E)$ et $P \in K[X]$. On dit que $P$ est un \textbf{polynôme annulateur} de $u$ si $P(u) = 0$, c'est-à-dire $P \in \ker(\Phi_u)$.
+}
+
+\remark{
+    En dimension infinie, $\ker(\Phi_u)$ peut être réduit à $\{0\}$ (par exemple pour l'opérateur de décalage à droite $u(a_0, a_1, \dots) = (0, a_0, a_1, \dots)$ sur $K^{\mathbb{N}}$). En dimension finie, il est toujours non nul.
+}
+
+\theorem{Proposition}{Existence et unicité du polynôme minimal}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n \ge 1$ et $u \in \mathcal{L}(E)$. Alors $\ker(\Phi_u)$ est un idéal non nul de $K[X]$, engendré par un unique polynôme unitaire $\Pi_u$, appelé \textbf{polynôme minimal} de $u$ :
+    \[
+    \ker(\Phi_u) = \Pi_u K[X]
+    \]
+    Il est caractérisé par :
+    \begin{enumerate}
+        \item $\Pi_u$ est unitaire (et non constant),
+        \item $\Pi_u(u) = 0$,
+        \item pour tout $P \in K[X]$, $P(u) = 0 \Longrightarrow \Pi_u \mid P$.
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+Comme $\dim(\mathcal{L}(E)) = n^2$, la famille $(\mathrm{Id}_E, u, \dots, u^{n^2})$ de cardinal $n^2 + 1$ est liée, ce qui fournit un polynôme annulateur non nul de degré $\le n^2$. Comme $K[X]$ est principal, l'idéal non nul $\ker(\Phi_u)$ admet un unique générateur unitaire $\Pi_u$. \hfill $\square$
+}
+
+\definition{
+    Pour tout $x \in E$, l'ensemble $\{P \in K[X], \; P(u)(x) = 0_E\}$ est un idéal non nul de $K[X]$, dont l'unique générateur unitaire $\Pi_{u,x}$ est appelé \textbf{polynôme minimal local} de $u$ en $x$.
+}
+
+\definition{
+    \begin{itemize}
+        \item Soit $M \in \mathcal{M}_n(K)$. On appelle \textbf{polynôme caractéristique} de $M$ le polynôme $\chi_M \in K[X]$ défini par :
+        \[
+        \chi_M = \det(X I_n - M)
+        \]
+        \item Si $E$ est un $K$-espace vectoriel de dimension $n$ et $u \in \mathcal{L}(E)$, on définit le \textbf{polynôme caractéristique} de $u$ par $\chi_u = \chi_{\mathrm{Mat}_{\mathcal{B}}(u)}$, qui est indépendant du choix de la base $\mathcal{B}$ (deux matrices semblables ayant même polynôme caractéristique).
+    \end{itemize}
+}
+
+\theorem{Proposition}{Propriétés du polynôme caractéristique}{false}{
+    Soit $M \in \mathcal{M}_n(K)$. Le polynôme caractéristique $\chi_M$ est unitaire de degré $n$ :
+    \[
+    \chi_M = X^n + a_{n-1} X^{n-1} + \cdots + a_0
+    \]
+    avec $a_{n-1} = -\mathrm{Tr}(M)$ et $a_0 = \chi_M(0) = (-1)^n \det(M)$. De plus, pour une matrice triangulaire par blocs $M = \begin{pmatrix} A & B \\ 0 & C \end{pmatrix}$, on a $\chi_M = \chi_A \chi_C$.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\example{
+    La \textbf{matrice compagnon} du polynôme unitaire $P = X^n + a_{n-1} X^{n-1} + \cdots + a_1 X + a_0$ est
+    \[
+    M = \begin{pmatrix}
+        0 & \cdots & \cdots & 0 & -a_0 \\
+        1 & \ddots & & \vdots & -a_1 \\
+        0 & 1 & \ddots & \vdots & \vdots \\
+        \vdots & & \ddots & 0 & -a_{n-2} \\
+        0 & \cdots & 0 & 1 & -a_{n-1}
+    \end{pmatrix} \in \mathcal{M}_n(K)
+    \]
+    et son polynôme caractéristique vaut précisément $\chi_M = P$.
+}
+
+\theorem{Théorème}{Théorème de Cayley-Hamilton}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n$. Pour tout $u \in \mathcal{L}(E)$, le polynôme caractéristique $\chi_u$ est un polynôme annulateur de $u$ :
+    \[
+    \chi_u(u) = 0
+    \]
+    En particulier, $\Pi_u \mid \chi_u$ et $\deg(\Pi_u) \le n$.
+}
+
+\attention{
+    Il est tentant d'écrire $\chi_M(M) = \det(M I_n - M) = \det(0) = 0$, mais ce raisonnement est \textbf{faux} : dans $\det(X I_n - M)$, $X$ est une indéterminée scalaire et non une matrice.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\section{Réduction d'endomorphismes}
+
+\subsection{Trigonalisation}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel et $u \in \mathcal{L}(E)$.
+    \begin{itemize}
+        \item On dit que $\lambda \in K$ est une \textbf{valeur propre} de $u$ s'il existe $x \in E \setminus \{0_E\}$ (appelé \textbf{vecteur propre} associé à $\lambda$) tel que $u(x) = \lambda x$.
+        \item Le sous-espace vectoriel $E_\lambda = \ker(u - \lambda \mathrm{Id}_E)$ est appelé \textbf{sous-espace propre} associé à $\lambda$.
+        \item L'ensemble des valeurs propres de $u$ est appelé le \textbf{spectre} de $u$, noté $\sigma(u) \subset K$.
+    \end{itemize}
+}
+
+\theorem{Lemme}{Caractérisation des valeurs propres}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. Alors pour tout $\lambda \in K$ :
+    \[
+    \lambda \in \sigma(u) \Longleftrightarrow \Pi_u(\lambda) = 0 \Longleftrightarrow \chi_u(\lambda) = 0
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Si $u(x) = \lambda x$ avec $x \neq 0_E$, alors $\Pi_u(u)(x) = \Pi_u(\lambda) x = 0_E$, donc $\Pi_u(\lambda) = 0$. Comme $\Pi_u \mid \chi_u$, $\Pi_u(\lambda) = 0 \Rightarrow \chi_u(\lambda) = 0$. Enfin, $\chi_u(\lambda) = 0 \iff \det(\mathrm{Mat}_{\mathcal{B}}(u) - \lambda I_n) = 0 \iff \ker(u - \lambda \mathrm{Id}_E) \neq \{0_E\} \iff \lambda \in \sigma(u)$. \hfill $\square$
+}
+
+\example{
+    Sur $K = \mathbb{F}_3$ ou $K = \mathbb{Q}$, la matrice $M = \begin{pmatrix} 0 & 1 \\ 2 & 0 \end{pmatrix}$ a pour polynôme caractéristique $\chi_M = X^2 - 2$, qui n'a pas de racine dans $\mathbb{F}_3$ ni dans $\mathbb{Q}$, donc $\sigma(M) = \emptyset$.
+}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel de dimension finie, $u \in \mathcal{L}(E)$ et $\lambda \in \sigma(u)$. On appelle \textbf{multiplicité algébrique} de $\lambda$, notée $m_\lambda$, la multiplicité de $\lambda$ en tant que racine de $\chi_u$.
+}
+
+\theorem{Proposition}{Encadrement de la dimension d'un sous-espace propre}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie, $u \in \mathcal{L}(E)$ et $\lambda \in \sigma(u)$. Alors :
+    \[
+    1 \le \dim(E_\lambda) \le m_\lambda
+    \]
+}
+
+\noindent{\textbf{Preuve :}
+Comme $\lambda \in \sigma(u)$, $E_\lambda \neq \{0_E\}$ donc $\dim(E_\lambda) \ge 1$. En complétant une base de $E_\lambda$ (de cardinal $d = \dim(E_\lambda)$) en une base de $E$, la matrice de $u$ est triangulaire supérieure par blocs avec un bloc $\lambda I_d$, d'où $(X - \lambda)^d \mid \chi_u$ et $d \le m_\lambda$. \hfill $\square$
+}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. On dit que $u$ est \textbf{trigonalisable} s'il existe une base de $E$ dans laquelle la matrice de $u$ est triangulaire supérieure.
+}
+
+\theorem{Lemme}{Caractérisation par drapeau stable}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n$. Alors $u \in \mathcal{L}(E)$ est trigonalisable si et seulement s'il existe une suite croissante de sous-espaces vectoriels $\{0_E\} = E_0 \subset E_1 \subset \cdots \subset E_n = E$ tels que $\forall i \in \{0, \dots, n\}$, $u(E_i) \subset E_i$ et $\dim(E_i) = i$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $\mathcal{B} = (e_1, \dots, e_n)$ est une base de trigonalisation, $E_i = \mathrm{Vect}(e_1, \dots, e_i)$ convient. Réciproquement, une base adaptée construite de proche en proche par complétion donne une matrice triangulaire supérieure. \hfill $\square$
+}
+
+\definition{
+    On dit de $P \in K[X]$ qu'il est \textbf{scindé sur $K$} s'il s'écrit comme un produit de facteurs de degré $1$ à coefficients dans $K$.
+}
+
+\theorem{Théorème}{Critère de trigonalisabilité}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie. Alors $u \in \mathcal{L}(E)$ est trigonalisable si et seulement si son polynôme caractéristique $\chi_u$ est scindé sur $K$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $u$ est trigonalisable, $\chi_u = \prod_{i=1}^n (X - a_{ii})$ est scindé sur $K$. Réciproquement, on procède par récurrence sur $n = \dim(E)$ : comme $\chi_u$ est scindé, $u$ admet une valeur propre $\lambda_1 \in K$ et un vecteur propre $e_1$. En complétant $(e_1)$ en une base $\mathcal{B}$ de $E$, la matrice de $u$ s'écrit $\begin{pmatrix} \lambda_1 & * \\ 0 & M \end{pmatrix}$ avec $\chi_u = (X - \lambda_1)\chi_M$, donc $\chi_M$ est scindé et on applique l'hypothèse de récurrence à $M$ pour conclure par changement de base. \hfill $\square$
+}
+
+\subsection{Diagonalisation}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. On dit que $u$ est \textbf{diagonalisable} s'il existe une base de $E$ dans laquelle la matrice de $u$ est diagonale (c'est-à-dire une base constituée de vecteurs propres de $u$).
+}
+
+\remark{
+    Par le lemme des noyaux appliqué aux polynômes $(X - \lambda)$ pour $\lambda \in \sigma(u)$ (premiers entre eux deux à deux), les sous-espaces propres de $u$ sont toujours en somme directe : $\sum_{\lambda \in \sigma(u)} E_\lambda = \bigoplus_{\lambda \in \sigma(u)} E_\lambda \subset E$.
+}
+
+\theorem{Théorème}{Caractérisations de la diagonalisabilité (via $\chi_u$ et $E_\lambda$)}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n$ et $u \in \mathcal{L}(E)$. Les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $u$ est diagonalisable.
+        \item $E$ est la somme directe des sous-espaces propres de $u$ : $\displaystyle E = \bigoplus_{\lambda \in \sigma(u)} E_\lambda$.
+        \item Le polynôme caractéristique $\chi_u$ est scindé sur $K$ et, pour tout $\lambda \in \sigma(u)$, $\dim(E_\lambda) = m_\lambda$.
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+$(1 \Rightarrow 3)$ : Dans une base de vecteurs propres ordonnée par valeurs propres, $\mathrm{Mat}_{\mathcal{B}}(u) = \mathrm{diag}(\lambda_1 I_{d_1}, \dots, \lambda_r I_{d_r})$, donc $\chi_u = \prod_{i=1}^r (X - \lambda_i)^{d_i}$ est scindé et $m_{\lambda_i} = d_i \le \dim(E_{\lambda_i}) \le m_{\lambda_i}$.\\
+$(3 \Rightarrow 2)$ : Comme $\chi_u$ est scindé, $\sum_{\lambda \in \sigma(u)} \dim(E_\lambda) = \sum_{\lambda \in \sigma(u)} m_\lambda = \deg(\chi_u) = n = \dim(E)$, d'où l'égalité $\bigoplus_{\lambda \in \sigma(u)} E_\lambda = E$.\\
+$(2 \Rightarrow 1)$ : La réunion des bases des sous-espaces propres $E_\lambda$ forme une base de vecteurs propres de $E$. \hfill $\square$
+}
+
+\theorem{Corollaire}{Condition suffisante de diagonalisabilité}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n$ et $u \in \mathcal{L}(E)$. Si $u$ admet $n$ valeurs propres deux à deux distinctes dans $K$, alors $u$ est diagonalisable.
+}
+
+\noindent{\textbf{Preuve :}
+Chaque valeur propre vérifie $\dim(E_\lambda) \ge 1$, et la somme directe $\bigoplus_{\lambda \in \sigma(u)} E_\lambda \subset E$ a donc une dimension au moins égale à $n = \dim(E)$, d'où l'égalité $E = \bigoplus_{\lambda \in \sigma(u)} E_\lambda$. \hfill $\square$
+}
+
+\theorem{Théorème}{Caractérisation de la diagonalisabilité par les polynômes annulateurs}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. Les propriétés suivantes sont équivalentes :
+    \begin{enumerate}
+        \item $u$ est diagonalisable.
+        \item Il existe un polynôme annulateur de $u$ scindé à racines simples sur $K$.
+        \item Le polynôme minimal $\Pi_u$ est scindé à racines simples sur $K$.
+    \end{enumerate}
+}
+
+\noindent{\textbf{Preuve :}
+$(1 \Rightarrow 2)$ : Si $\sigma(u) = \{\lambda_1, \dots, \lambda_r\}$ et $u$ est diagonalisable, le polynôme $P = \prod_{i=1}^r (X - \lambda_i)$ est scindé à racines simples et vérifie $P(u) = 0$.\\
+$(2 \Rightarrow 3)$ : Comme $\Pi_u \mid P$ et $P$ est scindé à racines simples, $\Pi_u$ l'est aussi.\\
+$(3 \Rightarrow 1)$ : Si $\Pi_u = \prod_{i=1}^r (X - \lambda_i)$ avec les $\lambda_i$ distincts, le lemme des noyaux donne $E = \ker(\Pi_u(u)) = \bigoplus_{i=1}^r \ker(u - \lambda_i \mathrm{Id}_E)$, donc $u$ est diagonalisable. \hfill $\square$
+}
+
+\theorem{Corollaire}{Expression du polynôme minimal dans le cas diagonalisable}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. Alors $u$ est diagonalisable si et seulement si le polynôme $P = \prod_{\lambda \in \sigma(u)} (X - \lambda)$ annule $u$, et dans ce cas $\Pi_u = P$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $P(u) = 0$, $P$ est un polynôme annulateur scindé à racines simples donc $u$ est diagonalisable, et réciproquement $P$ annule $u$ sur chaque sous-espace propre $E_\lambda$ donc sur $\bigoplus_{\lambda \in \sigma(u)} E_\lambda = E$. Comme $\Pi_u \mid P$ et que toute valeur propre $\lambda \in \sigma(u)$ est racine de $\Pi_u$, on conclut $\Pi_u = P$ par égalité de polynômes unitaires. \hfill $\square$
+}
+
+\theorem{Lemme}{Stabilité de la diagonalisabilité et de la trigonalisabilité par restriction}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie, $u \in \mathcal{L}(E)$ et $F$ un sous-espace vectoriel de $E$ stable par $u$. Si $u$ est diagonalisable (respectivement trigonalisable), alors $u|_F$ est diagonalisable (respectivement trigonalisable).
+}
+
+\noindent{\textbf{Preuve :}
+Si $u$ est diagonalisable, $\Pi_u$ est scindé à racines simples et annule $u|_F$, donc $u|_F$ est diagonalisable. Si $u$ est trigonalisable, $\chi_{u|_F}$ divise $\chi_u$ qui est scindé, donc $\chi_{u|_F}$ est scindé et $u|_F$ est trigonalisable. \hfill $\square$
+}
+
+\theorem{Théorème}{Co-diagonalisation et co-trigonalisation}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie, et soient $u, v \in \mathcal{L}(E)$ tels que $u \circ v = v \circ u$. Si $u$ et $v$ sont diagonalisables (respectivement trigonalisables), alors ils le sont dans une base commune.
+}
+
+\noindent{\textbf{Preuve :}
+Comme $u$ et $v$ commutent, chaque sous-espace propre $E_\lambda(u)$ est stable par $v$. Si $u$ et $v$ sont diagonalisables, chaque $v|_{E_\lambda(u)}$ est diagonalisable par le lemme précédent, et en recollant les bases propres de $v|_{E_\lambda(u)}$ sur chaque $E_\lambda(u)$ (puisque $E = \bigoplus_{\lambda \in \sigma(u)} E_\lambda(u)$), on obtient une base de diagonalisation commune. Le cas trigonalisable s'établit par récurrence sur $\dim(E)$ en choisissant un vecteur propre commun $e_1$ de $u$ et $v$ dans un sous-espace propre $E_\lambda(u)$. \hfill $\square$
+}
+
+\training{
+    Soit $M = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix} \in \mathcal{M}_3(\mathbb{R})$. Déterminer un polynôme annulateur de degré $2$ de $M$ (en calculant $M^2$), en déduire que $M$ est diagonalisable, et déterminer son polynôme minimal $\Pi_M$ ainsi que ses valeurs propres.
+}
+\noindent\carreaux{8}
+
+\subsection{Décomposition de Dunford}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $v \in \mathcal{L}(E)$ (respectivement $N \in \mathcal{M}_n(K)$). On dit que $v$ (resp. $N$) est \textbf{nilpotent} s'il existe $k \in \mathbb{N}^*$ tel que $v^k = 0$ (resp. $N^k = 0$). Le plus petit entier $k \ge 1$ vérifiant cette propriété est appelé l'\textbf{indice de nilpotence} de $v$, noté $n_v$.
+}
+
+\theorem{Lemme}{Propriétés des endomorphismes nilpotents}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie $n$ et $v \in \mathcal{L}(E)$. Alors $v$ est nilpotent si et seulement si $\chi_v = X^n$ (c'est-à-dire $\chi_v$ est scindé et $\sigma(v) = \{0\}$). Dans ce cas :
+    \begin{enumerate}
+        \item $n_v \le \dim(E)$.
+        \item $v$ est diagonalisable si et seulement si $v = 0$.
+        \item Si $w \in \mathcal{L}(E)$ est nilpotent et commute avec $v$, alors $v + w$ est nilpotent.
+    \end{enumerate}
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\theorem{Lemme}{Stabilité et nilpotence sur les noyaux itérés}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie, $u \in \mathcal{L}(E)$ et $\lambda \in \sigma(u)$. Pour tout entier $m \ge 1$, le sous-espace $F_\lambda^m = \ker((u - \lambda \mathrm{Id}_E)^m)$ est stable par $u$, et l'endomorphisme induit $(u - \lambda \mathrm{Id}_E)|_{F_\lambda^m}$ est nilpotent.
+}
+
+\noindent{\textbf{Preuve :}
+Comme $u$ commute avec $(u - \lambda \mathrm{Id}_E)^m$, $F_\lambda^m$ est stable par $u$. De plus, par définition de $F_\lambda^m$, $\big((u - \lambda \mathrm{Id}_E)|_{F_\lambda^m}\big)^m = 0$, donc $(u - \lambda \mathrm{Id}_E)|_{F_\lambda^m}$ est nilpotent d'indice $\le m$. \hfill $\square$
+}
+
+\definition{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. Pour tout $\lambda \in \sigma(u)$ de multiplicité algébrique $m_\lambda$, le sous-espace stable
+    \[
+    K_\lambda = \ker\big((u - \lambda \mathrm{Id}_E)^{m_\lambda}\big)
+    \]
+    est appelé \textbf{sous-espace caractéristique} de $u$ associé à la valeur propre $\lambda$.
+}
+
+\theorem{Théorème}{Décomposition de Dunford}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. On suppose que le polynôme caractéristique $\chi_u$ est scindé sur $K$. Alors il existe un unique couple $(d, v) \in \mathcal{L}(E)^2$ tel que :
+    \begin{enumerate}
+        \item $u = d + v$,
+        \item $d$ est diagonalisable,
+        \item $v$ est nilpotent,
+        \item $d \circ v = v \circ d$.
+    \end{enumerate}
+    De plus, $d$ et $v$ sont des polynômes en $u$ : il existe $(P, Q) \in K[X]^2$ tels que $d = P(u)$ et $v = Q(u)$.
+}
+
+\noindent{\textbf{Preuve :}
+\textbf{Existence :} Comme $\chi_u = \prod_{\lambda \in \sigma(u)} (X - \lambda)^{m_\lambda}$ annule $u$, le lemme des noyaux fournit la décomposition en somme directe de sous-espaces stables $E = \bigoplus_{\lambda \in \sigma(u)} K_\lambda$. On définit $d \in \mathcal{L}(E)$ par $d|_{K_\lambda} = \lambda \mathrm{Id}_{K_\lambda}$ pour tout $\lambda \in \sigma(u)$ et $v = u - d$. Alors $d$ est diagonalisable, $v|_{K_\lambda} = (u - \lambda \mathrm{Id}_E)|_{K_\lambda}$ est nilpotent donc $v$ est nilpotent, et $d$ et $v$ commutent sur chaque $K_\lambda$ donc sur $E$. Par ailleurs, les polynômes $Q_\lambda = \prod_{\mu \in \sigma(u) \setminus \{\lambda\}} (X - \mu)^{m_\mu}$ sont premiers entre eux dans leur ensemble, donc $\sum_{\lambda \in \sigma(u)} U_\lambda Q_\lambda = 1$ par Bézout ; en posant $P = \sum_{\lambda \in \sigma(u)} \lambda U_\lambda Q_\lambda$, on vérifie que $P(u)|_{K_\mu} = \mu \mathrm{Id}_{K_\mu} = d|_{K_\mu}$, d'où $d = P(u)$ et $v = u - P(u)$.\\
+\textbf{Unicité :} Si $u = d' + v'$ est une autre décomposition de Dunford, alors $d'$ et $v'$ commutent avec $u = d' + v'$, donc avec tout polynôme en $u$, en particulier avec $d$ et $v$. Ainsi $d - d' = v' - v$ est à la fois diagonalisable (somme de deux endomorphismes diagonalisables qui commutent) et nilpotent (somme de deux endomorphismes nilpotents qui commutent), d'où $d - d' = 0$ et $v' - v = 0$. \hfill $\square$
+}
+
+\subsection{Réduction de Jordan}
+
+\definition{
+    \begin{itemize}
+        \item Soient $p \in \mathbb{N}^*$ et $\lambda \in K$. On appelle \textbf{cellule de Jordan} de taille $p$ associée à $\lambda$ la matrice $J_{p, \lambda} \in \mathcal{M}_p(K)$ définie par :
+        \[
+        J_{p, \lambda} = \begin{pmatrix}
+            \lambda & 1 & & 0 \\
+            & \lambda & \ddots & \\
+            & & \ddots & 1 \\
+            0 & & & \lambda
+        \end{pmatrix}
+        \]
+        \item Un \textbf{bloc de Jordan} $J_\lambda \in \mathcal{M}_r(K)$ est une matrice diagonale par blocs de la forme $J_\lambda = \mathrm{diag}(J_{r_1, \lambda}, \dots, J_{r_h, \lambda})$ avec $\sum_{i=1}^h r_i = r$.
+        \item On dit que $u \in \mathcal{L}(E)$ admet une \textbf{forme de Jordan} s'il existe une base $\mathcal{B}$ de $E$ (appelée \textbf{base de Jordan}) dans laquelle $\mathrm{Mat}_{\mathcal{B}}(u) = \mathrm{diag}(J_{\lambda_1}, \dots, J_{\lambda_p})$ où chaque $J_{\lambda_k}$ est un bloc de Jordan.
+    \end{itemize}
+}
+
+\theorem{Lemme}{Croissance stricte des noyaux itérés d'un endomorphisme nilpotent}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $v \in \mathcal{L}(E)$ un endomorphisme nilpotent d'indice de nilpotence $n_v$. Alors :
+    \[
+    \{0_E\} = \ker(v^0) \subsetneq \ker(v) \subsetneq \ker(v^2) \subsetneq \cdots \subsetneq \ker(v^{n_v}) = E
+    \]
+    et pour tout $i \ge n_v$, $\ker(v^i) = E$.
+}
+
+\noindent{\textbf{Preuve :}
+Si $\ker(v^{i-1}) = \ker(v^i)$ pour un $i \in \{1, \dots, n_v\}$, alors pour tout $x \in \ker(v^{i+1})$, $v(x) \in \ker(v^i) = \ker(v^{i-1})$, donc $x \in \ker(v^i)$. Par récurrence, la suite des noyaux stationne à partir du rang $i-1$, ce qui impose $i - 1 \ge n_v$, absurde. \hfill $\square$
+}
+
+\theorem{Proposition}{Existence d'une base de Jordan pour un endomorphisme nilpotent}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $v \in \mathcal{L}(E)$ un endomorphisme nilpotent. Alors $v$ admet une base de Jordan.
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\vocabulary{
+    Pour $u \in \mathcal{L}(E)$, $\lambda \in \sigma(u)$ et $k \in \mathbb{N}^*$, on note :
+    \[
+    d_{k, \lambda} = \dim\big(\ker(u - \lambda \mathrm{Id}_E)^k\big) - \dim\big(\ker(u - \lambda \mathrm{Id}_E)^{k-1}\big)
+    \]
+}
+
+\theorem{Lemme}{Structure de Jordan d'un endomorphisme nilpotent}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $v \in \mathcal{L}(E)$ un endomorphisme nilpotent d'indice $n_v$. Dans toute forme de Jordan de $v$, la taille maximale d'une cellule de Jordan est $n_v$, et pour tout $k \in \{1, \dots, n_v\}$, le nombre de cellules de Jordan de taille supérieure ou égale à $k$ vaut $d_{k, 0}$, tandis que le nombre de cellules de Jordan de taille exactement $k$ vaut $d_{k, 0} - d_{k+1, 0}$.
+}
+
+\noindent{\textbf{Preuve :}
+Pour une cellule $J_{s, 0}$ de taille $s$, $\dim(\ker(J_{s, 0}^k)) = \min(k, s)$. En notant $n_j$ le nombre de cellules de taille $j$ dans une forme de Jordan $J_0$ de $v$, on obtient $\dim(\ker(J_0^k)) = \sum_{j=1}^{k-1} j n_j + k \sum_{j \ge k} n_j$, d'où $d_{k, 0} = \dim(\ker(J_0^k)) - \dim(\ker(J_0^{k-1})) = \sum_{j \ge k} n_j$, et donc $n_k = d_{k, 0} - d_{k+1, 0}$. \hfill $\square$
+}
+
+\theorem{Théorème}{Théorème de réduction de Jordan}{false}{
+    Soit $E$ un $K$-espace vectoriel de dimension finie et $u \in \mathcal{L}(E)$. On suppose que $\chi_u$ est scindé sur $K$. Alors $\Pi_u$ est scindé sur $K$ et $u$ admet une base de Jordan. En écrivant
+    \[
+    \Pi_u = \prod_{\lambda \in \sigma(u)} (X - \lambda)^{r_\lambda}
+    \]
+    pour chaque $\lambda \in \sigma(u)$, la taille maximale d'une cellule de Jordan du bloc $J_\lambda$ est $r_\lambda$, et pour tout $k \in \{1, \dots, r_\lambda\}$, le nombre de cellules de Jordan de taille $k$ dans $J_\lambda$ vaut :
+    \[
+    d_{k, \lambda} - d_{k+1, \lambda}
+    \]
+}
+
+\ndlr{cf. Laurent pour la preuve.}
+
+\method{Déterminer la forme de Jordan et une base de Jordan d'un endomorphisme $u \in \mathcal{L}(E)$}{
+    \begin{enumerate}
+        \item \textbf{Calcul du polynôme minimal $\Pi_u$ :} Calculer $\chi_u = \prod_{\lambda \in \sigma(u)} (X - \lambda)^{m_\lambda}$ (qui doit être scindé). Pour chaque $\lambda \in \sigma(u)$, déterminer l'indice de nilpotence $r_\lambda = \inf\big\{r \in \mathbb{N}^*, \; \dim\ker((u - \lambda \mathrm{Id}_E)^r) = m_\lambda\big\}$ de $(u - \lambda \mathrm{Id}_E)|_{K_\lambda}$. On a alors $\Pi_u = \prod_{\lambda \in \sigma(u)} (X - \lambda)^{r_\lambda}$.
+        \item \textbf{Construction de la forme de Jordan :} Pour chaque $\lambda \in \sigma(u)$ et chaque $k \in \{1, \dots, r_\lambda\}$, calculer $d_{k, \lambda} = \dim\ker((u - \lambda \mathrm{Id}_E)^k) - \dim\ker((u - \lambda \mathrm{Id}_E)^{k-1})$. Le nombre de cellules de Jordan de taille $k$ dans $J_\lambda$ est égal à $d_{k, \lambda} - d_{k+1, \lambda}$ (avec $d_{r_\lambda + 1, \lambda} = 0$). On assemble ensuite les blocs $J_\lambda$ diagonalement.
+        \item \textbf{Construction d'une base de Jordan :} Pour chaque $\lambda \in \sigma(u)$, construire un tableau à $r_\lambda$ lignes :
+        \begin{itemize}
+            \item Placer sur la première ligne (ligne $r_\lambda$) une base d'un supplémentaire de $\ker((u - \lambda \mathrm{Id}_E)^{r_\lambda - 1})$ dans $\ker((u - \lambda \mathrm{Id}_E)^{r_\lambda})$.
+            \item Appliquer $u - \lambda \mathrm{Id}_E$ à ces vecteurs et compléter la famille libre obtenue en une base d'un supplémentaire de $\ker((u - \lambda \mathrm{Id}_E)^{r_\lambda - 2})$ dans $\ker((u - \lambda \mathrm{Id}_E)^{r_\lambda - 1})$ (ligne $r_\lambda - 1$).
+            \item Itérer jusqu'à obtenir une base de $\ker(u - \lambda \mathrm{Id}_E)$ sur la dernière ligne (ligne $1$).
+            \item Lire les vecteurs colonne par colonne, de bas en haut, puis réunir les familles obtenues pour chaque valeur propre $\lambda \in \sigma(u)$.
+        \end{itemize}
+    \end{enumerate}
+}
+
+\newpage
+\tableofcontents
+
+\section*{Crédits}
+Ce cours est mis à disposition selon les termes de la Licence Creative Commons \ccbyncsa\ \textbf{Attribution - Pas d'Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International}. 
+Pour voir une copie de cette licence, visitez \url{http://creativecommons.org/licenses/by-nc-sa/4.0/}.
+
+\end{document}
