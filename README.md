@@ -1,6 +1,6 @@
 # dl-mathinfo-vault
 
-Ce dépôt centralise mes cours et exercices de mathématiques et d'informatique à l'UniversitéParis Cité.
+Ce dépôt centralise mes cours et exercices de mathématiques et d'informatique à l'Université Paris Cité.
 
 > [!NOTE]
 > Si votre objectif est simplement de consulter les cours et les documents finalisés, il est fortement recommandé de vous rendre directement sur le site [ewenrdo.fr](https://ewenrdo.fr/ressources).
@@ -30,7 +30,7 @@ Les contributions pour corriger une coquille, améliorer un exercice ou proposer
 3. **Tester la compilation :** Assurez-vous que votre document compile correctement en local en vous plaçant dans son dossier de travail et en veillant à ce que les chemins relatifs pointent bien vers le dossier `components/` à la racine.
 4. **Proposer une Pull Request :** Soumettez votre contribution en ouvrant une Pull Request sur le dépôt pour relecture.
 
-**Attention :** S'il vous plait, n'envoyez pas les documents modifiés compilés (PDF) mais uniquement les fichiers `.tex` et les éventuels fichiers de ressources (images, etc.) nécessaires à la compilation dans votre Pull Request. Cela permet de garder le dépôt léger et de faciliter la maintenance.
+**Attention :** S'il vous plait, n'envoyez pas les documents modifiés compilés (PDF) mais uniquement les fichiers `.tex` et les éventuels fichiers de ressources (images, etc.) nécessaires à la compilation dans votre Pull Request. Cela permet d'éviter des conflits compliqués...
 
 ---
 
@@ -43,5 +43,7 @@ Ce projet a bénéficié des contributions des personnes suivantes :
 
 > [!WARNING]
 > De manière ponctuelle, de l'intelligence artificielle _(via Copilot)_ est utilisée pour écrire plus rapidement certaines parties du cours lorsque je suis en amphithéâtre. Ces parties sont **systématiquement relues et corrigées** directement pour garantir la qualité du contenu.
+> 
+> L'utilisation d'intelligence artificielle dans un cadre autre que celui-ci est systématiquement mentionnée dans les crédits des documents.
 
 Les contributions sous forme de propositions de modification ou de correction de coquilles via des Pull Requests sont également enregistrées directement dans l'historique des commits du dépôt.
