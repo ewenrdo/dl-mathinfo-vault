@@ -24,11 +24,14 @@
 
 \begin{document}
 \docTitle{Résumé de cours PR5}
-\ndlr{Cours de 2026-2027 d'Intégration et Probabilités}
+
+\disclaimer{Cours de 2026-2027 d'Intégration et Probabilités}
 
 \section{Tribus, Mesures, Application mesurables, construction de l'intégrale, propriété de l'intégrale}
 
-\subsection{Tribus, Mesures, Espace mesurés/probabilisés, exemples fondammentaux}
+\subsection{Tribus, Mesures, Espace mesurés / probabilisés, Exemples fondammentaux}
+
+\subsubsection{Tribus, Mesures, Espaces mesurés / probabilisés}
 
 Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble quelconque.
 
@@ -59,7 +62,6 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
         \item Lorsque $\mathbb{P}$ est une probabilité sur $(\Omega, \mathcal{F})$, on dit que $(\Omega, \mathcal{F}, \mathbb{P})$ est un \textbf{espace probabilisé}.
     \end{itemize}
 }
-
 \theorem{Proposition}{Propriété de mesures}{false}{
     \begin{enumerate}
         \item Si $A_1, ..., A_n$ sont dans $\mathcal{F}$ et deux à deux disjoints, alors $\mu(\bigcup_{k=1}^n A_k) = \sum_{k=1}^n \mu(A_k)$.
@@ -68,15 +70,92 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
         \item   \begin{enumerate}
                     \item Si $(A_n) \in \mathcal{F}^\mathbb{N}$ est croissante, alors $\mu(\bigcup_{n \in \mathbb{N}}A_n) = \lim_{n \to +\infty}\mu(A_n)$.
                     \item Si $(A_n) \in \mathcal{F}^\mathbb{N}$ est décroissante et si il existe $n_0 \in \mathbb{N}$ tel que $\mu(A_{n_0})<\infty$, alors 
-                    $$\mu(\bigcap_{n \in \mathbb{N}}A_n) = \lim_{n \to +\infty} \mu(A_n).$$
+                    $$\mu(\bigcap_{n \in \mathbb{N}}A_n) = \lim_{n \to +\infty} \mu(A_n)$$
                 \end{enumerate}
     \end{enumerate}
 }
 
+\theorem{Proposition}{}{false}{
+    Soit $I$ un ensemble quelconque d'indices. \\
+    Si pour tout $i \in I$, $\mathcal{F}_i$ est une tribu sur $\Omega$, alors $\bigcap_{i \in I} \mathcal{F}_i$ est également une tribu sur $\Omega$. 
+}
 \definition{
-    Soit $I$ un ensemble quelconque d'indice
+    Soit $A \in \mathcal{P}(\Omega)$. La \textbf{tribu engendrée} par $A$, \textbf{notée $\sigma(A)$} est la plus petite tribu contenant $A$ : 
+    $$\sigma(A)=\bigcap_{\substack{\mathcal{F} \text{ tribu sur }\Omega\\
+                            \mathcal{F} \subset A }} \mathcal{F}$$
+    Si $\Omega$ est topologique, la tribu engendrée par les ouverts de $\Omega$ est appelée \textbf{tribu borélienne} de $\Omega$, on la \textbf{note $\mathcal{B}(\Omega)$}. 
 }
 
+\example{ Exemples de tribus
+    \begin{itemize}
+        \item Tribu grossière : $\{\emptyset, \Omega\}$.
+        \item Tribu des parties : $\mathcal{P}(\Omega)$.
+        \item Tribu engendrée par une partition finie ou dénombrable $(A_i)_{i \in I}$ de $\Omega$ : $\mathcal{F} = \{\bigcup_{j \in J} A_j : J\subset I \}$.
+        \item Tribu borélienne de $\mathbb{R}$, de $\mathbb{R}^d$.
+    \end{itemize}
+}
+
+\theorem{Théorème}{Tribu borélienne de $\mathbb{R}$, $\mathbb{R}^d$}{false}{
+    \begin{itemize}
+        \item La tribu des boréliens de $\mathbb{R}$ est engendrée par les intervalles ouverts de $\mathbb{R}$, les intervalles fermés, et même par seulement certains de ces intervalles
+            \begin{align*}
+                \mathcal{B}(\mathbb{R}) &= \sigma(\{]a, b[, a<b, a,b\in \mathbb{R}\}) = \sigma(\{[a, b], a<b, a,b\in \mathbb{R}\}) \\
+                &=\sigma(\{]-\infty, a], a \in \mathbb{R}\}) = \sigma(\{]-\infty, a], a \in \mathbb{Q}\})
+            \end{align*}
+        \item La tribu des boréliens de $\mathbb{R}^d$ est engendrée par les pavés ouverts (respectivement fermés) de $\mathbb{R}^d$, et même par une sous-classe de ces pavés
+            \begin{align*}
+                \mathcal{B}(\mathbb{R}^d) &= \sigma(\{\prod_{i=1}^d ]a_i, b_i[, a_i<b_i, a_i,b_i\in\mathbb{R}\}) \\
+                &= \sigma(\{\prod_{i=1}^d ]-\infty, a_i], a_i\in\mathbb{Q}\})
+            \end{align*}
+    \end{itemize}
+}
+
+\example{Exemples fondammentaux de mesures
+    \begin{itemize}
+        \item[] \textbf{Mesure de Dirac} : Si $(\Omega, \mathcal{F})$ est un espace probabilisé, et $a \in \Omega$, on définit la mesure $\delta_a$ sur $(\Omega, \mathcal{F})$ par 
+            $$\delta_a(A)=\indic{a \in A}, \quad \forall A \in \mathcal{F}$$
+        \item[] \underline{Cadre discret} : Si $\Omega$ est fini ou dénombrable, $\mathcal{F}=\mathcal{P}(\Omega)$, une mesure $\mu$ est forcément une \textbf{mesure atomique} et entièrement caractérisée par ses atomes $\mu(\{k\})=m_k, k \in \Omega$. En effet, on a alors $\mu(A)=\sum_{k \in A}m_k$ pour tout $A \in \mathcal{F}$, c'est-à-dire $\mu = \sum_{k \in A} m_k \delta_k$.\\
+        Lorsque $m_k=1$ pour tout $k \in \Omega$, $\mu$ est appelée \textbf{mesure de comptage} sur $\Omega$. Lorsque $\sum_{k \in \Omega}m_k=1$, $\mu$ est une probabilité.
+    \end{itemize}
+}
+
+\theorem{Théorème}{Mesure de Lebesgue}{false}{
+    \begin{itemize}
+        \item Il existe une unique mesure $\lambda$ sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$ qui coïncide avec la notion habituelle de longueur sur les segments, c'est-à-dire telle que pour tout $a \le b$, $\lambda([a, b])=b-a$.\\
+        Cette mesure $\lambda$ est appelée \textbf{mesure de Lebesgue}.
+        \item Il existe une unique mesure $\lambda_2$ sur $(\mathbb{R}^2, \mathcal{B}(\mathbb{R}^2))$ qui coïncide avec la notion habituelle d'aire sur les rectangles, c'est-à-dire telle que pour tous $a_1 \le b_1, a_2 \le b_2$, $\lambda_2([a_1, b_1]\times[a_2, b_2])=(b_1-a_1)(b_2-a_2)$.
+        \item Soit $d \in \mathbb{N}^*$, il existe une unique mesure $\lambda_d$ sur $(\mathbb{R}^d, \mathcal{B}(\mathbb{R}^d))$ telle que pour tous $a_i \le b_i$, $i=1, ..., d$, $$\lambda_d(\prod_{i=1}^d [a_i, b_i])=\prod_{i=1}^d(b_i-a_i)$$
+        Cette mesure $\lambda_d$ est appelée \textbf{mesure de Lebesgue $d$-dimensionnelle}.
+    \end{itemize}
+}
+
+\definition{
+    L'\textbf{espace canonique} est l'espace $(\Omega, \mathcal{F}, \mathbb{P})$ tel que $\Omega=(0, 1), \quad \mathcal{F}=\mathcal{B}((0, 1)), \quad \mathbb{P}=\lambda_{|(0, 1)}$.
+}
+
+\subsubsection{Le cas particulier des mesures de probabilité sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$}
+
+\definition{Soit $\mathbb{P}$ une mesure de probabilité sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$. 
+    On appelle \textbf{fonction de répartition} de $\mathbb{P}$ et on \textbf{note $F_\mathbb{P}$} la fonction 
+    $$F_\mathbb{P} : \begin{cases}  \mathbb{R} \to [0, 1] \\
+                                    a \mapsto \mathbb{P}(]-\infty, a]) 
+                \end{cases}$$
+}
+\theorem{Proposition}{}{false}{
+    La fonction de répartition caractérise la loi : Si $\mathbb{P}_1$ et $\mathbb{P}_2$ sont deux mesures de probabilité sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$, on a $$F_{\mathbb{P}_1}=F_{\mathbb{P}_2} \iff \mathbb{P}_1 = \mathbb{P}_2$$
+}
+\theorem{Proposition}{Propriétés des fonctions de répartition}{false}{
+    La fonction de répartition $F_\mathbb{P}$ est croissante, continue à droite et vérifie $\lim_{a \to -\infty} F_\mathbb{P} = 0$ et $ \lim_{a \to +\infty} F_\mathbb{P} = 1$. \\
+    De plus, si on note $F_\mathbb{P}(a^-) = \lim_(x \to a, x<a) F_\mathbb{P}(x)$, on a $\mathbb{P}(\{a\}) = F_\mathbb{P}(a)-F_\mathbb{P}(a^-)$, de sorte que $F_\mathbb{P}$ est continue en $a$ si et seulement si $\mathbb{P}(\{a\})=0$.
+}
+
+\subsection{Application mesurable / Variables aléatoires, Mesures-images / Loi}
+
+
+
+
+\newpage
+\tableofcontents
 
 
 \end{document}
