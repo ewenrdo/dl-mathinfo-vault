@@ -1,0 +1,82 @@
+\documentclass{article}
+
+\usepackage[a4paper, left=1.5cm, right=1.5cm, top=2cm, bottom=2cm]{geometry}
+
+\usepackage{../../../../components/mathtex}
+\usepackage{pgfplots}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{ccicons}
+\usepackage{caption}
+\usepackage{tabularx}
+\usepackage{subcaption}
+
+% Configuration des en-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{} % reset tout
+
+\fancyhead[L]{DL3 Math-Info PR5}
+\fancyhead[C]{Intégration et probabilités}
+\fancyhead[R]{2026-2027}
+
+\fancyfoot[L]{CAI Laurent}
+\fancyfoot[R]{\thepage}
+
+\begin{document}
+\docTitle{Résumé de cours PR5}
+\ndlr{Cours de 2026-2027 d'Intégration et Probabilités}
+
+\section{Tribus, Mesures, Application mesurables, construction de l'intégrale, propriété de l'intégrale}
+
+\subsection{Tribus, Mesures, Espace mesurés/probabilisés, exemples fondammentaux}
+
+Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble quelconque.
+
+\definition{
+    $\mathcal{F}$ est une \textbf{tribu} sur $\Omega$ si et seulement si 
+    \begin{itemize}
+        \item[$(i)$]    $\Omega \in \mathcal{F}$,
+        \item[$(ii)$]   Si $A \in \mathcal{F}$, alors $\Omega \setminus A \in \mathcal{F}$,
+        \item[$(iii)$]  Si $A_n \in \mathcal{F}$ $\forall n \in \mathbb{N}$, alors $\bigcup_{n \in \mathbb{N}}A_n \in \mathcal{F}$.
+    \end{itemize}
+}
+
+\vocabulary{Si $\mathcal{F}$ est une tribu sur $\Omega$, on dit que $(\Omega, \mathcal{F})$ est un \textbf{espace mesurable}.}
+
+\definition{
+    $\mu$ est une \textbf{mesure positive} sur $(\Omega, \mathcal{F})$ si et seulement si $\mu : \mathcal{F} \to \mathbb{R}_+ \cup \{+\infty\}$ est telle que 
+    \begin{itemize}
+        \item[$(i)$]    $\mu(\emptyset)=0$,
+        \item[$(ii)$]   Si les $A_n$, $n \in \mathbb{N}$ sont des éléments de $\mathbb{F}$ deux à deux disjoints, alors $\mu(\bigcup_{n \in \mathbb{N}} A_n) = \sum_{n \in \mathbb{N}} \mu(A_n)$
+    \end{itemize}
+}
+\vocabulary{Si $\mathcal{F}$ est une tribu sur $\Omega$ et $\mu$ une mesure sur $(\Omega, \mathcal{F})$, on dit que le triplet $(\Omega, \mathcal{F}, \mu)$ est un \textbf{espace mesuré}.}
+\vocabulary{
+    \begin{itemize}
+        \item Lorsque $\mu(\Omega)=1$, on dit que $\mu$ est une \textbf{probabilité} (ou une mesure de probabilité) sur $\Omega$.
+        \item Lorsque $\mu(\Omega)<\infty$, on dit que $\mu$ est une \textbf{mesure finie} sur $\Omega$.
+        \item Lorsqu'il existe $(\Omega_n) \in \mathcal{P}(\Omega)^\mathbb{N}$ tels que $\bigcup_{n \in \mathbb{N}} \Omega_n = \Omega$ et $\mu(\Omega_n)<\infty$ $\forall n \in \mathbb{N}$, on dit que $\mu$ est une \textbf{mesure $\sigma$-finie} sur $\Omega$. Les mesures considérées dans la suite sont à minima $\sigma$-finies.
+        \item Lorsque $\mathbb{P}$ est une probabilité sur $(\Omega, \mathcal{F})$, on dit que $(\Omega, \mathcal{F}, \mathbb{P})$ est un \textbf{espace probabilisé}.
+    \end{itemize}
+}
+
+\theorem{Proposition}{Propriété de mesures}{false}{
+    \begin{enumerate}
+        \item Si $A_1, ..., A_n$ sont dans $\mathcal{F}$ et deux à deux disjoints, alors $\mu(\bigcup_{k=1}^n A_k) = \sum_{k=1}^n \mu(A_k)$.
+        \item Si $A \subset B$ sont tous deux dans $\mathcal{F}$, alors $\mu(A) \le \mu(B)$.\\
+            De plus, si $\mu(A)<\infty$, alors $\mu(B \setminus A)=\mu(B)-\mu(A)$.
+        \item   \begin{enumerate}
+                    \item Si $(A_n) \in \mathcal{F}^\mathbb{N}$ est croissante, alors $\mu(\bigcup_{n \in \mathbb{N}}A_n) = \lim_{n \to +\infty}\mu(A_n)$.
+                    \item Si $(A_n) \in \mathcal{F}^\mathbb{N}$ est décroissante et si il existe $n_0 \in \mathbb{N}$ tel que $\mu(A_{n_0})<\infty$, alors 
+                    $$\mu(\bigcap_{n \in \mathbb{N}}A_n) = \lim_{n \to +\infty} \mu(A_n).$$
+                \end{enumerate}
+    \end{enumerate}
+}
+
+\definition{
+    Soit $I$ un ensemble quelconque d'indice
+}
+
+
+
+\end{document}
