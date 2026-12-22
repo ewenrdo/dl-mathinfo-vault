@@ -35,6 +35,7 @@
 
 Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble quelconque.
 
+\phantomsection \label{tribu}
 \definition{
     $\mathcal{F}$ est une \textbf{tribu} sur $\Omega$ si et seulement si $\mathcal{F} \subset \mathcal{P}(\Omega)$ est telle que : 
     \begin{itemize}
@@ -43,9 +44,9 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
         \item[$(iii)$]  Si $A_n \in \mathcal{F}$ $\forall n \in \mathbb{N}$, alors $\bigcup_{n \in \mathbb{N}}A_n \in \mathcal{F}$.
     \end{itemize}
 }
-
 \vocabulary{Si $\mathcal{F}$ est une tribu sur $\Omega$, on dit que $(\Omega, \mathcal{F})$ est un \textbf{espace mesurable}.}
 
+\phantomsection \label{mesure}
 \definition{
     $\mu$ est une \textbf{mesure positive} sur $(\Omega, \mathcal{F})$ si et seulement si $\mu : \mathcal{F} \to \mathbb{R}_+ \cup \{+\infty\}$ est telle que 
     \begin{itemize}
@@ -62,6 +63,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
         \item Lorsque $\mathbb{P}$ est une probabilité sur $(\Omega, \mathcal{F})$, on dit que $(\Omega, \mathcal{F}, \mathbb{P})$ est un \textbf{espace probabilisé}.
     \end{itemize}
 }
+
 \theorem{Proposition}{Propriété de mesures}{false}{
     \begin{enumerate}
         \item Si $A_1, ..., A_n$ sont dans $\mathcal{F}$ et deux à deux disjoints, alors $\mu(\bigcup_{k=1}^n A_k) = \sum_{k=1}^n \mu(A_k)$.
@@ -79,6 +81,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
     Soit $I$ un ensemble quelconque d'indices. \\
     Si pour tout $i \in I$, $\mathcal{F}_i$ est une tribu sur $\Omega$, alors $\bigcap_{i \in I} \mathcal{F}_i$ est également une tribu sur $\Omega$. 
 }
+\phantomsection \label{engendrée}
 \definition{
     Soit $A \in \mathcal{P}(\Omega)$. La \textbf{tribu engendrée} par $A$, \textbf{notée $\sigma(A)$} est la plus petite tribu contenant $A$ : 
     $$\sigma(A)=\bigcap_{\substack{\mathcal{F} \text{ tribu sur }\Omega\\
@@ -118,7 +121,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
         Lorsque $m_k=1$ pour tout $k \in \Omega$, $\mu$ est appelée \underline{mesure de comptage} sur $\Omega$. Lorsque $\sum_{k \in \Omega}m_k=1$, $\mu$ est une probabilité.
     \end{itemize}
 }
-
+\phantomsection \label{lebesgue}
 \theorem{Théorème}{Mesure de Lebesgue}{false}{
     \begin{itemize}
         \item Il existe une unique mesure $\lambda$ sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$ qui coïncide avec la notion habituelle de longueur sur les segments, c'est-à-dire telle que pour tout $a \le b$, $\lambda([a, b])=b-a$.\\
@@ -135,6 +138,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
 
 \subsubsection{Le cas particulier des mesures de probabilité sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$}
 
+\phantomsection \label{répartition}
 \definition{Soit $\mathbb{P}$ une mesure de probabilité sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$. 
     On appelle \textbf{fonction de répartition} de $\mathbb{P}$ et on \textbf{note $F_\mathbb{P}$} la fonction 
     $$F_\mathbb{P} : \begin{cases}  \mathbb{R} \to [0, 1] \\
@@ -151,21 +155,22 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
 
 \subsection{Application mesurable / Variables aléatoires, Mesure-image / Loi}
 
+\phantomsection \label{mesurable}
 \definition{ Soient $(E, \mathcal{E}), (F, \mathcal{F})$ deux espaces mesurables. \\
-    On dit que $f : E \to F$ est une \textbf{application mesurable} de $E$ muni de $\mathcal{E}$ dans $F$ muni de $\mathcal{F}$, et on \textbf{note} 
+    On dit que $f : E \to F$ est une \underline{application mesurable} de $E$ muni de $\mathcal{E}$ dans $F$ muni de $\mathcal{F}$, et on \textbf{note} 
     $$f : (E, \mathcal{E}) \xrightarrow{\textcircled{\tiny m}} (F, \mathcal{F}) \quad \text{si et seulement si}\quad \forall B \in \mathcal{F}, \quad f^{-1}(B) \in \mathcal{E}$$
 }
 \vocabulary{Lorsque $E=\mathbb{R}^d, G=\mathbb{R}^k$, muni de leur tribu boréliennes, on parle d'application \textbf{borélienne} pour désigner une application mesurable.}
 \definition{
     Soient $(\Omega, F, \mathcal{F})$ un espace mesuré, $(G, \mathcal{G})$ un espace mesurable et $f : (F, \mathcal{F}) \xrightarrow{\textcircled{\tiny m}} (G, \mathcal{G})$ une application mesurable.
-    On appelle \textbf{mesure-image de $\mu$ par $f$} et on \textbf{note $\mu_f$ ou $f \circ \mu$} la mesure sur $(G, \mathcal{G})$ : 
+    On appelle \underline{mesure-image} de $\mu$ par $f$ et on \textbf{note $\mu_f$ ou $f \circ \mu$} la mesure sur $(G, \mathcal{G})$ : 
     $$\forall B \in \mathcal{G}, \quad \mu_f(B)=\mu(f^{-1}(B))$$
 }
 
 \definition{Soit $(\Omega, \mathcal{F}, \mathbb{P})$ un espace probabilisé.
     \begin{itemize}
-        \item Si $(E, \mathcal{E})$ est un espace mesurable, une \textbf{variable aléatoire} construite sur $(\Omega, \mathcal{F}, \mathbb{P})$ et à valeurs dans $E$ est simplement une application mesurable : $$X : (\Omega, \mathcal{F}) \xrightarrow{\textcircled{\tiny m}} (E, \mathcal{E})$$
-        \item La \textbf{loi $\mathbb{P}_X$ de la variable aléatoire $X$} est la mesure-image de $\mathbb{P}$ par $X$. C'est une probabilité sur $(E, \mathcal{E})$ telle que $$\mathbb{P}_X(B)=\mathbb{P}(\{\omega \in \Omega : X(\omega) \in B\})=:\mathbb{P}(X \in B), \quad \forall B \in \mathcal{E}$$
+        \item Si $(E, \mathcal{E})$ est un espace mesurable, une \underline{variable aléatoire} construite sur $(\Omega, \mathcal{F}, \mathbb{P})$ et à valeurs dans $E$ est simplement une application mesurable : $$X : (\Omega, \mathcal{F}) \xrightarrow{\textcircled{\tiny m}} (E, \mathcal{E})$$
+        \item La \underline{loi} $\mathbb{P}_X$ de la variable aléatoire $X$ est la mesure-image de $\mathbb{P}$ par $X$. C'est une probabilité sur $(E, \mathcal{E})$ telle que $$\mathbb{P}_X(B)=\mathbb{P}(\{\omega \in \Omega : X(\omega) \in B\})=:\mathbb{P}(X \in B), \quad \forall B \in \mathcal{E}$$
         \item Lorsque $E=\mathbb{R}, \mathcal{E} = \mathcal{B}(\mathbb{R})$, on parle de \textbf{variable aléatoire réelle (v.a.r)}. La loi $\mathbb{P}_X$ de $X$ est dans ce cas une probabilité $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$, et on peut donc lui associer sa fonction de répartition $F_X:=F_{\mathbb{P}_X}$ telle que 
         $$F_X(a)=\mathbb{P}_X((-\infty, a])=\mathbb{P}(X \le a), \quad a \in \mathbb{R}$$
         La fonction de répartition $F_X$ caractérise $\mathbb{P}_X$ au sens où $\mathbb{P}_X = \mathbb{P}_Y \iff F_X = F_Y$.
@@ -173,6 +178,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
 }
 \vocabulary{Lorsque $E=\mathbb{R^d}, \mathcal{E} = \mathcal{B}(\mathbb{R^d})$, on dit que $X=(X_1, ..., X_d)$ est une variable aléatoire à valeurs dans $\mathbb{R}^d$ ou un vecteur réel $d$-dimensionnelle.}
 
+\phantomsection \label{mesurable2}
 \theorem{Proposition}{Propriétés}{false}{
     \begin{itemize}
         \item Soit $A \in \mathcal{P}(\Omega)$. 
@@ -201,6 +207,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
 }
 \vocabulary{Lorsque $(\Omega, \mathcal{F})$ est muni d'une probabilité $\mathbb{P}$, on utilise plutôt la notation $X$ que $f$ et on parle de \textbf{variable aléatoire simple}.}
 
+\phantomsection \label{etagée}
 \theorem{Proposition}{}{false}{
     \begin{enumerate}
         \item Une combinaison linéaire de fonctions étagées est étagée.
@@ -240,6 +247,7 @@ On suppose que $(\Omega, \mathcal{F}, \mu)$ est un espace mesuré.
                 $$\int_\Omega f d\rho = \alpha \int_\Omega f d\mu + \beta \int_\Omega f d\nu$$
         \item[] Soit $(f_n) \in \mathfrak{E}_+^\mathbb{N}$ croissante de limite $f \in \mathcal{M}_+$, alors $\lim_{n \to \infty}\int_\Omega f_n d\mu = \int_\Omega f d\mu$. En particulier 
                 $$\int_\Omega f d\mu = \lim_{n \to \infty}[\sum_{k=0}^{n2^n-1}\frac{k}{2^n}\mu(\{\omega : \frac{k}{2^n} \le f(\omega) \le \frac{k+1}{2^n}\})+n2^n\mu(\{\omega : f(\omega) \ge n2^n\})]$$
+        \phantomsection \label{TCM}
         \item[] \textbf{Théorème de convergence monotone :}
                 Si $(f_n) \in \mathcal{M}_+^\mathbb{N}$ est croissante et a pour limite $f \in \mathcal{M}_+$ (au sens où $f_n(x) \rightarrow f(x)$ pour tout $x \in E$), alors 
                 $$\lim_{n \to \infty}\int_E f_n d\mu = \int_E f d\mu$$
@@ -316,13 +324,30 @@ Dans ce paragraphe on suppose que $(\Omega,\mathcal{F},\mathbb{P})$ est un espac
 
 \subsection{Construction explicite d'une variable aléatoire réelle sur l'espace canonique}
 
-
+\definition{L'\underline{espace canonique} est l'espace probabilisé }
 
 
 
 
 \newpage
 \tableofcontents
+
+\vspace{2\baselineskip}
+
+\noindent \textbf{Notions importantes :}
+    \begin{itemize}
+        \item \hyperref[tribu]{Tribu} et espace mesurable
+        \item \hyperref[mesure]{Mesure} et probabilité, mesure finie, mesure $\sigma$-finie, espace mesuré, espace probabilisé
+        \item \hyperref[engendrée]{Tribu engendrée} et tribu borélienne (de $\mathbb{R}$ seulement)
+        \item \hyperref[lebesgue]{Mesure de Lebesgue} sur $\mathbb{R}$
+        \item \hyperref[répartition]{Fonction de répartition} et la proposition sur la caractérisation des loi par les fonctions de répartition
+        \item \hyperref[mesurable]{Application mesurable} et mesure-image, variable aléatoire, loi, variable aléatoire réelle
+        \item \hyperref[mesurable2]{Composition} d'application mesurable, continuité par morceaux et la 2e implication du 2 tiret
+        \item \hyperref[etagée]{Dernier point} de la proposition sur les fonctions étagées
+        \item \hyperref[TCM]{Théorème de convergence monotone}
+    \end{itemize}
+
+
 
 
 \end{document}
