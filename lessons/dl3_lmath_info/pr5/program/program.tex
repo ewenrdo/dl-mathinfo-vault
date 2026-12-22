@@ -36,7 +36,7 @@
 Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble quelconque.
 
 \definition{
-    $\mathcal{F}$ est une \textbf{tribu} sur $\Omega$ si et seulement si 
+    $\mathcal{F}$ est une \textbf{tribu} sur $\Omega$ si et seulement si $\mathcal{F} \subset \mathcal{P}(\Omega)$ est telle que : 
     \begin{itemize}
         \item[$(i)$]    $\Omega \in \mathcal{F}$,
         \item[$(ii)$]   Si $A \in \mathcal{F}$, alors $\Omega \setminus A \in \mathcal{F}$,
@@ -58,7 +58,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
     \begin{itemize}
         \item Lorsque $\mu(\Omega)=1$, on dit que $\mu$ est une \textbf{probabilité} (ou une mesure de probabilité) sur $\Omega$.
         \item Lorsque $\mu(\Omega)<\infty$, on dit que $\mu$ est une \textbf{mesure finie} sur $\Omega$.
-        \item Lorsqu'il existe $(\Omega_n) \in \mathcal{P}(\Omega)^\mathbb{N}$ tels que $\bigcup_{n \in \mathbb{N}} \Omega_n = \Omega$ et $\mu(\Omega_n)<\infty$ $\forall n \in \mathbb{N}$, on dit que $\mu$ est une \textbf{mesure $\sigma$-finie} sur $\Omega$. Les mesures considérées dans la suite sont à minima $\sigma$-finies.
+        \item Lorsqu'il existe $(\Omega_n) \in \mathcal{P}(\Omega)^\mathbb{N}$ tels que $\bigcup_{n \in \mathbb{N}} \Omega_n = \Omega$ et $\mu(\Omega_n)<\infty$ $\forall n \in \mathbb{N}$, on dit que $\mu$ est une \underline{mesure $\sigma$-finie} sur $\Omega$. Les mesures considérées dans la suite sont à minima $\sigma$-finies.
         \item Lorsque $\mathbb{P}$ est une probabilité sur $(\Omega, \mathcal{F})$, on dit que $(\Omega, \mathcal{F}, \mathbb{P})$ est un \textbf{espace probabilisé}.
     \end{itemize}
 }
@@ -83,7 +83,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
     Soit $A \in \mathcal{P}(\Omega)$. La \textbf{tribu engendrée} par $A$, \textbf{notée $\sigma(A)$} est la plus petite tribu contenant $A$ : 
     $$\sigma(A)=\bigcap_{\substack{\mathcal{F} \text{ tribu sur }\Omega\\
                             \mathcal{F} \subset A }} \mathcal{F}$$
-    Si $\Omega$ est topologique, la tribu engendrée par les ouverts de $\Omega$ est appelée \textbf{tribu borélienne} de $\Omega$, on la \textbf{note $\mathcal{B}(\Omega)$}. 
+    Si $\Omega$ est topologique, la tribu engendrée par les ouverts de $\Omega$ est appelée \underline{tribu borélienne} de $\Omega$, on la \textbf{note $\mathcal{B}(\Omega)$}. 
 }
 
 \example{ Exemples de tribus
@@ -112,10 +112,10 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
 
 \example{Exemples fondammentaux de mesures
     \begin{itemize}
-        \item[] \textbf{Mesure de Dirac} : Si $(\Omega, \mathcal{F})$ est un espace probabilisé, et $a \in \Omega$, on définit la mesure $\delta_a$ sur $(\Omega, \mathcal{F})$ par 
+        \item[] \underline{Mesure de Dirac} : Si $(\Omega, \mathcal{F})$ est un espace probabilisé, et $a \in \Omega$, on définit la mesure $\delta_a$ sur $(\Omega, \mathcal{F})$ par 
             $$\delta_a(A)=\indic{a \in A}, \quad \forall A \in \mathcal{F}$$
-        \item[] \underline{Cadre discret} : Si $\Omega$ est fini ou dénombrable, $\mathcal{F}=\mathcal{P}(\Omega)$, une mesure $\mu$ est forcément une \textbf{mesure atomique} et entièrement caractérisée par ses atomes $\mu(\{k\})=m_k, k \in \Omega$. En effet, on a alors $\mu(A)=\sum_{k \in A}m_k$ pour tout $A \in \mathcal{F}$, c'est-à-dire $\mu = \sum_{k \in A} m_k \delta_k$.\\
-        Lorsque $m_k=1$ pour tout $k \in \Omega$, $\mu$ est appelée \textbf{mesure de comptage} sur $\Omega$. Lorsque $\sum_{k \in \Omega}m_k=1$, $\mu$ est une probabilité.
+        \item[] Cadre discret : Si $\Omega$ est fini ou dénombrable, $\mathcal{F}=\mathcal{P}(\Omega)$, une mesure $\mu$ est forcément une \underline{mesure atomique} et entièrement caractérisée par ses atomes $\mu(\{k\})=m_k, k \in \Omega$. En effet, on a alors $\mu(A)=\sum_{k \in A}m_k$ pour tout $A \in \mathcal{F}$, c'est-à-dire $\mu = \sum_{k \in A} m_k \delta_k$.\\
+        Lorsque $m_k=1$ pour tout $k \in \Omega$, $\mu$ est appelée \underline{mesure de comptage} sur $\Omega$. Lorsque $\sum_{k \in \Omega}m_k=1$, $\mu$ est une probabilité.
     \end{itemize}
 }
 
@@ -130,7 +130,7 @@ Sauf précision contraire, l'univers $\Omega$ est dans cette partie un ensemble 
 }
 
 \definition{
-    L'\textbf{espace canonique} est l'espace $(\Omega, \mathcal{F}, \mathbb{P})$ tel que $\Omega=(0, 1), \quad \mathcal{F}=\mathcal{B}((0, 1)), \quad \mathbb{P}=\lambda_{|(0, 1)}$.
+    L'\underline{espace canonique} est l'espace $(\Omega, \mathcal{F}, \mathbb{P})$ tel que $\Omega=(0, 1), \quad \mathcal{F}=\mathcal{B}((0, 1)), \quad \mathbb{P}=\lambda_{|(0, 1)}$.
 }
 
 \subsubsection{Le cas particulier des mesures de probabilité sur $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$}
@@ -249,6 +249,73 @@ On suppose que $(\Omega, \mathcal{F}, \mu)$ est un espace mesuré.
 }
 
 \subsubsection{Fonction intégrables, intégrale d'une fonction intégrable}
+
+\remark{Lorsque $f \in \mathcal{M}$, on peut toujours considérer sa partie positive $f^+=\max(f, 0)$ et sa partie négative $f^-=\max(-f, 0)$.
+    Pour tout $x \in \Omega$, on a $f(\omega) = f^+(\omega) - f^-(\omega)$, et $|f(\omega)| = f^+(\omega) + f^-(\omega)$.
+}
+\definition{
+    On dit que $f \in \mathcal{M}$ est \textbf{intégrable} si et seulement si $\int_\Omega |f| d\mu <\infty$. \\
+    On note $\mathcal{L}^1(\Omega, \mathcal{F}, \mu) = \{f \in \mathcal{M} : \int_\Omega |f| d\mu<\infty\}$ l'ensemble des fonctions intégrables, 
+    et pour une telle fonction $$\int_\Omega f d\mu = \int_\Omega f^+ d\mu - \int_\Omega f^- d\mu \quad \text{l'intégrale de $f$ vis-à-vis de la mesure $\mu$.}$$
+    Enfin, si $A \in \mathcal{F}$, pourvu que $f \indic{A} \in \mathcal{L}^1(\Omega, \mathcal{F}, \mu)$, on note $\int_A f d\mu := \int_\Omega f \indic{A} d\mu$.
+}
+
+\theorem{Théorème}{Propriété de l'intégrale, suite}{false}{
+    \begin{itemize}
+        \item[] \textbf{Positivité :} 
+            Si $f, g \in \mathcal{L}^1(\Omega, \mathcal{F}, \mu)$ et si $f \le g$, alors $\int_\Omega f d\mu \le \int_\Omega g d\mu$.
+        \item[] \textbf{"Inégalité triangulaire" :} 
+            Si $f \in \mathcal{L}^1(\Omega, \mathcal{F}, \mu)$, alors $|\int_\Omega f d\mu| \le \int_\Omega |f| d\mu$
+        \item[] \textbf{Linéarité :}
+            Si $f, g \in \mathcal{L}^1(\Omega, \mathcal{F}, \mu)$ et $\alpha, \beta \in \mathbb{R}$, alors $\int_\Omega (\alpha f + \beta g) d\mu = \alpha \int_\Omega f d\mu + \beta \int_\Omega g d\mu$. 
+    \end{itemize}
+}
+
+\subsection{Le cas particulier de l'intégrale de Lebesgue. Notion de densité vis-à-vis de la mesure de Lebesgue}
+
+\remark{Si on considère l'espace mesuré $(\Omega=\mathbb{R},\mathcal{F}=\mathcal{B}(\mathbb{R}),\mu=\lambda)$ dans la construction précédente, on a défini pour toute fonction borélienne positive, ou dans $\mathcal{L}^1(\Omega, \mathcal{F}, \lambda)$, $\int_\mathbb{R} f d\lambda$.}
+
+\theorem{Théorème}{}{false}{
+    Si $f$ est continue par morceaux sur $[a,b]$, alors en notant $\int_a^b f(x) dx$ la valeur de l'intégrale de $f$ sur $[a,b]$ au sens de Riemann, on a $\int_a^b f(x) dx = \int_{[a,b]} fd\lambda$. Il est donc plus courant dans ce cas d'utiliser l'une ou l'autre notation sans plus de considération.\\
+    De plus, lorsque $f$ est positive ou lorsque $f \in \mathcal{L}^1(\Omega,\mathcal{F},\lambda)$ et $f$ est Riemann-intégrable sur tout compact, on a 
+    $$\int_\mathbb{R} f d\lambda = \lim_{A \to \infty}\int_{[-A, A]} f d\lambda = \lim_{A \to \infty} \int_{-A}^A f(x) dx =: \int_{-\infty}^{+\infty} f(x) dx$$
+    Là encore, on se permet donc d'utiliser indiféremment l'une ou l'autre des notations.
+}
+
+\definition{
+    Soit $f$ borélienne positive, on peut définir sur $(\mathbb{R},\mathcal{B}(\mathbb{R}))$ la mesure $\mu$ telle que, pour tout $B \in \mathcal{B}(\mathbb{R})$, 
+    $$\mu(B)=\int_\mathbb{R} f\indic{B} d\lambda = \int_B f d\lambda$$
+    On dit dans ce cas que la mesure \textbf{$\mu$ possède la densité $f$ vis-à-vis de la mesure de Lebesgue}.\\
+    Une telle mesure est une mesure de probabilité $\mu =: \mathbb{Q} \iff \int_\mathbb{R} f d\lambda = 1$, et dans ce cas, la fonction de répartition associée vérifie $F_\mathbb{Q}(a) = \int_{(-\infty, a]} f d\lambda = \int_{-\infty}^a f(x) dx, \quad a \in \mathbb{R}$.
+}
+
+\subsection{Deux cas particuliers importants de l'expression de l'intégrale}
+
+Les deux cas particulier suivants permettent une expression simple de l'intégrale.
+
+\theorem{Proposition}{}{false}{
+    \begin{itemize}
+        \item Si $\mu$ est atomique, disons $\mu = \sum_{k \in D} m_k \delta_k$, pour un $D$ au plus dénombrable inclus dans $\Omega$ on a pour tout $f \in \mathcal{M}_+$ ou $f \in \mathcal{L}^1(\Omega,\mathcal{F},\mu)$, $\quad \int_\Omega f d\mu = \sum_{x \in D} f(x)$. \\
+            En particulier, sur $(\Omega=\mathbb{R},\mathcal{F}=\mathcal{B}(\mathbb{R}))$, si $\mu = \sum_{k \in \mathbb{N}} m_k \delta_k$, on a $\int_\mathbb{R} f d\mu = \sum_{k \in \mathbb{N}} f(k)$.
+        \item Sur $(\Omega=\mathbb{R},\mathcal{F}=\mathcal{B}(\mathbb{R}))$, supposons que $\mu$ possède la densité $f$ vis-à-vis de $\lambda$. Alors pour tout $g$ borélienne positive ou dans $\mathcal{L}^1(\mathbb{R},\mathcal{B}(\mathbb{R}),\mu)$, $\int_\Omega g d\mu = \int_\mathbb{R} f\cdot g d\lambda = \int_\mathbb{R} f(x) g(x) dx$.
+    \end{itemize}
+}
+
+\section{Variable aléatoire réelle}
+
+Dans ce paragraphe on suppose que $(\Omega,\mathcal{F},\mathbb{P})$ est un espace probabilisé. \\
+
+\reminder{On rappelle que : 
+    \begin{itemize}
+        \item Une variable aléatoire réelle est simplement une application $X : (\Omega,\mathbb{F}) \xrightarrow{\textcircled{\tiny m}} (\mathbb{R}, \mathcal{B}(\mathbb{R}))$.
+        \item La loi $\mathbb{P}_X$ de $X$ est la mesure-image de $\mathbb{P}$ par $X$ : $\mathbb{P}_X(B) = \mathbb{P}(X \in B)$ \\
+            et qu'on peut lui associer la fonction de répartition de $X$ $F_X(a) = \mathbb{P}(X \le a), \quad a \in \mathbb{R}$. \\ La fonction est croissante, continue à droite et possède la limite 0 en $-\infty$ et 1 en $+\infty$.
+        \item Si $X$ est positive ou dans $\mathcal{L}^1(\Omega,\mathcal{F},\mu)$, on a défini $\mathbb{E}[X] = \int_\Omega X d\mathbb{P}$.
+    \end{itemize}
+}
+
+\subsection{Construction explicite d'une variable aléatoire réelle sur l'espace canonique}
+
 
 
 
