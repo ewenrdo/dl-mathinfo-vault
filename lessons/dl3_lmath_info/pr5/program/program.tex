@@ -26,6 +26,7 @@
 \docTitle{Résumé de cours PR5}
 
 \disclaimer{Cours de 2026-2027 d'Intégration et Probabilités}
+\ndlr{A la fin du document, vous trouverez toutes les notions cruciales à connaitre. Le reste est surtout utile pour créer le tableau des lois usuelles.}
 
 \section{Tribus, Mesures, Application mesurables, construction de l'intégrale, propriété de l'intégrale}
 
@@ -324,10 +325,122 @@ Dans ce paragraphe on suppose que $(\Omega,\mathcal{F},\mathbb{P})$ est un espac
 
 \subsection{Construction explicite d'une variable aléatoire réelle sur l'espace canonique}
 
-\definition{L'\underline{espace canonique} est l'espace probabilisé }
+\definition{L'\underline{espace canonique} est l'espace probabilisé $\Omega = (0,1),\mathcal{F}=\mathcal{B}((0,1)),\mathbb{P}=\lambda_{|(0,1)}$.
+    Une \underline{variable aléatoire réelle} $X$ définie sur l'espace canonique est donc une application borélienne de $(0,1)$ dans $\mathbb{R}$.
+}
+\theorem{Proposition}{}{false}{ Soit $F : \mathbb{R} \to \mathbb{R}$ continue à droite, croissante, telle que $\lim_{a \to -\infty} F(a) = 0$, $\lim_{a \to +\infty} F(a) = 1$.
+    Alors il existe $H$ v.a.r telle que $F = F_H$. On peut même construire $H$ sur l'espace canonique via 
+    $$\forall u \in \Omega = (0,1), \quad H(u) := \inf\{t \in \mathbb{R} : F(t) \ge u\}$$
+}
 
+\example{Si, pour un $\lambda > 0$, $F = (1 - \exp(-\lambda x))\indic{x \ge 0}$, 
+    on a pour $u \in (0,1)$, $F(x) = u \iff x = -\frac{1}{\lambda}\ln(1-u)$ et donc $H : \begin{cases} (0,1) \to \mathbb{R} \\
+                            u \mapsto \frac{1}{\lambda}\ln(1-u) \end{cases}$
+    définit l'espace canonique une v.a.r dont la fonction de répartition est $F$ -- on dira qu'une telle variable a une loi exponentielle de paramètre $\lambda$.
+}
+\remark{
+    Une conséquence de la proposition est qu'il y a correspondance bijective entre l'ensemble des lois des v.a.r et l'ensemble des fonctions croissantes, continues à droite, tendant vers 0 en $-\infty$ et vers 1 en $+\infty$.
+}
 
+\subsection{Théorème de transfert, et applications}
 
+\phantomsection \label{transfert}
+\theorem{Théorème}{de transfert}{false}{Soit $X$ une v.a.r construites sur l'espace $(\Omega,\mathcal{F},\mathbb{P})$.
+    \begin{itemize}
+        \item Pour tout $\phi : \mathbb{R} \to \mathbb{R}$ borélienne positive, $\mathbb{E}[\phi(X)] = \int_\Omega \phi \circ X d\mathbb{P} = \int_\mathbb{R} \phi d\mathbb{P}_X$.
+        \item Pour tout $\phi : \mathbb{R} \to \mathbb{R}$ borélienne, $\phi \circ X \in \mathcal{L}^1(\Omega,\mathcal{F},\mathbb{P}) \iff \phi \in \mathcal{L}^1(\mathbb{R},\mathcal{B}(\mathbb{R}),\mathbb{P}_X)$ et quand l'une de ces condiitions est vérifiée $\mathbb{E}[\phi(X)] = \int_\Omega \phi \circ X d\mathbb{P} = \int_\mathbb{R} \phi d\mathbb{P}_X$.\\
+        Conséquence dans deux cas particuliers : 
+        \begin{itemize}
+            \item Quand $X$ est à valeurs dans $D$ au plus dénombrable sa loi $\mathbb{P}_X$ est $\sum_{k \in D} \mathbb{P}(X = k)\delta_k$, donc
+                $$\mathbb{E}[\phi(X)] = \sum_{k \in D} p_k\phi(k)$$
+            \item On dit que $X$ possède une densité $f_X$ vis-à-vis de la mesure de Lebesgue si et seulement si $\mathbb{P}_X$ possède cette densité vis-à-vis de la mesure de Lebesgue, et dans ce cas pour $\phi$ borélienne positive ou telle que $\int_\mathbb{R} |\phi(x)|f_X(x) dx < \infty$, on a $\mathbb{E}[\phi(X)] = \int_\mathbb{R} \phi(x) f_X(x) dx$.
+        \end{itemize}
+    \end{itemize}
+}
+\attention{Ce ne sont là que deux cas particuliers, à priori une v.a.r quelconque n'est ni discrète ni à densité. La loi d'une v.a.r n'est pas non plus forcément un mélange d'une loi discrète et d'une loi à densité.}
+\tip{Les exemples usuelles et les exercices se concentrent cependant souvent sur ce cas particulier, car il permet de poser les calculs d'espérance.}
+
+\subsection{Caractérisation de la loi d'une v.a.r}
+
+\remark{Ci-dessous, on donne diverses caractérisation de la loi d'une v.a.r. 
+    Affirmer par exemple que la loi de $\mathbb{P}_X$ est caractérisée par la donnée de $\mathbb{E}[\phi(X)]$ pour tout $\phi$ continue à support compact signifie que $$\mathbb{P}_X = \mathbb{P}_Y \iff \mathbb{E}[\phi(X)] = \mathbb{E}[\phi(Y)], \quad \forall \phi \in \mathcal{C}_C(\mathbb{R},\mathbb{R})$$
+}
+
+\theorem{Proposition}{}{false}{
+    La loi $\mathbb{P}_X$ d'une v.a.r $X$ est caractérisée par 
+    \begin{itemize}
+        \item La donnée de $\mathbb{P}_X(B)$ pour tout $B \in \mathcal{B}(\mathbb{R})$.
+        \item La donnée $F_X(a)$ pour tout $a \in \mathbb{R}$.
+        \item La donnée de $\mathbb{E}[\phi(X)]$ pour tout $\phi$ borélienne positive.
+        \item La donnée de $\mathbb{E}[\phi(X)]$ pour tout $\phi$ borélienne bornée.
+        \item La donnée de $\mathbb{E}[\phi(X)]$ pour tout $\phi \in \mathcal{C}_C(\mathbb{R},\mathbb{R})$ (= continue à support compact).
+        \item La donnée de $\mathbb{E}[\phi(X)]$ pour tout $\phi \in \mathcal{C}_C^\infty(\mathbb{R},\mathbb{R})$
+    \end{itemize}
+}
+\phantomsection \label{lois}
+\subsection{Lois usuelles de v.a.r}
+
+\subsubsection{Variable usuelles entières (discrète)}
+
+Ci-dessous, $n \in \mathbb{N}^*$, $\lambda > 0$.
+
+\begin{center}
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{c|c|c|c|c}
+    Variable                      & à valeurs dans  & Loi (atomes)                                            & Espérance       & Variance            \\  \hline
+    $Unif\{1, ..., n\}$           & $\{1, ..., n\}$ & $\mathbb{P}(X=k) = \frac{1}{n}$                         & $\frac{n+1}{2}$ & $\frac{n^2-1}{12}$  \\  \hline
+    $Ber(p)$ $(p \in [0, 1])$     & $\{0,1\}$       & $\mathbb{P}(X=1) = p = 1-\mathbb{P}(X=0)$               & $p$             & $p(1-p)$            \\  \hline
+    $Bin(n,p)$  $(p \in [0, 1])$  & $\{0, ..., n\}$ & $\mathbb{P}(X=k) = \binom{n}{k} p^k (1-p)^{n-k}$        & $np$            & $np(1-p)$           \\  \hline
+    $Geom(p)$ $(p \in ]0,1])$     & $\mathbb{N}^*$  & $\mathbb{P}(X=k) = p(1-p)^{k-1}$                        & $\frac{1}{p}$   & $\frac{1-p}{p^2}$   \\  \hline
+    $Poisson(\lambda)$            & $\mathbb{N}$    & $\mathbb{P}(X=k) = \frac{\lambda^k}{k!}\exp(-\lambda)$  & $\lambda$       & $\lambda$           \\  \hline \hline
+  \end{tabular}
+  \begin{tabular}{c|c|c}
+    Variable            & $\mathbb{E}[X(X-1)...(X-k+1)]$                                                                                & Fonction génératrice $G_X(t) = \mathbb{E}[t^X]$                                                                                \\  \hline
+    $Unif\{1, ..., n\}$ & $\frac{1}{n}\sum_{i=1}^n i(i-1) ...( i-k+1)$                                                                  & {\renewcommand{\arraystretch}{1.2}$\begin{cases} 1 & \text{si } t = 1                            \\ \frac{1}{n}\frac{t-t^{n+1}}{1-t} & \text{sinon} \end{cases}$} \\   \hline
+    $Ber(p)$            & {\renewcommand{\arraystretch}{1.2}$\begin{cases} p & \text{si } k = 1 \\ 0 & \text{si } k \ge 2 \end{cases}$} & $(1-p) + pt$                                                                                     \\ \hline
+    $Bin(n,p)$          & $n(n-1)...( n-k+1)p^k$                                                                                        & $((1-p)+pt)^n$                                                                                   \\ \hline
+    $Geom(p)$           & $\frac{k!(1-p)^{k-1}}{p^k}$                                                                                   & $\frac{pt}{1-(1-p)t} = \frac{p}{1-p}\left(\frac{1}{1-(1-p)t} - 1\right), \; |t| < \frac{1}{1-p}$ \\ \hline
+    $Poisson(\lambda)$  & $\lambda^k$                                                                                                   & $\exp(\lambda(t-1))$
+  \end{tabular}
+\end{center}
+
+\subsubsection{Variable usuelles à densité par rapport à la mesure de Lebesgue}
+
+Ci-dessous, $c<d$, $\lambda >0$, $a > 0$, $\mu \in \mathbb{R}$, $\sigma > 0$.
+
+\begin{center}
+  \renewcommand{\arraystretch}{2.2}
+  \begin{tabular}{c|c|c|c|c}
+    Variable                      & à valeurs dans  & Densité $f_X(x)$                                                      & Espérance           & Variance              \\  \hline
+    $Unif([c, d])$                & $[c, d]$        & $\frac{\indic{[c, d]}(x)}{d-c}$                                       & $\frac{c+d}{2}$     & $\frac{(d-c)^2}{12}$  \\  \hline
+    $\exp(\lambda)$               & $\mathbb{R}_+$  & $\lambda\exp(-\lambda x)\indic{\{x \ge 0\}}$                          & $\frac{1}{\lambda}$ & $\frac{1}{\lambda^2}$ \\  \hline
+    $\Gamma(a, \lambda)$          & $\mathbb{R}_+$  & $\frac{\lambda^a}{\Gamma(a)}x^{a-1}\exp(-\lambda x)\indic{\{x > 0\}}$ & $\frac{a}{\lambda}$ & $\frac{a}{\lambda^2}$ \\  \hline
+    $\mathcal{N}(0, 1)$           & $\mathbb{R}$    & $\frac{1}{\sqrt{2\pi}}\exp(-x^2/2)$                                   & $0$                 & $1$                   \\  \hline
+    $\mathcal{N}(\mu, \sigma^2)$  & $\mathbb{R}$    & $\frac{1}{\sigma\sqrt{2\pi}}\exp(-\frac{(x-\mu)^2}{2\sigma^2})$       & $\mu$               & $\sigma^2$            \\  
+  \end{tabular}
+  \begin{tabular}{c|c|c|c}
+    \hline \hline
+    Variable                      & $k$-ème moment $\mathbb{E}[X^k]$, $k \ge 1$                                                                                                   & $I_X$                   & $\mathbb{E}[\exp(-tX)]$, $t \in I_X$                                                                                                    \\ \hline
+    $Unif([c, d])$                & $\frac{d^{k+1}-c^{k+1}}{(k+1)(d-c)}$                                                                                                          & $\mathbb{R}$            & {\renewcommand{\arraystretch}{1.2}$\begin{cases} 0 & \text{si } t=0 \\ \frac{\exp(-tc)-\exp(-td)}{t(d-c)} & \text{sinon} \end{cases}$}  \\ \hline
+    $\exp(\lambda)$               & $\frac{k!}{\lambda^k}$                                                                                                                        & $]-\lambda, +\infty[$   & $\frac{\lambda}{\lambda + t}$                                                                                                           \\ \hline
+    $\Gamma(a, \lambda)$          & $\frac{a(a-1)...(a-k+1)}{\lambda ^k}$                                                                                                         & $]-\lambda, +\infty[$   & $(\frac{\lambda}{\lambda+t})^a$                                                                                                         \\ \hline
+    $\mathcal{N}(0, 1)$           & {\renewcommand{\arraystretch}{1.2}$\begin{cases} 0 & \text{si } k=2\ell+1 \\ \frac{(2\ell)!}{2^\ell \ell!} & \text{si } k=2\ell \end{cases}$} & $\mathbb{R}$            & $\exp(t^2/2)$                                                                                                                           \\ \hline
+    $\mathcal{N}(\mu, \sigma^2)$  & Pas de forme simple                                                                                                                           & $\mathbb{R}$            & $\exp(-t\mu+\frac{\sigma^2t^2}{2})$                                                                                                     \\
+  \end{tabular}
+\end{center}
+
+\subsubsection{Propriétés additionnelles des lois usuelles}
+
+\begin{itemize}
+    \item \textbf{Absence de mémoire dans la loi géométrique :}
+    \item \textbf{Absence de mémoire dans la loi exponentielle :}
+    \item \textbf{Minimum d'exponentielles indépendantes :}
+    \item \textbf{Binômiales, Géométriques à partir d'une suite de Bernoulli indépendantes :}
+    \item \textbf{Somme de Binômiales indépendantes de même deuxième paramètre :}
+    \item \textbf{Somme de Poisson indépendantes :}
+    \item \textbf{Somme de Gaussiennes indépendates :}
+    \item \textbf{Somme de Gamma indépendantes de même deuxième paramètre :}
+\end{itemize}
 
 \newpage
 \tableofcontents
@@ -345,6 +458,8 @@ Dans ce paragraphe on suppose que $(\Omega,\mathcal{F},\mathbb{P})$ est un espac
         \item \hyperref[mesurable2]{Composition} d'application mesurable, continuité par morceaux et la 2e implication du 2 tiret
         \item \hyperref[etagée]{Dernier point} de la proposition sur les fonctions étagées
         \item \hyperref[TCM]{Théorème de convergence monotone}
+        \item \hyperref[transfert]{Théorème de transfert} et sa remarque
+        \item \hyperref[lois]{Variable aléatoire réelles usuelles}
     \end{itemize}
 
 
