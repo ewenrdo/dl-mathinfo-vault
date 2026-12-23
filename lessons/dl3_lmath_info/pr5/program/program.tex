@@ -26,7 +26,8 @@
 \docTitle{Résumé de cours PR5}
 
 \disclaimer{Cours de 2026-2027 d'Intégration et Probabilités}
-\ndlr{A la fin du document, vous trouverez toutes les notions cruciales à connaitre. Le reste est surtout utile pour créer le tableau des lois usuelles.}
+\ndlr{A la fin du document, vous trouverez toutes les notions cruciales à connaitre. Le reste est surtout utile pour créer le tableau des lois usuelles.
+    Si vous voulez aller plus loin, vous pouvez aller voir son document.}
 
 \section{Tribus, Mesures, Application mesurables, construction de l'intégrale, propriété de l'intégrale}
 
@@ -238,6 +239,7 @@ On suppose que $(\Omega, \mathcal{F}, \mu)$ est un espace mesuré.
 }
 \remark{Lorsque $\mu = \mathbb{P}$ est une mesure de probabilité et $f=X$ une variable aléatoire positive, on note $\int_\Omega X d\mathbb{P} = \mathbb{E}[X]$.}
 
+\phantomsection \label{thInt}
 \theorem{Théorème}{Propriétés de l'intégrale de fonctions mesurables positives}{false}{ \begin{itemize}
         \item[] \textbf{Positivité :} 
                 Si $f \in \mathcal{M}_+$, $\int_\Omega f d\mu \ge 0$
@@ -429,23 +431,102 @@ Ci-dessous, $c<d$, $\lambda >0$, $a > 0$, $\mu \in \mathbb{R}$, $\sigma > 0$.
   \end{tabular}
 \end{center}
 
-\subsubsection{Propriétés additionnelles des lois usuelles}
+\subsection{Propriétés additionnelles des lois usuelles}
 
 \begin{itemize}
     \item \textbf{Absence de mémoire dans la loi géométrique :}
+        \begin{itemize}
+            \item Si pour un $p \in (0,1)$, $X \sim Geom(p)$, alors $\mathbb{P}(X>m+n | X>n) = \mathbb{P}(X > n)$ pour tous $m, n \in \mathbb{N}$.
+            \item Inversement, si $X$ est à valeurs dans $\mathbb{N}^*$ et vérifie que pour tous $m,n \in \mathbb{N}$, $\mathbb{P}(X>m+n | X>n) = \mathbb{P}(X > n)$, alors il existe $p \in (0,1)$ tel que $X \sim Geom(p)$.
+        \end{itemize}
     \item \textbf{Absence de mémoire dans la loi exponentielle :}
+        \begin{itemize}
+            \item Si pour un $\lambda > 0$, $X \sim \exp(\lambda)$, alors $\mathbb{P}(X>t+s | X>s) = \mathbb{P}(X > t)$ pour tous $s, t \ge 0$.
+            \item Inversement, si pour tous $s, t \ge 0$, $\mathbb{P}(X>t+s | X>s) = \mathbb{P}(X > t)$, alors il existe $\lambda > 0$ tel que $X \sim \exp(\lambda)$. 
+        \end{itemize}
     \item \textbf{Minimum d'exponentielles indépendantes :}
-    \item \textbf{Binômiales, Géométriques à partir d'une suite de Bernoulli indépendantes :}
+        Soient $(X_1, ..., X_n)$ des variables exponentielles indépendantes de paramètres respectifs $\lambda_1, ..., \lambda_n$. Alors $Y = \min(X_1, ..., X_n) \sim \exp(\Lambda)$ où $\Lambda = \sum_{i=1}^n \lambda_i$.
+    \item \textbf{Binômiales, Géométriques à partir d'une suite de Bernoulli indépendantes :}\\
+        Soit $p \in (0,1]$ et $(\xi_i, i \ge 1)$ une suite de variable i.i.d suivant la loi de Bernoulli de paramètre $p$. \\
+        Alors $S_n = \sum_{i=1}^n \xi_i \sim Bin(n,p)$ et $G = \inf\{i \in \mathbb{N}^* : \xi_i = 1\} \sim Geom(p)$. 
     \item \textbf{Somme de Binômiales indépendantes de même deuxième paramètre :}
+        Soit $p \in [0,1]$, et $(X_1, ..., X_n)$ des variables indépendantes telles que $X_i \sim Bin(k_i, p)$. 
+        Alors $S_n = \sum_{i=1}^n X_i \sim Bin(K, p)$ où $K = \sum_{i=1}^n k_i$.
     \item \textbf{Somme de Poisson indépendantes :}
-    \item \textbf{Somme de Gaussiennes indépendates :}
+        Soit $(X_1, ..., X_n)$ des variables de Poisson indépendantes de paramètres respectifs $\lambda_1, ..., \lambda_n$.
+        Alors $S_n = \sum_{i=1}^n X_i \sim Poisson(\Gamma)$ où $\Gamma = \sum_{i=1}^n \lambda_i$. 
+    \item \textbf{Somme de Gaussiennes indépendantes :}
+        Soient $(X_1, ..., X_n)$ des variables réelles indépendantes telles que $X_i \sim \mathcal{N}(\mu_i, \sigma_i^2)$. 
+        Alors, $S_n = \sum_{i=1}^n X_i \sim \mathcal{N}(M, S^2)$ où $M = \sum_{i=1}^n \mu_i$ et $S^2 = \sum_{i=1}^n \sigma_i^2$. 
     \item \textbf{Somme de Gamma indépendantes de même deuxième paramètre :}
+        Soit $\lambda > 0$ et $(X_1, ..., X_n)$ des variables indépendantes telles que $X_i \sim \Sigma(a_i, \lambda)$.
+        Alors $\sum_{i=1}^n X_i \sim \Sigma(A, \lambda)$, où $A = \sum_{i=1}^n a_i$.
 \end{itemize}
+
+\subsection{Propriété sur l'espérance}
+
+\ndlr{ On commence ci-dessous par reformuler certaines des propriétés des théorèmes sur les \hyperref[thInt]{propriété de l'intégrale}. On y ajoute les inégalités de Markov, de Markov généralisée et son corollaire l'inégalité de Bienaymé-Chebychev.}
+\reminder{Soit $(\Omega,\mathcal{F},\mathbb{P})$.
+    On rappelle que pour $X$ une v.a.r positive ou dans $\mathcal{L}^1(\Omega,\mathcal{F},\mathbb{P})$, on note $\mathbb{E}[X] = \int_\Omega X d\mathbb{P}$.
+    Lorsque $\mathbb{E}[X^2] < \infty$, on note $Var(X) = \mathbb{E}[(X-\mathbb{E})^2] = \mathbb{E}[X^2] - \mathbb{E}[X]^2$.
+}
+
+\theorem{Théorème}{Propriété de l'espérance}{false}{
+    \begin{itemize}
+        \item \textbf{Positivité :} 
+            Si $X, Y \in \mathcal{L}^1(\Omega,\mathcal{F},\mathbb{P})$ et si $X \le Y$, 
+            alors \quad $\mathbb{E}[X] \le \mathbb{E}[Y]$.
+        \item \textbf{Semi-définition :} 
+            Si $X$ est une v.a.r positive tel que $\mathbb{E}[X]=0$, 
+            alors \quad $\mathbb{P}(X>0)=0$.
+        \item \textbf{Théorème de convergence monotone :} 
+            Si $(X_n)$ est une suite croissante de v.a.r de limite $X$ v.a.r (au sens où $X_n(\omega) \rightarrow X(\omega)$ pour tout $\omega \in \Omega$), 
+            alors \quad $\lim_{n \to \infty} \mathbb{E}[X_n] = \mathbb{E}[X]$.
+        \item \textbf{Linéarité :} 
+            Si $X, Y \in \mathcal{L}^1(\Omega,\mathcal{F},\mu)$ et si $\alpha, \beta \in \mathbb{R}$, alors \quad $\mathbb{E}[\alpha X + \beta Y] = \alpha \mathbb{E}[X] + \beta \mathbb{E}[Y]$. 
+        \item \textbf{Inégalité triangulaire :} 
+            Si $X \in \mathcal{L}^1(\Omega,\mathcal{F},\mu)$, 
+            alors \quad $|\mathbb{E}[X]| \le \mathbb{E}[|X|]$.
+        \item \textbf{Markov :} Soit $X \in \mathcal{L}^1(\Omega,\mathcal{F},\mathbb{P})$, 
+        alors pour tout $a>0$, $\quad \mathbb{P}(|X| \ge a) \le \frac{\mathbb{E}[|X|]}{a}$. 
+        \item \underline{Markov généralisée} : 
+            Soit $h : \mathbb{R}_+ \to \mathbb{R}_+$ croissante, et $a \in \mathbb{R}_+^*$ tel que $h(a)>0$, et $X$ une v.a.r telle que $h(|X|) \in \mathcal{L}^1(\Omega,\mathcal{F},\mathbb{P})$, 
+            alors \quad $\mathbb{P}(|X| \ge a) \le \frac{\mathbb{E}[h(|X|)]}{h(a)}$.\\
+        En particulier, si $\mathbb{E}[X^2] < \infty$, on a l'inégalité de \textbf{Bienaymé-Chebychev}, $\mathbb{P}(|X-\mathbb{E}[X]| \ge a) \le \frac{Var[X]}{a^2}$.
+    \end{itemize}
+}
+
+\section{Vers la notion de loi jointe}
+
+Soit $(\Omega,\mathcal{F},\mathbb{P})$ un espace probabilisé.
+
+\subsection{Indépendance de v.a.r}
+
+\definition{
+    La famille de v.a.r $(X_1, ..., X_n)$ (construite sur ce même $(\Omega,\mathcal{F},\mathbb{P})$) est dite indépendante si et seulement si pour tout $\phi_i : \mathbb{R} \to \mathbb{R}$ borélienne positive, $i \in I$, 
+    $$\mathbb{E}[\prod_{k=1}^n \phi_k(X_k)] = \prod_{k=1}^n \mathbb{E}[\phi_k(X_k)]$$
+}
+\remark{Comme dans la caractérisation de la loi, dans la définition précédente, on peut remplacer "borélienne positive" par "borélienne bornée" ou "continue positive", "$\mathcal{C}_C^\infty(\mathbb{R}, \mathbb{R})$", etc...}
+
+\theorem{Théorème}{}{false}{
+    Soient $(X_1, ..., X_n)$ des v.a.r (construites sur ce même $(\Omega,\mathcal{F}, \mathbb{P})$), et $I_k := I_{X_k} = \{t \in \mathbb{R} : \mathbb{E}[\exp(-tX)] < \infty\}$. On suppose que $I=\bigcap_{k=1}^n I_k$ est d'intérieur non-vide. 
+    Alors $(X_1, ..., X_n)$ sont indépendantes si et seulement si pour tous $t_1, ..., t_n$ dans $I$, 
+    $$\mathbb{E}[\exp(-\sum_{k=1}^n t_k X_k)] = \mathbb{E}[\prod_{i=1}^n \exp(-t_i X_i)] = \prod_{k=1}^n \exp(t_kX_k)$$ 
+}
+
+\subsection{Loi d'un vecteur aléatoire réel : définition}
+
+\definition{
+    Un vecteur aléatoire réel est une application mesurable $X=(X_1, ..., X_n)$ de $\Omega$ muni de $\mathcal{F}$ dans $\mathbb{R}^d$ muni de $\mathcal{B}(\mathbb{R}^d)$. 
+    La loi de $X$, $\mathbb{P}_X$, est la mesure-image de $\mathbb{P}$ par $X$.
+    C'est une mesure sur $(\mathbb{R}^d,\mathcal{B}(\mathbb{R}^d))$.\\
+    $X$ est un vecteur aléatoire réel si et seulement si pour tout $i \in \{1, ..., d\}$, $X_i$ est une v.a.r construite sur $(\Omega,\mathcal{F},\mathbb{P})$. Pour $i \in \{1, ..., d\}$, la loi de la v.a.r $X_i$, $i$-ème coordonnées de $X$, est appelée $i$-ème marginale de la loi de $X$.
+}
 
 \newpage
 \tableofcontents
 
-\vspace{2\baselineskip}
+\vspace{5\baselineskip}
 
 \noindent \textbf{Notions importantes :}
     \begin{itemize}
@@ -461,8 +542,4 @@ Ci-dessous, $c<d$, $\lambda >0$, $a > 0$, $\mu \in \mathbb{R}$, $\sigma > 0$.
         \item \hyperref[transfert]{Théorème de transfert} et sa remarque
         \item \hyperref[lois]{Variable aléatoire réelles usuelles}
     \end{itemize}
-
-
-
-
 \end{document}
