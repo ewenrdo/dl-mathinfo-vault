@@ -241,34 +241,73 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
 
 \begin{question}
     {Le groupe $\mathbb{Z}/3\mathbb{Z}\times \mathbb{Z}/3\mathbb{Z}$ est-il cyclique ?}
+    Le groupe $\mathbb{Z}/3\mathbb{Z}\times \mathbb{Z}/3\mathbb{Z}$ est fini de cardinal 9. \\
+    Si on prend $(\bar{1},\bar{1})$ ou $(\bar{2},\bar{2})$, On aura $\{(\bar{0},\bar{0}), (\bar{1},\bar{1}), (\bar{2},\bar{2}))\}$, donc ses éléments sont d'ordre 3. \\
+    Plus généralement, soit $\bar{a}, \bar{b} \in \mathbb{Z}/3\mathbb{Z}$ et on pose $g=(a,b)$. \\
+    On a    $0 \cdot g = (\bar{0},\bar{0})$; \quad 
+            $1 \cdot g = (\bar{a},\bar{b})$; \quad 
+            $2 \cdot g = (\bar{2a},\bar{2b})$; \quad 
+            $3 \cdot g = (\bar{3a},\bar{3b}) = (\bar{0},\bar{0})$. \\
+    Donc $g$ est d'ordre 3, sauf pour $g=(\bar{0},\bar{0})$ qui est d'ordre 1.
+    On a donc pas d'éléments d'ordre 9. Donc il n'est pas monogène donc pas cyclique.
 \end{question}
 
 \begin{question}
     {Le groupe $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$ est-il isomorphe au groupe $\mathbb{Z}/8\mathbb{Z}$?}
+    Le groupe $\mathbb{Z}/8\mathbb{Z}$ est d'ordre 8. \\
+    Or, tout élément du groupe $\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/4\mathbb{Z}$ sont d'ordre divisant au maximum 4. Donc on aura aucun élément d'ordre 8. Donc il n'existe pas d'isomorphisme qui conserve les ordres, et ainsi, ces deux groupe ne sont pas isomorphes. 
 \end{question}
 
 \begin{question}
-    {Existe-il un sous-groupe de $(\mathbb{Z}/2\mathbb{Z})^2$ de cardinal 4 ?}
+    {Existe-il un sous-groupe de $(\mathbb{Z}/2\mathbb{Z})^3$ de cardinal 4 ?}
+    On peut prendre l'ensemble $H = (\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/2\mathbb{Z} \times \bar{0})$. \\
+    Il est non-vide car il contient l'élément neutre, stable par addition et par opposé et est de cardinal 4.
 \end{question} 
 
 \begin{question}
     {L'ensemble $\{1, 10, 15\}$ est-il un système de représentants de $\mathbb{Z}/3\mathbb{Z}$ ?}
+    On a    $1 \equiv 1 [3]$, donc $1 \in \bar{1}$ ; 
+    \quad   $10 \equiv 1 [3]$, donc $10 \in \bar{1}$ ;
+    \quad   $15 \equiv 0 [3]$, donc $15 \in \bar{0}$. \\
+    On a donc un représentants de $\bar{0}$ et $\bar{1}$ mais pas pour $\bar{2}$, donc ce n'est pas un système de représentant de $\mathbb{Z}/3\mathbb{Z}$.
 \end{question}
 
 \begin{question}
-    {   Donner tous les automorphismes du groupe $(\mathbb{Z}, +)$.     \\
-        Donner tous les générateur de $(\mathbb{Z}/15\mathbb{Z}, +)$.   \\
-        Donner un élément d'ordre 3 dans $\mathbb{Z}/9\mathbb{Z}$.      }
+    {Donner tous les automorphismes du groupe $(\mathbb{Z}, +)$. }
+    Pour qu'une application soit automorphisme, il faut qu'elle soit bijectif. \\
+    Une application de $(\mathbb{Z}, +) \to (\mathbb{Z}, +)$ est de la forme $\varphi(n) = n \varphi(1) = an$ avec $a = \varphi(1) \in \mathbb{Z}$. Pour que $\varphi$ soit bijectif (et en particulier surjectif), il doit exister $n \in \mathbb{Z}$ tel que $an = 1$, donc que $a \in \{-1, 1\}$. \\
+    Donc on a les application : $id_\mathbb{Z} : n \mapsto n$ et $-id_\mathbb{Z} : n \mapsto -n$. Ces applications sont bien bijectives donc ça marche.
+\end{question}
+
+\begin{question}
+    {Donner tous les générateur de $(\mathbb{Z}/15\mathbb{Z}, +)$. }
+    On a tout les éléments $n \in [1, 14]$ tel que $\pgcd(n, 15)=1$.
+    On a donc $\{\bar{1}, \bar{2}, \bar{4}, \bar{7}, \bar{8}, \bar{11}, \bar{13}, \bar{14}\}$.
+\end{question}
+
+\begin{question}
+    {Donner un élément d'ordre 3 dans $\mathbb{Z}/9\mathbb{Z}$. }
+    Tous les éléments d'ordre 3 dans $\mathbb{Z}/9\mathbb{Z}$ sont $\{\bar{3}, \bar{6}\}$.\\
+    On a \quad  $0 \cdot \bar{3} = \bar{0}$; \quad $1 \cdot \bar{3} = \bar{3}$; \quad
+                $2 \cdot \bar{3} = \bar{6}$; \quad $3 \cdot \bar{3} = \bar{0}$. 
 \end{question}
 
 \begin{question}
     {   Le groupe $S_4$ est-il abélien ?                \\
         Le groupe $GL_2(\mathbb{R})$ est-il abélien ?   }
+    \begin{itemize}
+        \item Non car $(1 2) \circ (2 3) = (1 2 3)$ mais $(2 3) \circ (1 2) = (1 3 2)$.
+        \item Non car le produit de matrice ne sont pas commutative.
+    \end{itemize}
 \end{question}
 
 \begin{question}
-    {   Le groupe $\{id, (123), (132)\}$ est-il distingué dans $S_4$    \\
-        Le sous-groupe $\{id, (12)\}$ est-il distingué ?                }
+    {   Le groupe $\{id, (1 2 3), (1 3 2)\}$ est-il distingué dans $S_4$    \\
+        Le sous-groupe $\{id, (1 2)\}$ de $S_4$ est-il distingué ?                }
+    \begin{itemize}
+        \item On prend $(1 4) \in S_4$ et $(1 2 3)$, on a $(1 4)(1 2 3)(1 4)^{-1} = (2 3 4) \notin \{id, (1 2 3), (1 3 2)\}$.
+        \item On prend $(1 3) \in S_4$ et $(1 2)$, on a $(1 3)(1 2)(1 3)^{-1} = (2 3) \notin \{id, (1 2)\}$.
+    \end{itemize}
 \end{question}
 
 \begin{question}
@@ -276,15 +315,24 @@ Une ou deux questions parmi les questions suivantes sont susceptibles d'être po
         $\begin{pmatrix}    1 & 2 & 3 & 4 & 5 & 6 \\
                             2 & 1 & 4 & 5 & 6 & 3
         \end{pmatrix}$      }
-
+    On a les permutations $\sigma = (1 2)(3 4 5 6)$, on a donc l'ordre de cette permutation est 4.
 \end{question}
 
 \begin{question}
     {Dans $S_9$ décomposer la permutation $(123456)(26549)$ en produit de cycles à support disjoints.}
+    $\sigma = (1 2)(3 4 9)$, 5, 6 sont des points fixes.
 \end{question}
 
 \begin{question}
     {Montrer que le seul morphisme de groupes $f : \mathbb{Z}/48\mathbb{Z} \to \mathbb{Z}$ est le morphisme nul.}
+    \begin{itemize}
+        \item L'application nulle est un morphisme additif.
+        \item Unicité : Soit $f : (\mathbb{Z}/48\mathbb{Z},+) \to (\mathbb{Z},+)$ un morphisme de groupe. 
+            Pour tout $\bar{k} \in \mathbb{Z}/48\mathbb{Z}$, \\on a $48 \cdot \bar{k} = \bar{48k} = \bar{0}$.
+            Comme $f$ est un morphisme de groupe, on a $48 \cdot f(\bar{k}) = f(48 \cdot \bar{k}) = f(\bar{0}) = 0$. \\
+            Puisque $f(\bar{k}) \in \mathbb{Z}$ et $48 \ne 0$, on a donc $f(\bar{k}) = 0$, donc $\forall \bar{k} \in \mathbb{Z}/48\mathbb{Z}$, $f(\bar{k}) = 0$.
+    \end{itemize}
+    Donc le seul morphisme est le morphisme nul.
 \end{question}
 
 \begin{question}
